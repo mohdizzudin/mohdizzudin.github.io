@@ -349,7 +349,7 @@
           <tbody id="completed-body"></tbody>
         </table>
       </div>
-      <aside class="notes">62 completed = Done + Awaiting Release, excluding Canceled. Start = issue created date. Completed = resolutiondate. Duration = calendar days between those dates. Colour bands from Confluence “Guidelines for Sizing Jira Epics and Work Items” (work item goals: 50% ≤7d, 85% ≤14d). Ticket links open Jira browse URL in a new tab.</aside>
+      <aside class="notes">62 completed = Done + Awaiting Release, excluding Canceled. Start = first move to In Progress. Completed = first move to Done or Awaiting Release after that. Duration = calendar days between those dates; left empty when the ticket never entered In Progress or never reached Done/Awaiting Release after In Progress. Colour bands from Confluence “Guidelines for Sizing Jira Epics and Work Items” (work item goals: 50% ≤7d, 85% ≤14d). Ticket links open Jira browse URL in a new tab.</aside>
     </section>
 
     <!-- 7. MIX -->
@@ -536,7 +536,7 @@
       };
 
       function durationClass(days) {
-        if (days == null || days === "") return "ok";
+        if (days == null || days === "") return "";
         if (days <= 7) return "ok";
         if (days <= 14) return "warn";
         return "over";
@@ -568,6 +568,11 @@
           var av = a[key];
           var bv = b[key];
           if (key === "duration_days") {
+            var aEmpty = av == null || av === "";
+            var bEmpty = bv == null || bv === "";
+            if (aEmpty && bEmpty) return 0;
+            if (aEmpty) return 1;
+            if (bEmpty) return -1;
             av = Number(av);
             bv = Number(bv);
             if (av < bv) return -1 * dir;
@@ -590,6 +595,10 @@
         body.innerHTML = rows.map(function (r) {
           var cls = durationClass(r.duration_days);
           var title = r.key + " · " + r.summary;
+          var durLabel =
+            r.duration_days == null || r.duration_days === ""
+              ? ""
+              : r.duration_days + "d";
           return (
             "<tr>" +
             '<td class="title-cell"><a class="ticket-link" href="' + JIRA_BASE + r.key + '" target="_blank" rel="noopener noreferrer">' +
@@ -598,9 +607,9 @@
             "<td>" + escapeHtml(r.type) + "</td>" +
             "<td>" + escapeHtml(r.status) + "</td>" +
             "<td>" + escapeHtml(r.assignee) + "</td>" +
-            "<td>" + escapeHtml(r.start) + "</td>" +
-            "<td>" + escapeHtml(r.completed) + "</td>" +
-            '<td class="dur ' + cls + '">' + r.duration_days + "d</td>" +
+            "<td>" + escapeHtml(r.start || "") + "</td>" +
+            "<td>" + escapeHtml(r.completed || "") + "</td>" +
+            '<td class="dur ' + cls + '">' + durLabel + "</td>" +
             "</tr>"
           );
         }).join("");
