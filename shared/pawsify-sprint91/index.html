@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Vol 91 Sprint Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="deck.css" />
+  <style>
+    html, body { margin: 0; background: #111; }
+    .deck { width: 1920px; margin: 0 auto; }
+    section { width: 1920px; min-height: 1080px; position: relative; overflow: hidden; }
+    aside.notes { display: none; }
+    .chip svg, .chip.sm svg { width: 44px; height: 44px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .chip.sm svg { width: 34px; height: 34px; }
+    .photo { width: 620px; height: 824px; }
+    .pill.neutral { background: #E9E5F1; color: #3B2B66; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+
+    <!-- 1. COVER -->
+    <section id="cover" class="hero">
+      <div class="hero-text">
+        <img class="logo" src="ds-vet-logo.svg" width="420" height="123" alt="DaySmart Vet logo" />
+        <div class="eyebrow">Pawsify · Sprint review</div>
+        <h1>Vol 91.</h1>
+        <p class="sub">Kick-off Total &amp; Lapsed Clients reports. Goal met.</p>
+        <div class="chiprow" style="--i:1">
+          <div class="chip c-green"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="chip c-blue"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+          <div class="chip c-orange"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div class="chip c-purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        </div>
+        <p class="fine">16–27 Nov 2026 · sprint 19865 · counted by issues (no story points) · Done excludes Canceled</p>
+      </div>
+      <img class="photo" style="--i:2" src="assets/pet.jpg" width="620" height="824" alt="Golden retriever puppy holding a tulip" />
+      <aside class="notes">Cover photo: Unsplash free licence (photo-1552053831-71594a27632d). Board Vet Pawsify (303). Sprint Vol 91_261116_Pawsify. Slack canvas Retrospective named Sprint 91 (16–27 Nov). No VetDemo tickets this sprint. Story points empty for every issue, so counts are by issue.</aside>
+    </section>
+
+    <!-- 2. HEADLINE -->
+    <section id="headline">
+      <div class="head">
+        <div class="eyebrow">Sprint headline</div>
+        <h2>Seventy-seven percent done.</h2>
+      </div>
+      <div class="stats">
+        <div class="stat" style="--i:0">
+          <div class="chip c-blue"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+          <div class="num t-blue">81</div>
+          <div class="lbl">Total issues<br/>28 top · 53 sub-tasks</div>
+        </div>
+        <div class="stat" style="--i:1">
+          <div class="chip c-green"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="num t-green">77%</div>
+          <div class="lbl">Done (62 of 81)<br/>incl. 4 awaiting release</div>
+        </div>
+        <div class="stat" style="--i:2">
+          <div class="chip c-teal"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <div class="num t-teal">24/28</div>
+          <div class="lbl">Top-level done</div>
+        </div>
+        <div class="stat" style="--i:3">
+          <div class="chip c-purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div class="num t-purple">1/1</div>
+          <div class="lbl">Goals met</div>
+        </div>
+      </div>
+      <p class="lead">11 carried out · 8 canceled · closed on time.</p>
+      <aside class="notes">Done = statusCategory Done minus Canceled (58 Done + 4 Awaiting Release = 62). In progress at close: 7 In QA + 4 In Progress = 11. Canceled status name is "Canceled". completeDate ≈ endDate (≈0 hours late).</aside>
+    </section>
+
+    <!-- 3. GOALS -->
+    <section id="goals" class="gray">
+      <div class="head">
+        <div class="eyebrow">Sprint goals</div>
+        <h2>One goal. One met.</h2>
+      </div>
+      <div class="rows">
+        <div class="row" style="--i:0">
+          <div class="chip c-green"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></div>
+          <div class="txt">
+            <div class="title">Kick-off · Reports Migration — Total Clients &amp; Lapsed Clients</div>
+            <div class="meta">VET-23280 Awaiting Release · VET-23277 Done · epic VET-4667</div>
+          </div>
+          <div class="pill ok">Met</div>
+        </div>
+      </div>
+      <aside class="notes">Kick-off Met means work under the epic started and moved forward. Both sprint stories for Total Clients and Lapsed Clients reached Done or Awaiting Release. Vol 90 kick-offs still present in this sprint but not in this goal: Inactive Client List (VET-23274), New Clients (VET-23284), Auth bcrypt (VET-23692).</aside>
+    </section>
+
+    <!-- 4. CARRYOVER -->
+    <section id="carryover" class="night">
+      <div class="head">
+        <div class="chip c-orange"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <h2>Security still open.</h2>
+        <p class="lead">11 issues not done at close. Three critical payment security items sit in QA with their sub-tasks. All are now on Vol 92 as well.</p>
+      </div>
+      <div class="dcards">
+        <div class="dcard" style="--i:0">
+          <div class="key">VET-24212 · Technical Improvement</div>
+          <div class="body">Unauthenticated charge-client-online records payments with no auth.</div>
+          <div class="meta">Kairunizan (Roy) · In QA · 2nd sprint</div>
+        </div>
+        <div class="dcard" style="--i:1">
+          <div class="key">VET-24220 · Technical Improvement</div>
+          <div class="body">Invoice online payment trusts client amount, clinic and Stripe txn id.</div>
+          <div class="meta">Kairunizan (Roy) · In QA · 2nd sprint</div>
+        </div>
+        <div class="dcard" style="--i:2">
+          <div class="key">VET-24798 · Defect</div>
+          <div class="body">Paid twice on card reader during taking a payment.</div>
+          <div class="meta">Kairunizan (Roy) · In Progress · 2nd sprint</div>
+        </div>
+      </div>
+      <p class="lead">Ask: finish the payment security cluster before more mid-sprint security lands.</p>
+      <aside class="notes">Carry-out = not Done and not Canceled at sprint end (11). None reached a 3rd sprint yet (all nSprints=2 including Vol 92 already assigned). Carry-in: 5 issues had a sprint that started before Vol 91; all 5 finished. Also In QA: VET-24224 (Online Stripe charge path). Slack Stop Doing flagged VET-24694 pulled mid-sprint (that one did finish Done).</aside>
+    </section>
+
+    <!-- 5. SCOPE -->
+    <section id="scope">
+      <div class="head">
+        <div class="eyebrow">Scope change</div>
+        <h2>One in five arrived late.</h2>
+      </div>
+      <div class="split">
+        <div class="big">
+          <div class="chip c-pink"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div class="num t-pink">21%</div>
+          <div class="lbl">Top-level created on or after sprint start (6 of 28). Proxy only.</div>
+        </div>
+        <div class="list">
+          <div class="li" style="--i:0"><div class="k">VET-24829</div><div class="d">[Staff] Deactivate without Staff Delete permission</div><div class="w">16 Nov</div></div>
+          <div class="li" style="--i:1"><div class="k">VET-24831</div><div class="d">[Staff] After-Hours shown without permission</div><div class="w">16 Nov</div></div>
+          <div class="li" style="--i:2"><div class="k">VET-24847</div><div class="d">Notify staff on unfamiliar-network sign-in</div><div class="w">16 Nov</div></div>
+          <div class="li" style="--i:3"><div class="k">VET-24945</div><div class="d">Census can change Checked Out appointment status</div><div class="w">17 Nov</div></div>
+          <div class="li" style="--i:4"><div class="k">VET-24980</div><div class="d">[Pre-visit] Check-in link expires after 24 hours</div><div class="w">18 Nov</div></div>
+          <div class="li" style="--i:5"><div class="k">VET-24981</div><div class="d">Medication Disposition empty default</div><div class="w">19 Nov</div></div>
+        </div>
+      </div>
+      <aside class="notes">Scope proxy = top-level issues with created ≥ sprint startDate. Grouping: Defects VET-24829, 24831, 24945, 24980; Feature/story VET-24847, 24981. Severity field empty on these defects. Mid-sprint security VET-24694 was already in the sprint set and finished Done (not counted as created-during if created earlier).</aside>
+    </section>
+
+    <!-- 6. FLOW -->
+    <section id="flow" class="gray">
+      <div class="head">
+        <div class="eyebrow">Resolution flow</div>
+        <h2>Front-loaded week.</h2>
+        <p class="lead">Busiest day Wed 18 Nov (13). Only 12% of resolutions in the last 3 working days. Zero pre-resolved.</p>
+      </div>
+      <div class="bars">
+        <div class="day" style="--i:0"><div class="val">6</div><div class="bar" style="height:84px"></div><div class="lbl">16</div></div>
+        <div class="day" style="--i:1"><div class="val">8</div><div class="bar" style="height:112px"></div><div class="lbl">17</div></div>
+        <div class="day" style="--i:2"><div class="val">13</div><div class="bar" style="height:182px"></div><div class="lbl">18</div></div>
+        <div class="day" style="--i:3"><div class="val">11</div><div class="bar" style="height:154px"></div><div class="lbl">19</div></div>
+        <div class="day" style="--i:4"><div class="val">6</div><div class="bar" style="height:84px"></div><div class="lbl">20</div></div>
+        <div class="weekgap"></div>
+        <div class="day" style="--i:5"><div class="val">7</div><div class="bar" style="height:98px"></div><div class="lbl">23</div></div>
+        <div class="day" style="--i:6"><div class="val">0</div><div class="bar" style="height:8px"></div><div class="lbl">24</div></div>
+        <div class="day" style="--i:7"><div class="val">0</div><div class="bar hot" style="height:8px"></div><div class="lbl">25</div></div>
+        <div class="day" style="--i:8"><div class="val">7</div><div class="bar hot" style="height:98px"></div><div class="lbl">26</div></div>
+        <div class="day" style="--i:9"><div class="val">0</div><div class="bar hot" style="height:8px"></div><div class="lbl">27</div></div>
+      </div>
+      <div class="legend">
+        <div class="key-item"><div class="dot cool"></div><div class="kl">Earlier days</div></div>
+        <div class="key-item"><div class="dot hot"></div><div class="kl">Last 3 working days</div></div>
+      </div>
+      <aside class="notes">Resolutions by resolutiondate on working days Mon–Fri within sprint window. 58 resolved on working days; canceled excluded from daily bars when canceled. Pre-resolved before start: 0. Last 3 working days (25–27 Nov): 7 of 58 = 12%.</aside>
+    </section>
+
+    <!-- 7. MIX -->
+    <section id="mix" class="gray">
+      <div class="head">
+        <div class="eyebrow">Work mix</div>
+        <h2>Security took five.</h2>
+      </div>
+      <div class="tiles">
+        <div class="tile" style="--i:0"><div class="chip sm c-pink"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="tx"><div class="num t-pink">5</div><div class="lbl">Security findings</div></div></div>
+        <div class="tile" style="--i:1"><div class="chip sm c-green"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="tx"><div class="num t-green">5</div><div class="lbl">Reports migration</div></div></div>
+        <div class="tile" style="--i:2"><div class="chip sm c-blue"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><div class="tx"><div class="num t-blue">4</div><div class="lbl">Legacy endpoints</div></div></div>
+        <div class="tile" style="--i:3"><div class="chip sm c-orange"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><div class="tx"><div class="num t-orange">4</div><div class="lbl">Other product</div></div></div>
+        <div class="tile" style="--i:4"><div class="chip sm c-teal"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg></div><div class="tx"><div class="num t-teal">2</div><div class="lbl">CI/CD pipeline</div></div></div>
+        <div class="tile" style="--i:5"><div class="chip sm c-purple"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="tx"><div class="num t-purple">2</div><div class="lbl">Staff permissions</div></div></div>
+        <div class="tile" style="--i:6"><div class="chip sm c-blue"><svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div><div class="tx"><div class="num t-blue">2</div><div class="lbl">Automation scripts</div></div></div>
+        <div class="tile" style="--i:7"><div class="chip sm c-green"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="tx"><div class="num t-green">4</div><div class="lbl">Auth · booking · ACH</div></div></div>
+      </div>
+      <div class="facts">
+        <div class="fact" style="--i:0"><div class="fnum t-blue">BE 10 · FE 6 · PT 13</div><div class="ftx">Sub-task prefixes (24 other)</div></div>
+        <div class="fact" style="--i:1"><div class="fnum t-green">0</div><div class="ftx">Resolved before sprint start</div></div>
+        <div class="fact" style="--i:2"><div class="fnum t-orange">5 / 5</div><div class="ftx">Carry-in issues · all finished</div></div>
+      </div>
+      <aside class="notes">Theme counts on 28 top-level: Security 5 (VET-24208), Reports 5 (4667×2 + 4679 + 4669 + Report 52), Legacy endpoints 4 (23328+23094), Other product 4 (24945,24980,24981,24798), CI/CD 2, Staff 2, Automation 2, Auth/booking/ACH/surcharging bucket 4 (21815,9022,22972,24154/21081 adjusted). Verify: 5+5+4+4+2+2+2+4=28. Sub prefixes from summary start BE/FE/PT.</aside>
+    </section>
+
+    <!-- 8. RETRO -->
+    <section id="retro">
+      <div class="head">
+        <div class="eyebrow">Retrospective</div>
+        <h2>Keep the notes. Guard the sprint.</h2>
+      </div>
+      <div class="cols">
+        <div class="col" style="--i:0">
+          <div class="ctop">
+            <div class="chip c-green"><svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></div>
+            <h3>Went well</h3>
+          </div>
+          <ul>
+            <li>Deployment notes listed merge order and migrations before release. (Slack)</li>
+            <li>77% done and the kick-off goal met, with 24 of 28 top-level done.</li>
+            <li>Resolutions peaked mid-week (13 on 18 Nov), not a last-day scramble (12% in final 3 days).</li>
+          </ul>
+        </div>
+        <div class="col" style="--i:1">
+          <div class="ctop">
+            <div class="chip c-orange"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+            <h3>Change</h3>
+          </div>
+          <ul>
+            <li>Stop pulling security into a running sprint (VET-24694 on 17 Nov). (Slack + Jira)</li>
+            <li>Three critical payment security items still In QA at close.</li>
+            <li>PRs without assignees miss the vetter-dev feed. (Slack)</li>
+            <li>Laravel/void lint found only at PR stage. (Slack)</li>
+            <li>Confirm owner and scope before moving the d-dynamic-table upgrade. (Slack)</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">Retro themes from Slack canvas Retrospective (Sprint 91) plus Jira numbers above. Canvas Keep/Stop/Start mapped into Went well / Change.</aside>
+    </section>
+
+    <!-- 9. ACTIONS -->
+    <section id="actions" class="gray">
+      <div class="head">
+        <div class="eyebrow">owners are suggestions</div>
+        <h2>Five next moves.</h2>
+      </div>
+      <div class="rows">
+        <div class="row" style="--i:0">
+          <div class="chip sm c-pink"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="txt"><div class="title">Close VET-24212 / 24220 / 24224 payment security before adding more criticals.</div><div class="meta">Tied to 11 carry-out items still open</div></div>
+          <div class="pill who">Team</div>
+        </div>
+        <div class="row" style="--i:1">
+          <div class="chip sm c-orange"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div class="txt"><div class="title">Agree what drops when urgent security joins mid-sprint.</div><div class="meta">VET-24694 pattern · Slack Stop Doing</div></div>
+          <div class="pill who">PO · Scrum master</div>
+        </div>
+        <div class="row" style="--i:2">
+          <div class="chip sm c-blue"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="txt"><div class="title">Require a PR assignee so reviews hit the vetter-dev feed.</div><div class="meta">Slack Stop Doing</div></div>
+          <div class="pill who">Team</div>
+        </div>
+        <div class="row" style="--i:3">
+          <div class="chip sm c-teal"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div class="txt"><div class="title">Run Laravel/void lint earlier than the PR check.</div><div class="meta">Slack Stop Doing · Start Doing CLAUDE.md across Laravel repos</div></div>
+          <div class="pill who">Team lead</div>
+        </div>
+        <div class="row" style="--i:4">
+          <div class="chip sm c-purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div class="txt"><div class="title">Confirm owner and POC scope before reassigning d-dynamic-table work.</div><div class="meta">Slack Start Doing</div></div>
+          <div class="pill who">Scrum master</div>
+        </div>
+      </div>
+      <aside class="notes">Owners marked as suggestions. Actions map 1:1 to carry-out security, mid-sprint security intake, PR assignee gap, lint timing, and ownership clarity from Slack Sprint 91 list.</aside>
+    </section>
+
+    <!-- 10. THANKS -->
+    <section id="thanks" class="gray">
+      <div class="head">
+        <div class="eyebrow">Vol 91</div>
+        <h2>Thanks, team.</h2>
+        <p class="sub">Thirteen people on the board this sprint.</p>
+      </div>
+      <div class="team many">
+        <div class="member" style="--i:0"><img class="face" src="assets/faces/firdaous.png" alt="Photo of Firdaous Yousof" /><div class="who">Firdaous Yousof</div></div>
+        <div class="member" style="--i:1"><img class="face" src="assets/faces/izzat.png" alt="Photo of Izzat Ali Imran" /><div class="who">Izzat Ali Imran</div></div>
+        <div class="member" style="--i:2"><img class="face" src="assets/faces/chuping.png" alt="Photo of Tan Chu Ping" /><div class="who">Tan Chu Ping</div></div>
+        <div class="member" style="--i:3"><img class="face" src="assets/faces/shafiq.png" alt="Photo of shafiq" /><div class="who">shafiq</div></div>
+        <div class="member" style="--i:4"><img class="face" src="assets/faces/ammar.png" alt="Photo of Mohd Ammar" /><div class="who">Mohd Ammar</div></div>
+        <div class="member" style="--i:5"><img class="face" src="assets/faces/ikhwan.png" alt="Photo of ikhwan.salihin" /><div class="who">ikhwan.salihin</div></div>
+        <div class="member" style="--i:6"><img class="face" src="assets/faces/awis.png" alt="Photo of Muhammad Awis Ghazali" /><div class="who">Muhammad Awis Ghazali</div></div>
+        <div class="member" style="--i:7"><img class="face" src="assets/faces/seokkuan.png" alt="Photo of Lim Seok Kuan" /><div class="who">Lim Seok Kuan</div></div>
+        <div class="member" style="--i:8"><img class="face" src="assets/faces/rasvender.png" alt="Photo of Rasvender Singh" /><div class="who">Rasvender Singh</div></div>
+        <div class="member" style="--i:9"><img class="face" src="assets/faces/akmal.png" alt="Photo of Muhd Akmal Bin Mohd Sabri" /><div class="who">Muhd Akmal Bin Mohd Sabri</div></div>
+        <div class="member" style="--i:10"><img class="face" src="assets/faces/naeem.png" alt="Photo of Naeem Rashid" /><div class="who">Naeem Rashid</div></div>
+        <div class="member" style="--i:11"><img class="face" src="assets/faces/izzudin.png" alt="Photo of Izzudin Razali" /><div class="who">Izzudin Razali</div></div>
+        <div class="member" style="--i:12"><img class="face" src="assets/faces/roy.png" alt="Photo of Kairunizan (Roy)" /><div class="who">Kairunizan (Roy)</div></div>
+      </div>
+      <img class="logo sm" src="ds-vet-logo.svg" width="280" height="82" alt="DaySmart Vet logo" />
+      <aside class="notes">Assignees only from issues in sprint 19865. ALL-CAPS display name converted to Title Case. Usernames left as-is. Check with the team before sharing photos externally. Faces from Jira/Atlassian avatars resized to 320px.</aside>
+    </section>
+
+  </div>
+</body>
+</html>
