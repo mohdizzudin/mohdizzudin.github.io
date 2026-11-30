@@ -130,12 +130,13 @@
     }
     .issue-table th.is-sorted.asc::after { content: " ↑"; opacity: 1; color: #4F6E28; }
     .issue-table th.is-sorted.desc::after { content: " ↓"; opacity: 1; color: #4F6E28; }
-    .issue-table a.ticket-link {
+    a.ticket-link {
       color: #4A6BC4;
       font-weight: 700;
       text-decoration: none;
     }
-    .issue-table a.ticket-link:hover { text-decoration: underline; }
+    a.ticket-link:hover { text-decoration: underline; }
+    section.night a.ticket-link { color: #FECB62; }
     .issue-table .title-cell { max-width: 28vw; }
     .issue-table .dur {
       font-weight: 800;
@@ -419,7 +420,7 @@
       <div class="rows">
         <div class="row" style="--i:0">
           <div class="chip sm c-pink"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <div class="txt"><div class="title">Close VET-24212 / 24220 / 24224 payment security in Vol 92.</div><div class="meta">Tied to 11 carry-out items still open</div></div>
+          <div class="txt"><div class="title">Close VET-24212 / VET-24220 / VET-24224 payment security in Vol 92.</div><div class="meta">Tied to 11 carry-out items still open</div></div>
           <div class="pill who">Team</div>
         </div>
         <div class="row" style="--i:1">
@@ -473,6 +474,55 @@
     </section>
 
   </div>
+  <script>
+    (function linkAllTicketKeys() {
+      var JIRA_BASE = "https://daysmartsoftware.atlassian.net/jira/browse/";
+      var root = document.getElementById("deck");
+      if (!root) return;
+      var re = /\b(VET-\d+)\b/g;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          var parent = node.parentElement;
+          if (!parent) return NodeFilter.FILTER_REJECT;
+          var tag = parent.tagName;
+          if (tag === "SCRIPT" || tag === "STYLE" || tag === "A") {
+            return NodeFilter.FILTER_REJECT;
+          }
+          if (!node.nodeValue || !/\bVET-\d+\b/.test(node.nodeValue)) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) {
+        nodes.push(walker.currentNode);
+      }
+      nodes.forEach(function (textNode) {
+        var text = textNode.nodeValue;
+        var frag = document.createDocumentFragment();
+        var last = 0;
+        text.replace(re, function (match, key, offset) {
+          if (offset > last) {
+            frag.appendChild(document.createTextNode(text.slice(last, offset)));
+          }
+          var a = document.createElement("a");
+          a.href = JIRA_BASE + key;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "ticket-link";
+          a.textContent = key;
+          frag.appendChild(a);
+          last = offset + match.length;
+          return match;
+        });
+        if (last < text.length) {
+          frag.appendChild(document.createTextNode(text.slice(last)));
+        }
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+    })();
+  </script>
   <script>
     (function () {
       var JIRA_BASE = "https://daysmartsoftware.atlassian.net/jira/browse/";
