@@ -1,9 +1,9 @@
 <script setup>
-import SkillGroup from './SkillGroup.vue'
+import SkillIcon from './SkillIcon.vue'
 
 defineProps({
-  columns: { type: Array, required: true },
-  thirdParty: { type: Object, required: true },
+  featured: { type: Array, required: true },
+  others: { type: Array, required: true },
 })
 </script>
 
@@ -11,24 +11,26 @@ defineProps({
   <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="skills">
     <div class="my-auto">
       <h2 class="mb-5">Skills</h2>
-      <div class="row">
-        <div v-for="(column, columnIndex) in columns" :key="columnIndex" class="column">
-          <SkillGroup
-            v-for="(group, groupIndex) in column.groups"
-            :key="`${group.title}-${groupIndex}`"
-            :title="group.title"
-            :icons="group.icons"
-            :break-after="group.breakAfter || null"
-          />
-        </div>
-      </div>
 
-      <div class="subheading mb-3">{{ thirdParty.title }}</div>
-      <ul class="fa-ul mb-0">
-        <li v-for="item in thirdParty.items" :key="item">
-          <i class="fa-li fa fa-cog"></i> {{ item }}
-        </li>
+      <ul class="list-inline list-icons skills-featured mb-4">
+        <SkillIcon v-for="(icon, index) in featured" :key="`featured-${icon}-${index}`" :icon="icon" />
+      </ul>
+
+      <div class="subheading mb-2">Others</div>
+      <ul class="list-inline list-icons skills-others mb-0">
+        <SkillIcon v-for="(icon, index) in others" :key="`other-${icon}-${index}`" :icon="icon" />
       </ul>
     </div>
   </section>
 </template>
+
+<style scoped>
+.skills-featured {
+  font-size: 4.5rem;
+}
+
+.skills-others {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+</style>

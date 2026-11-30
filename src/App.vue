@@ -32,7 +32,7 @@ onMounted(() => {
     />
     <ExperienceSection :items="experience" />
     <EducationSection :items="education" />
-    <SkillsSection :columns="skills.columns" :third-party="skills.thirdParty" />
-    <ProjectsSection :items="projects" />
+    <SkillsSection :featured="skills.featured" :others="skills.others" />
+    <ProjectsSection :featured="projects.featured" :others-label="projects.othersLabel" />
   </div>
 </template>

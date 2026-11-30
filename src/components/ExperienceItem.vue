@@ -5,7 +5,7 @@ import { formatTimeline, formatDuration } from '../utils/duration.js'
 const props = defineProps({
   title: { type: String, required: true },
   company: { type: String, required: true },
-  description: { type: String, required: true },
+  description: { type: String, default: "" },
   start: { type: String, default: null },
   end: { type: String, default: null },
   yearOnly: { type: Boolean, default: false },
@@ -36,7 +36,7 @@ const dateLabel = computed(() => {
     <div class="resume-content mr-auto">
       <h3 class="mb-0">{{ title }}</h3>
       <div class="subheading">{{ company }}</div>
-      <p>{{ description }}</p>
+      <p v-if="description">{{ description }}</p>
     </div>
     <div class="resume-date text-md-end">
       <span class="text-primary">{{ dateLabel }}</span>
