@@ -247,8 +247,8 @@
           <div class="meta">Kairunizan (Roy) · In Progress · 2nd sprint</div>
         </div>
       </div>
-      <p class="lead">Ask: finish the payment security cluster before more mid-sprint security lands.</p>
-      <aside class="notes">Carry-out = not Done and not Canceled at sprint end (11). None reached a 3rd sprint yet (all nSprints=2 including Vol 92 already assigned). Carry-in: 5 issues had a sprint that started before Vol 91; all 5 finished. Also In QA: VET-24224 (Online Stripe charge path). Slack Stop Doing flagged VET-24694 pulled mid-sprint (that one did finish Done).</aside>
+      <p class="lead">Ask: finish the open payment security cluster in Vol 92. High-priority security can still join mid-sprint when capacity is free.</p>
+      <aside class="notes">Carry-out = not Done and not Canceled at sprint end (11). None reached a 3rd sprint yet (all nSprints=2 including Vol 92 already assigned). Carry-in: 5 issues had a sprint that started before Vol 91; all 5 finished. Also In QA: VET-24224 (Online Stripe charge path). VET-24694 was pulled mid-sprint as high priority and finished Done. Team stance: pull high-priority security when there is space.</aside>
     </section>
 
     <!-- 5. SCOPE -->
@@ -399,15 +399,15 @@
             <h3>Change</h3>
           </div>
           <ul>
-            <li>Stop pulling security into a running sprint (VET-24694 on 17 Nov). (Slack + Jira)</li>
-            <li>Three critical payment security items still In QA at close.</li>
+            <li>High-priority security mid-sprint is fine when capacity exists (VET-24694 Done). Still check what waits so planned work does not silently slip. (Team + Jira)</li>
+            <li>Three critical payment security items were still In QA at close.</li>
             <li>PRs without assignees miss the vetter-dev feed. (Slack)</li>
             <li>Laravel/void lint found only at PR stage. (Slack)</li>
             <li>Confirm owner and scope before moving the d-dynamic-table upgrade. (Slack)</li>
           </ul>
         </div>
       </div>
-      <aside class="notes">Retro themes from Slack canvas Retrospective (Sprint 91) plus Jira numbers above. Canvas Keep/Stop/Start mapped into Went well / Change.</aside>
+      <aside class="notes">Retro themes from Slack canvas Retrospective (Sprint 91) plus Jira numbers. Slack listed “Stop assigning security into the running sprint” for VET-24694. Team stance overrides that framing: high-priority security should be pulled when there is space. Change item is about an explicit capacity check, not a ban on mid-sprint security.</aside>
     </section>
 
     <!-- 9. ACTIONS -->
@@ -419,12 +419,12 @@
       <div class="rows">
         <div class="row" style="--i:0">
           <div class="chip sm c-pink"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <div class="txt"><div class="title">Close VET-24212 / 24220 / 24224 payment security before adding more criticals.</div><div class="meta">Tied to 11 carry-out items still open</div></div>
+          <div class="txt"><div class="title">Close VET-24212 / 24220 / 24224 payment security in Vol 92.</div><div class="meta">Tied to 11 carry-out items still open</div></div>
           <div class="pill who">Team</div>
         </div>
         <div class="row" style="--i:1">
           <div class="chip sm c-orange"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-          <div class="txt"><div class="title">Agree what drops when urgent security joins mid-sprint.</div><div class="meta">VET-24694 pattern · Slack Stop Doing</div></div>
+          <div class="txt"><div class="title">Keep pulling high-priority security when capacity is free. Name what waits when it joins.</div><div class="meta">VET-24694 finished Done · team policy</div></div>
           <div class="pill who">PO · Scrum master</div>
         </div>
         <div class="row" style="--i:2">
@@ -443,7 +443,7 @@
           <div class="pill who">Scrum master</div>
         </div>
       </div>
-      <aside class="notes">Owners marked as suggestions. Actions map 1:1 to carry-out security, mid-sprint security intake, PR assignee gap, lint timing, and ownership clarity from Slack Sprint 91 list.</aside>
+      <aside class="notes">Owners marked as suggestions. Mid-sprint high-priority security is allowed when the team has space. The paired ask is only to name what waits, not to block the pull. Other actions stay tied to open payment security, PR assignees, lint timing, and ownership clarity.</aside>
     </section>
 
     <!-- 10. THANKS -->
