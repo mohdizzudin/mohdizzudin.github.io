@@ -145,9 +145,63 @@
     .issue-table .dur.ok { color: #4F6E28; }
     .issue-table .dur.warn { color: #8F6200; }
     .issue-table .dur.over { color: #B0294F; }
+    .jira-report-bar {
+      align-self: stretch;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0 0 clamp(0.35rem, 1vw, 0.75rem);
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.65rem;
+      background: rgba(25, 13, 48, 0.08);
+      color: #190D30;
+      font-size: clamp(0.7rem, 1.05vw, 0.95rem);
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: break-all;
+    }
+    section.night .jira-report-bar {
+      background: rgba(244, 242, 248, 0.12);
+      color: #F4F2F8;
+    }
+    .jira-report-bar a {
+      color: #4A6BC4;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    section.night .jira-report-bar a { color: #FECB62; }
     @media (max-width: 900px) {
       .issue-table-wrap { max-height: none; }
       .table-count { margin-left: 0; }
+    }
+    @media print {
+      html, body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      @page {
+        size: landscape;
+        margin: 0.35in;
+      }
+      .deck > section {
+        min-height: auto;
+        height: auto;
+        overflow: visible;
+        page-break-after: always;
+        break-after: page;
+        justify-content: flex-start;
+      }
+      .deck > section:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .table-filters { display: none !important; }
+      #completed .issue-table-wrap {
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none;
+      }
+      aside.notes { display: none !important; }
     }
   </style>
 </head>
@@ -638,6 +692,10 @@
         });
       }
 
+      function markPrintReady() {
+        document.documentElement.setAttribute("data-print-ready", "1");
+      }
+
       fetch("completed-issues.json")
         .then(function (res) { return res.json(); })
         .then(function (rows) {
@@ -646,10 +704,12 @@
           fillSelect("filter-status", uniq("status"));
           fillSelect("filter-assignee", uniq("assignee"));
           render();
+          markPrintReady();
         })
         .catch(function (err) {
           document.getElementById("completed-count").textContent = "Could not load issues.";
           console.error(err);
+          markPrintReady();
         });
 
       document.getElementById("filter-type").addEventListener("change", function (e) {
@@ -675,6 +735,26 @@
           }
           render();
         });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var JIRA_REPORT_URL =
+        "https://daysmartsoftware.atlassian.net/jira/software/c/projects/VET/boards/303/reports/sprint-retrospective?sprint=19865";
+      document.querySelectorAll(".deck > section").forEach(function (sec) {
+        if (sec.querySelector(".jira-report-bar")) {
+          return;
+        }
+        var bar = document.createElement("div");
+        bar.className = "jira-report-bar";
+        bar.innerHTML =
+          'Jira Report: <a href="' +
+          JIRA_REPORT_URL +
+          '" target="_blank" rel="noopener noreferrer">' +
+          JIRA_REPORT_URL +
+          "</a>";
+        sec.insertBefore(bar, sec.firstChild);
       });
     })();
   </script>
