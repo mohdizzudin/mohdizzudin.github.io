@@ -2,23 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Vol 91 Sprint Review</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="deck.css" />
   <style>
-    html, body { margin: 0; background: #111; }
-    .deck { width: 1920px; margin: 0 auto; }
-    section { width: 1920px; min-height: 1080px; position: relative; overflow: hidden; }
+    html, body {
+      margin: 0;
+      background: #111;
+      overflow-x: hidden;
+    }
+    .deck {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+    }
     aside.notes { display: none; }
-    .chip svg, .chip.sm svg { width: 44px; height: 44px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .chip.sm svg { width: 34px; height: 34px; }
-    .photo { width: 620px; height: 824px; }
+    .chip svg,
+    .chip.sm svg {
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     .pill.neutral { background: #E9E5F1; color: #3B2B66; }
   </style>
 </head>
 <body>
-  <div class="deck">
+  <div class="deck" id="deck">
 
     <!-- 1. COVER -->
     <section id="cover" class="hero">
@@ -150,17 +163,17 @@
         <p class="lead">Busiest day Wed 18 Nov (13). Only 12% of resolutions in the last 3 working days. Zero pre-resolved.</p>
       </div>
       <div class="bars">
-        <div class="day" style="--i:0"><div class="val">6</div><div class="bar" style="height:84px"></div><div class="lbl">16</div></div>
-        <div class="day" style="--i:1"><div class="val">8</div><div class="bar" style="height:112px"></div><div class="lbl">17</div></div>
-        <div class="day" style="--i:2"><div class="val">13</div><div class="bar" style="height:182px"></div><div class="lbl">18</div></div>
-        <div class="day" style="--i:3"><div class="val">11</div><div class="bar" style="height:154px"></div><div class="lbl">19</div></div>
-        <div class="day" style="--i:4"><div class="val">6</div><div class="bar" style="height:84px"></div><div class="lbl">20</div></div>
+        <div class="day" style="--i:0"><div class="val">6</div><div class="bar" style="height:12vh"></div><div class="lbl">16</div></div>
+        <div class="day" style="--i:1"><div class="val">8</div><div class="bar" style="height:16vh"></div><div class="lbl">17</div></div>
+        <div class="day" style="--i:2"><div class="val">13</div><div class="bar" style="height:26vh"></div><div class="lbl">18</div></div>
+        <div class="day" style="--i:3"><div class="val">11</div><div class="bar" style="height:22vh"></div><div class="lbl">19</div></div>
+        <div class="day" style="--i:4"><div class="val">6</div><div class="bar" style="height:12vh"></div><div class="lbl">20</div></div>
         <div class="weekgap"></div>
-        <div class="day" style="--i:5"><div class="val">7</div><div class="bar" style="height:98px"></div><div class="lbl">23</div></div>
-        <div class="day" style="--i:6"><div class="val">0</div><div class="bar" style="height:8px"></div><div class="lbl">24</div></div>
-        <div class="day" style="--i:7"><div class="val">0</div><div class="bar hot" style="height:8px"></div><div class="lbl">25</div></div>
-        <div class="day" style="--i:8"><div class="val">7</div><div class="bar hot" style="height:98px"></div><div class="lbl">26</div></div>
-        <div class="day" style="--i:9"><div class="val">0</div><div class="bar hot" style="height:8px"></div><div class="lbl">27</div></div>
+        <div class="day" style="--i:5"><div class="val">7</div><div class="bar" style="height:14vh"></div><div class="lbl">23</div></div>
+        <div class="day" style="--i:6"><div class="val">0</div><div class="bar" style="height:0.6vh"></div><div class="lbl">24</div></div>
+        <div class="day" style="--i:7"><div class="val">0</div><div class="bar hot" style="height:0.6vh"></div><div class="lbl">25</div></div>
+        <div class="day" style="--i:8"><div class="val">7</div><div class="bar hot" style="height:14vh"></div><div class="lbl">26</div></div>
+        <div class="day" style="--i:9"><div class="val">0</div><div class="bar hot" style="height:0.6vh"></div><div class="lbl">27</div></div>
       </div>
       <div class="legend">
         <div class="key-item"><div class="dot cool"></div><div class="kl">Earlier days</div></div>
