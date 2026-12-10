@@ -248,6 +248,27 @@
     font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.84rem;
     color: #cbd5e1; margin: 12px 0;
   }
+
+  .diagram-box {
+    width: 100%;
+    overflow-x: auto;
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0 18px;
+  }
+  .diagram-box svg {
+    display: block;
+    min-width: 720px;
+    width: 100%;
+    height: auto;
+  }
+  .diagram-caption {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: -8px 0 16px;
+  }
   .flow-box {
     background: #0b1120; border: 1px dashed var(--border); border-radius: 12px;
     padding: 16px; margin: 14px 0; font-size: 0.9rem; color: #cbd5e1;
@@ -415,35 +436,207 @@
   jobs/                     # or sqlite db</pre>
   </section>
 
+  
   <section id="workflows">
-    <h2 class="section-title">4. Workflows (infrastructure)</h2>
+    <h2 class="section-title">4. Workflows (infrastructure diagrams)</h2>
+    <p>Visual map of Telegram → dispatcher → pool → named agents on Mac and Ubuntu. Tables under each diagram keep the rules readable.</p>
+
+    <h3>4.0 System map (big picture)</h3>
+    <div class="diagram-box" aria-label="System architecture diagram">
+      <svg viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/>
+          </marker>
+          <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 1 L10 5 L0 9 z" fill="#22c55e"/>
+          </marker>
+          <marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 1 L10 5 L0 9 z" fill="#f59e0b"/>
+          </marker>
+        </defs>
+        <rect width="980" height="520" fill="#0b1120"/>
+        <text x="24" y="36" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">NAMED AGENT POOL · CONTROL + WORKERS</text>
+
+        <rect x="24" y="60" width="200" height="150" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="40" y="92" fill="#38bdf8" font-size="15" font-weight="700" font-family="IBM Plex Sans, sans-serif">You</text>
+        <text x="40" y="118" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Telegram (standard)</text>
+        <text x="40" y="138" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Slack / Cursor later</text>
+        <text x="40" y="158" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Phone or laptop</text>
+        <text x="40" y="186" fill="#86efac" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Tailscale mesh</text>
+
+        <rect x="280" y="70" width="220" height="130" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+        <text x="296" y="102" fill="#d8b4fe" font-size="15" font-weight="700" font-family="IBM Plex Sans, sans-serif">Dispatcher (Mac)</text>
+        <text x="296" y="126" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Parse Dev1 / no name</text>
+        <text x="296" y="146" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Apply priority settings</text>
+        <text x="296" y="166" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Create job + lease</text>
+
+        <rect x="560" y="70" width="200" height="130" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="576" y="102" fill="#7dd3fc" font-size="15" font-weight="700" font-family="IBM Plex Sans, sans-serif">Pool registry</text>
+        <text x="576" y="126" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Agents + host map</text>
+        <text x="576" y="146" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Heartbeats alive?</text>
+        <text x="576" y="166" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Lease / queue</text>
+
+        <line x1="224" y1="135" x2="274" y2="135" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="500" y1="135" x2="552" y2="135" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="80" y="280" width="380" height="200" rx="14" fill="#111827" stroke="#334155" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="100" y="310" fill="#94a3b8" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">MAC HOST (dispatcher + workers)</text>
+        <rect x="110" y="330" width="140" height="70" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+        <text x="128" y="360" fill="#86efac" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Dev1</text>
+        <text x="128" y="380" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">coding · MCP</text>
+        <rect x="270" y="330" width="140" height="70" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+        <text x="288" y="360" fill="#86efac" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">QA1</text>
+        <text x="288" y="380" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">WebdriverIO</text>
+        <text x="110" y="440" fill="#64748b" font-size="11" font-family="IBM Plex Sans, sans-serif">workstation-up · heartbeats</text>
+
+        <rect x="520" y="280" width="420" height="200" rx="14" fill="#111827" stroke="#f97316" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="540" y="310" fill="#fdba74" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">UBUNTU HOST (preferred worker)</text>
+        <rect x="550" y="330" width="150" height="70" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+        <text x="568" y="360" fill="#86efac" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Dev2</text>
+        <text x="568" y="380" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">coding · MCP</text>
+        <rect x="720" y="330" width="180" height="70" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="738" y="360" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Dev1 (optional)</text>
+        <text x="738" y="380" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">if you move the name</text>
+        <text x="550" y="440" fill="#64748b" font-size="11" font-family="IBM Plex Sans, sans-serif">workstation-up · heartbeats</text>
+
+        <line x1="640" y1="200" x2="270" y2="275" stroke="#22c55e" stroke-width="2" marker-end="url(#arrg)"/>
+        <line x1="680" y1="200" x2="700" y2="275" stroke="#f59e0b" stroke-width="2" marker-end="url(#arro)"/>
+        <text x="700" y="240" fill="#fcd34d" font-size="11" font-family="IBM Plex Sans, sans-serif">claim by name / priority</text>
+      </svg>
+    </div>
+    <p class="diagram-caption">Control plane on Mac. Workers on Mac and Ubuntu. Agent names are portable.</p>
 
     <h3>4.1 Named agent (normal flow)</h3>
-    <div class="flow-box">
-      <strong>You (Telegram)</strong> → DispatcherBot parses <code>Dev1</code> + job →
-      <strong>Pool</strong> lookup Dev1 + heartbeat → create lease →
-      <strong>Worker host</strong> starts agent session →
-      <strong>MCP</strong> (Jira / git / WDIO) → result → Telegram reply → lease released.
+    <div class="diagram-box" aria-label="Named agent sequence diagram">
+      <svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg" role="img">
+        <rect width="980" height="420" fill="#0b1120"/>
+        <text x="24" y="32" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">SEQUENCE · “Dev1, check Jira VET-1111…”</text>
+        <!-- lifelines -->
+        <text x="70" y="70" fill="#38bdf8" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">You</text>
+        <text x="200" y="70" fill="#d8b4fe" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">Dispatcher</text>
+        <text x="360" y="70" fill="#7dd3fc" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">Pool</text>
+        <text x="500" y="70" fill="#86efac" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">Mac / Dev1</text>
+        <text x="680" y="70" fill="#fcd34d" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">MCP tools</text>
+        <line x1="85" y1="80" x2="85" y2="390" stroke="#334155" stroke-dasharray="3 4"/>
+        <line x1="230" y1="80" x2="230" y2="390" stroke="#334155" stroke-dasharray="3 4"/>
+        <line x1="380" y1="80" x2="380" y2="390" stroke="#334155" stroke-dasharray="3 4"/>
+        <line x1="540" y1="80" x2="540" y2="390" stroke="#334155" stroke-dasharray="3 4"/>
+        <line x1="720" y1="80" x2="720" y2="390" stroke="#334155" stroke-dasharray="3 4"/>
+
+        <defs>
+          <marker id="sarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
+          <marker id="sarrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#94a3b8"/></marker>
+        </defs>
+
+        <line x1="85" y1="110" x2="230" y2="110" stroke="#38bdf8" stroke-width="2" marker-end="url(#sarr)"/>
+        <text x="100" y="102" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">1 Telegram message</text>
+
+        <line x1="230" y1="150" x2="380" y2="150" stroke="#38bdf8" stroke-width="2" marker-end="url(#sarr)"/>
+        <text x="245" y="142" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">2 lookup Dev1 + heartbeat</text>
+
+        <line x1="380" y1="190" x2="230" y2="190" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#sarrb)"/>
+        <text x="250" y="182" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">3 Dev1 on Mac · alive</text>
+
+        <line x1="230" y1="230" x2="380" y2="230" stroke="#38bdf8" stroke-width="2" marker-end="url(#sarr)"/>
+        <text x="245" y="222" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">4 create lease</text>
+
+        <line x1="230" y1="270" x2="540" y2="270" stroke="#22c55e" stroke-width="2" marker-end="url(#sarr)"/>
+        <text x="300" y="262" fill="#86efac" font-size="11" font-family="IBM Plex Sans, sans-serif">5 notify Mac pool client → start Dev1</text>
+
+        <line x1="540" y1="310" x2="720" y2="310" stroke="#f59e0b" stroke-width="2" marker-end="url(#sarr)"/>
+        <text x="560" y="302" fill="#fcd34d" font-size="11" font-family="IBM Plex Sans, sans-serif">6 Jira / git / WDIO</text>
+
+        <line x1="720" y1="345" x2="540" y2="345" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#sarrb)"/>
+        <text x="560" y="337" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">7 work result</text>
+
+        <line x1="540" y1="375" x2="85" y2="375" stroke="#22c55e" stroke-width="2" marker-end="url(#sarr)"/>
+        <text x="200" y="367" fill="#86efac" font-size="11" font-family="IBM Plex Sans, sans-serif">8 Telegram reply · release lease</text>
+      </svg>
     </div>
     <ol>
       <li>Send Telegram text (standard channel).</li>
-      <li>Dispatcher parses optional agent name + instruction.</li>
-      <li>Pool looks up registration and heartbeat freshness.</li>
-      <li>If alive: create job + lease; notify that host’s pool client.</li>
-      <li>Host starts Claude Code / Cursor agent with MCP servers.</li>
-      <li>Agent works. Policy decides commit / PR / stop-for-human.</li>
+      <li>Dispatcher parses agent name + instruction.</li>
+      <li>Pool looks up registration and heartbeat.</li>
+      <li>Create job + lease; notify that host.</li>
+      <li>Agent runs with MCP. Policy decides commit / PR / stop.</li>
       <li>Result posts to Telegram. Lease released.</li>
     </ol>
 
-    <h3>4.2 No agent name (priority)</h3>
-    <ol>
-      <li>Message: <code>please check ticket VET-1111…</code> (no Dev1).</li>
-      <li>Dispatcher reads <code>settings.priority_hosts</code> e.g. <code>["ubuntu-mini","macbook-air"]</code>.</li>
-      <li>First host with fresh heartbeat and a free coding agent wins.</li>
-      <li>Same lease → execute → reply path as 4.1.</li>
-    </ol>
+    <h3>4.2 No agent name (priority routing)</h3>
+    <div class="diagram-box" aria-label="Priority routing flowchart">
+      <svg viewBox="0 0 980 460" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <marker id="parr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
+        </defs>
+        <rect width="980" height="460" fill="#0b1120"/>
+        <text x="24" y="32" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">FLOWCHART · unnamed job → priority_hosts</text>
+
+        <rect x="360" y="50" width="260" height="54" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="390" y="82" fill="#e2e8f0" font-size="13" font-family="IBM Plex Sans, sans-serif">Message has no agent name?</text>
+
+        <path d="M490 104 L490 130" stroke="#38bdf8" stroke-width="2" marker-end="url(#parr)"/>
+
+        <rect x="360" y="135" width="260" height="54" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+        <text x="400" y="167" fill="#e2e8f0" font-size="13" font-family="IBM Plex Sans, sans-serif">Read priority_hosts list</text>
+        <text x="405" y="182" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">[ubuntu-mini, macbook-air]</text>
+
+        <path d="M490 189 L490 215" stroke="#38bdf8" stroke-width="2" marker-end="url(#parr)"/>
+
+        <polygon points="490,220 590,270 490,320 390,270" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+        <text x="448" y="268" fill="#fcd34d" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">ubuntu alive?</text>
+        <text x="455" y="284" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">&amp; free agent?</text>
+
+        <path d="M590 270 L680 270" stroke="#22c55e" stroke-width="2" marker-end="url(#parr)"/>
+        <text x="610" y="258" fill="#86efac" font-size="11" font-family="IBM Plex Sans, sans-serif">yes</text>
+        <rect x="690" y="242" width="220" height="56" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+        <text x="715" y="275" fill="#86efac" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Assign Ubuntu worker</text>
+
+        <path d="M490 320 L490 350" stroke="#ef4444" stroke-width="2" marker-end="url(#parr)"/>
+        <text x="500" y="342" fill="#fca5a5" font-size="11" font-family="IBM Plex Sans, sans-serif">no</text>
+
+        <polygon points="490,355 590,395 490,435 390,395" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="455" y="400" fill="#7dd3fc" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">Mac alive?</text>
+
+        <path d="M590 395 L680 395" stroke="#22c55e" stroke-width="2" marker-end="url(#parr)"/>
+        <text x="610" y="383" fill="#86efac" font-size="11" font-family="IBM Plex Sans, sans-serif">yes</text>
+        <rect x="690" y="367" width="220" height="56" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+        <text x="730" y="400" fill="#7dd3fc" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Assign Mac worker</text>
+
+        <path d="M390 395 L280 395" stroke="#ef4444" stroke-width="2" marker-end="url(#parr)"/>
+        <text x="320" y="383" fill="#fca5a5" font-size="11" font-family="IBM Plex Sans, sans-serif">no</text>
+        <rect x="60" y="367" width="210" height="56" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+        <text x="85" y="400" fill="#fca5a5" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Queue or reply offline</text>
+      </svg>
+    </div>
 
     <h3>4.3 Multiple agents on one Mac</h3>
+    <div class="diagram-box" aria-label="Multiple agents on Mac">
+      <svg viewBox="0 0 980 340" xmlns="http://www.w3.org/2000/svg" role="img">
+        <rect width="980" height="340" fill="#0b1120"/>
+        <text x="24" y="32" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">ONE HOST · many named agents</text>
+        <rect x="40" y="60" width="900" height="240" rx="14" fill="#111827" stroke="#334155" stroke-width="2"/>
+        <text x="60" y="95" fill="#7dd3fc" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Mac · workstation-up → pool client heartbeats</text>
+
+        <rect x="70" y="120" width="250" height="140" rx="12" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+        <text x="90" y="155" fill="#86efac" font-size="16" font-weight="700" font-family="IBM Plex Sans, sans-serif">Dev1</text>
+        <text x="90" y="180" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">role: coding</text>
+        <text x="90" y="200" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">job: fix VET-1111</text>
+        <text x="90" y="230" fill="#22c55e" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">RUNNING</text>
+
+        <rect x="360" y="120" width="250" height="140" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+        <text x="380" y="155" fill="#94a3b8" font-size="16" font-weight="700" font-family="IBM Plex Sans, sans-serif">QA1</text>
+        <text x="380" y="180" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">role: WebdriverIO</text>
+        <text x="380" y="200" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">no matching message</text>
+        <text x="380" y="230" fill="#64748b" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">IDLE</text>
+
+        <rect x="650" y="120" width="250" height="140" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+        <text x="670" y="155" fill="#94a3b8" font-size="16" font-weight="700" font-family="IBM Plex Sans, sans-serif">Review1</text>
+        <text x="670" y="180" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">role: PR review</text>
+        <text x="670" y="200" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">queued if busy</text>
+        <text x="670" y="230" fill="#64748b" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">IDLE</text>
+      </svg>
+    </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Event</th><th>What happens</th><th>Reference</th></tr></thead>
@@ -451,25 +644,106 @@
           <tr><td><code>Dev1, fix VET-1111</code></td><td>Only Dev1 runs. QA1 idle.</td><td>This page</td></tr>
           <tr><td><code>QA1, run wdio on branch x</code></td><td>QA1 runs WebdriverIO.</td><td><a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WDIO</a></td></tr>
           <tr><td>Two jobs for Dev1</td><td>Second waits until lease frees (unless parallel slots enabled).</td><td>settings.json</td></tr>
-          <tr><td><code>workstation-up</code></td><td>Pool client + heartbeats for all local agents resume.</td><td>This page</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>4.4 Mac + Ubuntu both alive</h3>
-    <p>Assume priority prefers Ubuntu for unnamed jobs. Dev1 currently registered on Mac.</p>
+    <div class="diagram-box" aria-label="Dual host routing">
+      <svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <marker id="darr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
+          <marker id="darrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#22c55e"/></marker>
+          <marker id="darro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#f59e0b"/></marker>
+        </defs>
+        <rect width="980" height="420" fill="#0b1120"/>
+        <text x="24" y="32" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">BOTH ALIVE · named vs unnamed</text>
+
+        <rect x="40" y="60" width="200" height="70" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="60" y="100" fill="#e2e8f0" font-size="13" font-family="IBM Plex Sans, sans-serif">Telegram message</text>
+
+        <rect x="300" y="50" width="200" height="90" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+        <text x="320" y="85" fill="#d8b4fe" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Dispatcher</text>
+        <text x="320" y="108" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">parse name?</text>
+        <text x="320" y="126" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">both hosts alive</text>
+
+        <line x1="240" y1="95" x2="292" y2="95" stroke="#38bdf8" stroke-width="2" marker-end="url(#darr)"/>
+
+        <rect x="60" y="220" width="380" height="160" rx="12" fill="#111827" stroke="#22c55e" stroke-width="2"/>
+        <text x="80" y="250" fill="#86efac" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Case A · “Dev1, fix…”</text>
+        <text x="80" y="278" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Dev1 registered on Mac</text>
+        <text x="80" y="302" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">→ Mac runs (ignore Ubuntu priority)</text>
+        <text x="80" y="340" fill="#22c55e" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">NAME WINS OVER PRIORITY</text>
+
+        <rect x="520" y="220" width="420" height="160" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="2"/>
+        <text x="540" y="250" fill="#fcd34d" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Case B · “fix VET-1111” (no name)</text>
+        <text x="540" y="278" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">priority: ubuntu-mini first</text>
+        <text x="540" y="302" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">→ Ubuntu free coding agent runs</text>
+        <text x="540" y="340" fill="#f59e0b" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">PRIORITY PICKS HOST</text>
+
+        <line x1="360" y1="140" x2="220" y2="215" stroke="#22c55e" stroke-width="2" marker-end="url(#darrg)"/>
+        <line x1="440" y1="140" x2="700" y2="215" stroke="#f59e0b" stroke-width="2" marker-end="url(#darro)"/>
+        <text x="250" y="175" fill="#86efac" font-size="11" font-family="IBM Plex Sans, sans-serif">named</text>
+        <text x="560" y="175" fill="#fcd34d" font-size="11" font-family="IBM Plex Sans, sans-serif">unnamed</text>
+      </svg>
+    </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Message</th><th>Alive</th><th>Who runs</th><th>Reference</th></tr></thead>
         <tbody>
           <tr><td><code>Dev1, fix VET-1111</code></td><td>Both</td><td><strong>Mac</strong> (Dev1 registered there)</td><td>Pool registry</td></tr>
           <tr><td><code>fix VET-1111</code> (no name)</td><td>Both</td><td><strong>Ubuntu</strong> free coding agent</td><td>priority settings</td></tr>
-          <tr><td>Move Dev1 registration to Ubuntu</td><td>Both</td><td>Next <code>Dev1, …</code> on <strong>Ubuntu</strong></td><td>agents/*.json</td></tr>
+          <tr><td>Move Dev1 to Ubuntu</td><td>Both</td><td>Next <code>Dev1, …</code> on <strong>Ubuntu</strong></td><td>agents/*.json</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>4.5 One or both offline</h3>
+    <h3>4.5 One or both offline (failover)</h3>
+    <div class="diagram-box" aria-label="Offline failover diagram">
+      <svg viewBox="0 0 980 480" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <marker id="farr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
+        </defs>
+        <rect width="980" height="480" fill="#0b1120"/>
+        <text x="24" y="32" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">FAILOVER MATRIX · alive / offline</text>
+
+        <!-- row headers -->
+        <rect x="40" y="70" width="200" height="80" rx="10" fill="#1e293b" stroke="#334155"/>
+        <text x="60" y="115" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">Scenario</text>
+
+        <rect x="260" y="70" width="210" height="80" rx="10" fill="#1e293b" stroke="#22c55e"/>
+        <text x="280" y="100" fill="#86efac" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">Ubuntu ON · Mac OFF</text>
+        <text x="280" y="125" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">unnamed → Ubuntu</text>
+        <text x="280" y="142" fill="#fca5a5" font-size="11" font-family="IBM Plex Sans, sans-serif">Dev1 on Mac → offline msg</text>
+
+        <rect x="490" y="70" width="210" height="80" rx="10" fill="#1e293b" stroke="#38bdf8"/>
+        <text x="510" y="100" fill="#7dd3fc" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">Mac ON · Ubuntu OFF</text>
+        <text x="510" y="125" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">unnamed → Mac</text>
+        <text x="510" y="142" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">Dev1 on Mac → Mac</text>
+
+        <rect x="720" y="70" width="220" height="80" rx="10" fill="#1e293b" stroke="#ef4444"/>
+        <text x="740" y="100" fill="#fca5a5" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">Both OFF</text>
+        <text x="740" y="125" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">reply offline / queue</text>
+        <text x="740" y="142" fill="#fca5a5" font-size="11" font-family="IBM Plex Sans, sans-serif">no silent invent</text>
+
+        <!-- visual hosts -->
+        <rect x="80" y="200" width="360" height="220" rx="14" fill="#111827" stroke="#334155" stroke-width="2"/>
+        <text x="100" y="235" fill="#7dd3fc" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Mac</text>
+        <circle cx="160" cy="300" r="36" fill="#052e16" stroke="#22c55e" stroke-width="3"/>
+        <text x="142" y="305" fill="#86efac" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">ON</text>
+        <circle cx="300" cy="300" r="36" fill="#450a0a" stroke="#ef4444" stroke-width="3"/>
+        <text x="278" y="305" fill="#fca5a5" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">OFF</text>
+        <text x="100" y="380" fill="#64748b" font-size="11" font-family="IBM Plex Sans, sans-serif">heartbeat missing → skip host</text>
+
+        <rect x="520" y="200" width="400" height="220" rx="14" fill="#111827" stroke="#334155" stroke-width="2"/>
+        <text x="540" y="235" fill="#fdba74" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Ubuntu</text>
+        <circle cx="600" cy="300" r="36" fill="#052e16" stroke="#22c55e" stroke-width="3"/>
+        <text x="582" y="305" fill="#86efac" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">ON</text>
+        <circle cx="760" cy="300" r="36" fill="#450a0a" stroke="#ef4444" stroke-width="3"/>
+        <text x="738" y="305" fill="#fca5a5" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">OFF</text>
+        <text x="540" y="380" fill="#64748b" font-size="11" font-family="IBM Plex Sans, sans-serif">priority only among alive hosts</text>
+      </svg>
+    </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Message</th><th>Mac</th><th>Ubuntu</th><th>Result</th><th>Reference</th></tr></thead>
@@ -477,20 +751,50 @@
           <tr><td><code>Dev1,…</code> on Mac</td><td>Off</td><td>On</td><td>Reply: Dev1 offline (optional reassign if settings allow)</td><td>Dispatcher</td></tr>
           <tr><td>unnamed job</td><td>Off</td><td>On</td><td>Ubuntu takes it</td><td>priority</td></tr>
           <tr><td>unnamed job</td><td>On</td><td>Off</td><td>Mac takes it</td><td>priority</td></tr>
-          <tr><td>any</td><td>Off</td><td>Off</td><td>Both offline; queue or reject per settings. No silent invent.</td><td>settings.json</td></tr>
+          <tr><td>any</td><td>Off</td><td>Off</td><td>Both offline; queue or reject. No silent invent.</td><td>settings.json</td></tr>
         </tbody>
       </table>
     </div>
 
     <h3>4.6 Boot after both offline</h3>
-    <ol>
-      <li>Jobs with <code>queue_when_offline=true</code> sit in pool DB.</li>
-      <li>Host boots → <code>workstation-up</code> → heartbeats → dispatcher assigns queued priority jobs.</li>
-      <li>Named jobs wait until the owning host is back (or you re-register the name elsewhere).</li>
-    </ol>
+    <div class="diagram-box" aria-label="Boot recovery timeline">
+      <svg viewBox="0 0 980 300" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <marker id="barr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
+        </defs>
+        <rect width="980" height="300" fill="#0b1120"/>
+        <text x="24" y="32" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">TIMELINE · power on → workstation-up → drain queue</text>
+
+        <rect x="40" y="80" width="160" height="90" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+        <text x="60" y="120" fill="#fca5a5" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Both offline</text>
+        <text x="60" y="145" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">jobs queued</text>
+
+        <line x1="210" y1="125" x2="250" y2="125" stroke="#38bdf8" stroke-width="2" marker-end="url(#barr)"/>
+
+        <rect x="260" y="80" width="180" height="90" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+        <text x="280" y="120" fill="#fcd34d" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Host boots</text>
+        <text x="280" y="145" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">login / AC power</text>
+
+        <line x1="450" y1="125" x2="490" y2="125" stroke="#38bdf8" stroke-width="2" marker-end="url(#barr)"/>
+
+        <rect x="500" y="80" width="200" height="90" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="520" y="115" fill="#7dd3fc" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">workstation-up</text>
+        <text x="520" y="138" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">Tailscale + pool client</text>
+        <text x="520" y="155" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">heartbeats resume</text>
+
+        <line x1="710" y1="125" x2="750" y2="125" stroke="#38bdf8" stroke-width="2" marker-end="url(#barr)"/>
+
+        <rect x="760" y="80" width="180" height="90" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+        <text x="780" y="120" fill="#86efac" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Drain queue</text>
+        <text x="780" y="145" fill="#cbd5e1" font-size="11" font-family="IBM Plex Sans, sans-serif">priority + named</text>
+
+        <text x="40" y="230" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">Named jobs wait until the host that owns that agent name is back (or you re-register the name elsewhere).</text>
+        <text x="40" y="255" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">Unnamed queued jobs go to the first alive host in priority_hosts.</text>
+      </svg>
+    </div>
   </section>
 
-  <section id="mac-install">
+<section id="mac-install">
     <h2 class="section-title">5. How to implement on Mac (first host)</h2>
     <div class="callout ok">
       <strong>Strategy:</strong> maintain current environment. Do not migrate everything into Docker. Install missing pieces only (Tailscale, pool/dispatcher, WebdriverIO where needed).

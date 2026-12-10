@@ -164,6 +164,11 @@
     background: linear-gradient(180deg, rgba(56,189,248,0.08), var(--surface));
     border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-top: 18px;
   }
+  .diagram-box {
+    width: 100%; overflow-x: auto; background: #0b1120; border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; margin: 12px 0 16px;
+  }
+  .diagram-box svg { display: block; min-width: 680px; width: 100%; height: auto; }
   .table-wrap { overflow-x: auto; margin: 12px 0; }
   table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
   th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; vertical-align: top; }
@@ -596,19 +601,40 @@ mkdir -p ~/ai-workstation/{config/agents,bin,logs,jobs}
   </section>
 
   <section id="architecture">
-    <h2 class="section-title">4. Architecture (short)</h2>
+    <h2 class="section-title">4. Architecture diagrams</h2>
+    <div class="diagram-box" aria-label="Pool architecture">
+      <svg viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
+          <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#22c55e"/></marker>
+        </defs>
+        <rect width="980" height="360" fill="#0b1120"/>
+        <text x="24" y="30" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">SETUP TARGET · Telegram pool with Mac + Ubuntu workers</text>
+        <rect x="30" y="55" width="170" height="70" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="50" y="95" fill="#e2e8f0" font-size="13" font-family="IBM Plex Sans, sans-serif">Telegram you</text>
+        <rect x="250" y="55" width="190" height="70" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+        <text x="270" y="85" fill="#d8b4fe" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Dispatcher</text>
+        <text x="270" y="105" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">Mac steps 1–7</text>
+        <rect x="490" y="55" width="170" height="70" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="515" y="95" fill="#7dd3fc" font-size="13" font-family="IBM Plex Sans, sans-serif">Pool + lease</text>
+        <line x1="200" y1="90" x2="242" y2="90" stroke="#38bdf8" stroke-width="2" marker-end="url(#a1)"/>
+        <line x1="440" y1="90" x2="482" y2="90" stroke="#38bdf8" stroke-width="2" marker-end="url(#a1)"/>
+        <rect x="80" y="180" width="360" height="140" rx="12" fill="#111827" stroke="#22c55e" stroke-width="2"/>
+        <text x="100" y="215" fill="#86efac" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Mac workers</text>
+        <text x="100" y="245" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Dev1 · QA1 · …</text>
+        <text x="100" y="270" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">MCP + WebdriverIO</text>
+        <rect x="520" y="180" width="400" height="140" rx="12" fill="#111827" stroke="#f97316" stroke-width="2"/>
+        <text x="540" y="215" fill="#fdba74" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Ubuntu workers (steps 8–13)</text>
+        <text x="540" y="245" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Dev2 · optional moved Dev1</text>
+        <text x="540" y="270" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">preferred for unnamed jobs</text>
+        <line x1="560" y1="125" x2="250" y2="175" stroke="#22c55e" stroke-width="2" marker-end="url(#a2)"/>
+        <line x1="600" y1="125" x2="700" y2="175" stroke="#f59e0b" stroke-width="2" marker-end="url(#a1)"/>
+        <text x="700" y="340" fill="#64748b" font-size="11" font-family="IBM Plex Sans, sans-serif">Full diagram set → docs workflows</text>
+      </svg>
+    </div>
     <div class="card">
-      <pre>Telegram → Dispatcher (Mac) → Pool (registry + lease)
-              ↓                        ↓
-     Mac agents (Dev1, …)      Ubuntu agents (Dev2, …)
-              ↓                        ↓
-           MCP + WebdriverIO on whichever host claimed the job
-              ↓
-     Telegram reply (commit/PR per settings)
-
-Priority (unnamed): ubuntu-mini → macbook-air
-Named: always the host where that agent is registered</pre>
-      <p style="margin-bottom:0;">Details: <a href="multi-agent-ai.html#workflows">documentation workflows</a> · <a href="multi-agent-ai.html#ubuntu-install">Ubuntu install</a></p>
+      <p><strong>Named</strong> → host where that agent is registered. <strong>Unnamed</strong> → <code>priority_hosts</code> among alive workers (Ubuntu first).</p>
+      <p style="margin-bottom:0;">Full sequence, priority flowchart, failover, and boot timeline: <a href="multi-agent-ai.html#workflows">documentation workflows</a> · <a href="multi-agent-ai.html#ubuntu-install">Ubuntu install</a></p>
     </div>
   </section>
 
