@@ -282,6 +282,21 @@
   .tag-no { background: rgba(148,163,184,0.2); color: #cbd5e1; }
   .tag-opt { background: rgba(245,158,11,0.2); color: #fcd34d; }
 
+  footer.page-footer {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    padding: 20px 40px 36px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    transition: margin-left 0.25s ease, width 0.25s ease;
+  }
+  body.sidebar-compact footer.page-footer {
+    margin-left: var(--sidebar-compact-width);
+    width: calc(100% - var(--sidebar-compact-width));
+  }
+
   @media (max-width: 900px) {
     nav {
       transform: translateX(-100%);
@@ -295,6 +310,9 @@
     body.sidebar-compact nav a.nav-item { justify-content: flex-start; padding: 8px 10px; }
     main, body.sidebar-compact main {
       margin-left: 0; width: 100%; padding: 72px 18px 40px;
+    }
+    footer.page-footer, body.sidebar-compact footer.page-footer {
+      margin-left: 0; width: 100%; padding: 18px 18px 32px;
     }
     #mobile-menu-btn { display: inline-flex !important; }
   }
@@ -317,10 +335,11 @@
     <li><a class="nav-item" href="#glossary" data-label="1. Glossary"><span class="nav-num">1</span><span class="nav-label">Glossary</span></a></li>
     <li><a class="nav-item" href="#software" data-label="2. Software"><span class="nav-num">2</span><span class="nav-label">Software</span></a></li>
     <li><a class="nav-item" href="#docker-n8n" data-label="3. Docker &amp; n8n"><span class="nav-num">3</span><span class="nav-label">Docker &amp; n8n</span></a></li>
-    <li><a class="nav-item" href="#workflows" data-label="4. Workflows"><span class="nav-num">4</span><span class="nav-label">Workflows</span></a></li>
-    <li><a class="nav-item" href="#mac-install" data-label="5. Mac install"><span class="nav-num">5</span><span class="nav-label">Mac install</span></a></li>
-    <li><a class="nav-item" href="#ubuntu-install" data-label="6. Ubuntu install"><span class="nav-num">6</span><span class="nav-label">Ubuntu install</span></a></li>
-    <li><a class="nav-item" href="#answers" data-label="7. Direct answers"><span class="nav-num">7</span><span class="nav-label">Direct answers</span></a></li>
+    <li><a class="nav-item" href="#system-flow" data-label="4. System flow"><span class="nav-num">4</span><span class="nav-label">System flow</span></a></li>
+    <li><a class="nav-item" href="#workflows" data-label="5. Workflows"><span class="nav-num">5</span><span class="nav-label">Workflows</span></a></li>
+    <li><a class="nav-item" href="#mac-install" data-label="6. Mac install"><span class="nav-num">6</span><span class="nav-label">Mac install</span></a></li>
+    <li><a class="nav-item" href="#ubuntu-install" data-label="7. Ubuntu install"><span class="nav-num">7</span><span class="nav-label">Ubuntu install</span></a></li>
+    <li><a class="nav-item" href="#answers" data-label="8. Direct answers"><span class="nav-num">8</span><span class="nav-label">Direct answers</span></a></li>
   </ul>
   <div class="sidebar-link-cross">
     <a href="multi-agent-ai-flow.html">Open setup flow (Mac + Ubuntu) →</a>
@@ -334,7 +353,8 @@
     <h1>Named Agent Pool (Mac first, Ubuntu second)</h1>
     <p>Architecture for sending work from Telegram (later Slack / Cursor / Claude) into a shared agent pool. Named agents like <code>Dev1</code> are portable across machines. QA uses WebdriverIO. Docker and n8n are optional, not required for v1.</p>
     <div class="header-actions">
-      <a class="btn btn-primary" href="multi-agent-ai-flow.html">Setup flow (Mac + Ubuntu)</a>
+      <a class="btn btn-primary" href="#system-flow">Read system flow</a>
+      <a class="btn btn-ghost" href="multi-agent-ai-flow.html">Setup flow (Mac + Ubuntu)</a>
       <button class="btn btn-ghost" type="button" onclick="toggleCompact()">Toggle compact panel</button>
     </div>
   </header>
@@ -343,10 +363,11 @@
     <h2 class="section-title">0. Overview (locked model)</h2>
     <div class="card">
       <ul>
-        <li><strong>Entry:</strong> Telegram is the standard front door. Slack / Cursor / Claude can call the same pool API later.</li>
-        <li><strong>Pool:</strong> Machines register. Agents have unique portable names (<code>Dev1</code>, <code>Dev2</code>, …).</li>
+        <li><strong>Entry:</strong> Telegram bot is the standard front door (cloud). A Mac <strong>dispatcher</strong> pulls messages over the internet. Slack / Cursor / Claude can call the same pool API later.</li>
+        <li><strong>Pool:</strong> Machines register. Agents have unique portable names (<code>Dev1</code>, <code>Dev2</code>, …). Registry is software state, not Tailscale.</li>
+        <li><strong>Mesh:</strong> Tailscale connects Mac ↔ Ubuntu for heartbeats and job handoff. It is not how Telegram arrives.</li>
         <li><strong>Roles:</strong> One laptop can host multiple named agents.</li>
-        <li><strong>Routing:</strong> Message may name <code>Dev1</code>, or omit a name so the dispatcher uses priority settings (example: Ubuntu preferred when alive, else Mac).</li>
+        <li><strong>Routing:</strong> Message may name <code>Dev1</code>, or omit a name so the dispatcher uses priority settings (example: Ubuntu preferred when alive, else Mac). Agents do not elect by pinging each other.</li>
         <li><strong>Work:</strong> Agent runs like a Cursor chat via MCP (Jira, git, browser tools). Commit / PR-to-QA policy is a later setting.</li>
         <li><strong>QA:</strong> WebdriverIO (not Playwright).</li>
         <li><strong>Power:</strong> Any laptop may power off. After boot, one command (<code>workstation-up</code>) starts local services.</li>
@@ -371,9 +392,9 @@
       <table>
         <thead><tr><th>Term</th><th>What it is</th><th>Why we use it</th><th>Reference</th></tr></thead>
         <tbody>
-          <tr><td>Telegram entry</td><td>Chat bot you message. Standardized front door.</td><td>One place to send “Dev1, check VET-1111…” from phone.</td><td><a href="https://core.telegram.org/bots/" target="_blank" rel="noopener">Bots intro</a> · <a href="https://core.telegram.org/bots/tutorial" target="_blank" rel="noopener">Tutorial</a> · <a href="https://core.telegram.org/bots/api/" target="_blank" rel="noopener">Bot API</a></td></tr>
-          <tr><td>Pool</td><td>Registry of machines + named agents + heartbeats.</td><td>Knows who can take work.</td><td><a href="https://redis.io/docs/latest/develop/data-types/lists/" target="_blank" rel="noopener">Redis lists</a> (optional later)</td></tr>
-          <tr><td>Dispatcher</td><td>Parses message, resolves agent or priority, assigns job.</td><td>Named route or failover by settings.</td><td><a href="https://core.telegram.org/bots/api/" target="_blank" rel="noopener">Bot API</a> · <a href="https://grammy.dev/guide/getting-started" target="_blank" rel="noopener">grammY</a></td></tr>
+          <tr><td>Telegram entry</td><td>You message a <em>bot</em>. Telegram cloud holds updates. Laptops do not need the Telegram app.</td><td>One place to send “Dev1, check VET-1111…” from phone.</td><td><a href="https://core.telegram.org/bots/" target="_blank" rel="noopener">Bots intro</a> · <a href="https://core.telegram.org/bots/tutorial" target="_blank" rel="noopener">Tutorial</a> · <a href="https://core.telegram.org/bots/api/" target="_blank" rel="noopener">Bot API</a> · <a href="#system-flow">System flow</a></td></tr>
+          <tr><td>Pool / registry</td><td>Software map of machines + named agents + heartbeats + leases.</td><td>Knows who can take work. Not the Tailscale VPN.</td><td><a href="https://redis.io/docs/latest/develop/data-types/lists/" target="_blank" rel="noopener">Redis lists</a> (optional later) · <a href="#system-flow">System flow</a></td></tr>
+          <tr><td>Dispatcher</td><td>Mac process that pulls Bot API updates, parses, assigns jobs, replies.</td><td>Named route or failover by settings. Single decision maker.</td><td><a href="https://core.telegram.org/bots/api/" target="_blank" rel="noopener">Bot API</a> · <a href="https://grammy.dev/guide/getting-started" target="_blank" rel="noopener">grammY</a></td></tr>
           <tr><td>Named agent (<code>Dev1</code>)</td><td>Portable identity + role. One live host at a time.</td><td>Address people-like names; move name between laptops.</td><td>This page</td></tr>
           <tr><td>Worker host</td><td>Mac or Ubuntu laptop running agents.</td><td>Runs git, MCP, WebdriverIO, Cursor.</td><td>—</td></tr>
           <tr><td>Heartbeat</td><td>Periodic alive signal.</td><td>Skip offline hosts; expire leases.</td><td><a href="https://redis.io/docs/" target="_blank" rel="noopener">Redis docs</a></td></tr>
@@ -394,7 +415,7 @@
         <thead><tr><th>Name</th><th>Role</th><th>Required v1?</th><th>Reference</th></tr></thead>
         <tbody>
           <tr><td>Telegram Bot API + grammY</td><td>Receive/send Telegram; dispatcher.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://core.telegram.org/bots/api/" target="_blank" rel="noopener">Bot API</a> · <a href="https://grammy.dev/guide/getting-started" target="_blank" rel="noopener">grammY</a> · <a href="https://core.telegram.org/bots/samples" target="_blank" rel="noopener">Samples</a></td></tr>
-          <tr><td>Tailscale</td><td>Private mesh VPN between hosts / phone.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">macOS</a> · <a href="https://tailscale.com/docs/install/linux" target="_blank" rel="noopener">Linux</a></td></tr>
+          <tr><td>Tailscale</td><td>Private mesh VPN between hosts (Mac ↔ Ubuntu). Not the Telegram path.</td><td><span class="tag tag-yes">Yes</span> for multi-host</td><td><a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">macOS</a> · <a href="https://tailscale.com/docs/install/linux" target="_blank" rel="noopener">Linux</a> · <a href="#system-flow">System flow</a></td></tr>
           <tr><td>Node.js + npm</td><td>Dispatcher, pool client, WebdriverIO.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://nodejs.org/en/download" target="_blank" rel="noopener">Node</a> · <a href="https://docs.npmjs.com/" target="_blank" rel="noopener">npm</a></td></tr>
           <tr><td>Claude Code / Cursor Agent</td><td>Runs coding/analysis with MCP.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude MCP</a> · <a href="https://cursor.com/docs" target="_blank" rel="noopener">Cursor</a></td></tr>
           <tr><td>WebdriverIO</td><td>E2E / UI verification.</td><td><span class="tag tag-yes">Yes (QA)</span></td><td><a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">Getting started</a> · <a href="https://webdriver.io/docs/why-webdriverio/" target="_blank" rel="noopener">Why WDIO</a></td></tr>
@@ -436,12 +457,150 @@
   jobs/                     # or sqlite db</pre>
   </section>
 
-  
-  <section id="workflows">
-    <h2 class="section-title">4. Workflows (infrastructure diagrams)</h2>
-    <p>Visual map of Telegram → dispatcher → pool → named agents on Mac and Ubuntu. Tables under each diagram keep the rules readable.</p>
+  <section id="system-flow">
+    <h2 class="section-title">4. System flow (how a message becomes work)</h2>
+    <p>This section is the spine. The <a href="#workflows">Workflows</a> diagrams below are the same story in pictures. Read this first if Telegram, Tailscale, and the pool feel mixed together.</p>
 
-    <h3>4.0 System map (big picture)</h3>
+    <div class="callout info">
+      <strong>Short answer:</strong> You message a <em>Telegram bot</em> (cloud). A <em>Pool Dispatcher</em> process on the <strong>Mac</strong> pulls that message from Telegram over normal internet. The dispatcher asks the <em>pool registry</em> who is alive and who should run. It then tells that laptop’s pool client to start the agent. <strong>Tailscale is not how Telegram arrives.</strong> Tailscale is the private mesh so Mac and Ubuntu can talk to each other for heartbeats, leases, and job handoff.
+    </div>
+
+    <h3>4.1 Common mix-up (what this is not)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Guess</th><th>Actual design</th></tr></thead>
+        <tbody>
+          <tr><td>Both laptops open the Telegram app and somehow “catch” the chat.</td><td><strong>No.</strong> Neither laptop needs the Telegram desktop/mobile app for the pool. Only <strong>you</strong> use Telegram (usually on your phone) to talk to the <strong>bot</strong>.</td></tr>
+          <tr><td>Agents ping each other until a winner takes the job.</td><td><strong>No election ping fight.</strong> Each host’s pool client sends <strong>heartbeats</strong> into the pool registry. The <strong>dispatcher</strong> (one process, on Mac in v1) reads the registry + <code>priority_hosts</code> and assigns one job.</td></tr>
+          <tr><td>Tailscale = receiving Telegram.</td><td><strong>No.</strong> Telegram path = phone ↔ Telegram cloud ↔ Mac dispatcher (HTTPS). Tailscale path = Mac ↔ Ubuntu (and later phone if you want) for private host-to-host traffic.</td></tr>
+          <tr><td>Installing Tailscale is “creating the pool registry.”</td><td><strong>Partially related only.</strong> Tailscale gives stable private IPs so hosts can reach each other. The <strong>pool registry</strong> is software state (agents, hosts, heartbeats, leases) inside the dispatcher / shared store, not the VPN itself.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2 Two networks (keep them separate)</h3>
+    <div class="diagram-box" aria-label="Two networks diagram">
+      <svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <marker id="tarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
+          <marker id="tarrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#22c55e"/></marker>
+          <marker id="tarro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#f59e0b"/></marker>
+        </defs>
+        <rect width="980" height="420" fill="#0b1120"/>
+        <text x="24" y="32" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">NETWORK A · TELEGRAM (PUBLIC INTERNET) · NETWORK B · TAILSCALE (PRIVATE MESH)</text>
+
+        <rect x="24" y="52" width="932" height="160" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+        <text x="40" y="80" fill="#38bdf8" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">A · How a Telegram message reaches the Mac</text>
+        <rect x="48" y="100" width="150" height="80" rx="10" fill="#1e293b" stroke="#38bdf8"/>
+        <text x="68" y="135" fill="#e2e8f0" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">You (phone)</text>
+        <text x="68" y="155" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">Telegram app</text>
+        <line x1="198" y1="140" x2="248" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#tarr)"/>
+        <rect x="250" y="100" width="200" height="80" rx="10" fill="#1e293b" stroke="#a855f7"/>
+        <text x="270" y="130" fill="#d8b4fe" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Telegram cloud</text>
+        <text x="270" y="150" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">Bot API stores updates</text>
+        <text x="270" y="168" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">hosted by Telegram</text>
+        <line x1="450" y1="140" x2="500" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#tarr)"/>
+        <rect x="502" y="100" width="420" height="80" rx="10" fill="#1e293b" stroke="#22c55e"/>
+        <text x="522" y="130" fill="#86efac" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Mac · Pool Dispatcher (Node + grammY)</text>
+        <text x="522" y="150" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">long-poll / webhook to api.telegram.org</text>
+        <text x="522" y="168" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">needs internet · not Tailscale</text>
+
+        <rect x="24" y="230" width="932" height="160" rx="12" fill="#111827" stroke="#22c55e" stroke-width="2"/>
+        <text x="40" y="258" fill="#86efac" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">B · What Tailscale is for (after the message is already on Mac)</text>
+        <rect x="48" y="280" width="280" height="80" rx="10" fill="#1e293b" stroke="#38bdf8"/>
+        <text x="68" y="315" fill="#7dd3fc" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Mac · dispatcher + pool</text>
+        <text x="68" y="335" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">100.x IP · heartbeats · leases</text>
+        <line x1="328" y1="320" x2="400" y2="320" stroke="#22c55e" stroke-width="2" marker-end="url(#tarrg)"/>
+        <text x="340" y="308" fill="#86efac" font-size="11" font-family="IBM Plex Sans, sans-serif">mesh</text>
+        <rect x="402" y="280" width="280" height="80" rx="10" fill="#1e293b" stroke="#f97316"/>
+        <text x="422" y="315" fill="#fdba74" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Ubuntu · pool client</text>
+        <text x="422" y="335" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">100.y IP · claim job · run agent</text>
+        <line x1="682" y1="320" x2="740" y2="320" stroke="#f59e0b" stroke-width="2" marker-end="url(#tarro)"/>
+        <rect x="742" y="280" width="190" height="80" rx="10" fill="#1e293b" stroke="#64748b"/>
+        <text x="760" y="315" fill="#94a3b8" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">Optional later</text>
+        <text x="760" y="335" fill="#64748b" font-size="11" font-family="IBM Plex Sans, sans-serif">phone on Tailscale</text>
+      </svg>
+    </div>
+    <p class="diagram-caption">Telegram uses the public internet into the Mac dispatcher. Tailscale connects your machines to each other for pool traffic.</p>
+
+    <h3>4.3 Where each piece lives</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Piece</th><th>Where it runs</th><th>Job</th></tr></thead>
+        <tbody>
+          <tr><td>Telegram (your chat UI)</td><td>Your phone or any Telegram client</td><td>You type <code>Dev1, fix VET-1111</code> to the bot.</td></tr>
+          <tr><td>Telegram Bot API / cloud</td><td>Telegram’s servers</td><td>Holds the bot, stores updates, delivers replies back to your chat.</td></tr>
+          <tr><td>Pool Dispatcher</td><td><strong>Mac only in v1</strong> (Node + grammY)</td><td>Pulls bot updates, parses name vs unnamed, talks to pool, creates lease, sends Telegram replies.</td></tr>
+          <tr><td>Pool registry</td><td>Process/state next to the dispatcher (file/sqlite now; Redis later if needed)</td><td>Map of hosts, named agents (<code>Dev1</code>), heartbeats, leases, queue.</td></tr>
+          <tr><td>Pool client</td><td>Every worker laptop (Mac + Ubuntu)</td><td>Registers agents, sends heartbeats, receives “run this job”, starts the agent.</td></tr>
+          <tr><td>Named agent (<code>Dev1</code>)</td><td>One live host at a time (config says which)</td><td>Does the work with MCP / Cursor / Claude Code / WebdriverIO.</td></tr>
+          <tr><td>Tailscale</td><td>Every host that joins the mesh</td><td>Private reachability (<code>100.x</code>) so Mac dispatcher can notify Ubuntu (and see heartbeats) without opening home-router ports.</td></tr>
+          <tr><td><code>priority_hosts</code></td><td><code>~/ai-workstation/config/settings.json</code> on the control plane</td><td>Ordered preference when the message has <strong>no</strong> agent name.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.4 Step-by-step: one message</h3>
+    <ol>
+      <li>You open Telegram on your phone and send text to <strong>your bot</strong> (example: <code>Dev1, summarize VET-1111</code> or unnamed <code>fix VET-1111</code>).</li>
+      <li>Telegram cloud stores that update for the bot. Your Mac does <strong>not</strong> need Tailscale for this step. It needs normal internet.</li>
+      <li>The <strong>Pool Dispatcher on Mac</strong> receives the update (long-poll <code>getUpdates</code> or a webhook). This is why the dispatcher “can hear Telegram” even though Telegram is cloud-hosted: the Mac process talks to <code>api.telegram.org</code>.</li>
+      <li>Dispatcher parses: is there a named agent? What is the instruction?</li>
+      <li>Dispatcher consults the <strong>pool registry</strong>:
+        <ul style="margin:8px 0 8px 18px;">
+          <li><strong>Named</strong> (<code>Dev1, …</code>): find which host currently owns <code>Dev1</code>. If that host’s heartbeat is fresh, assign there. Name wins over priority.</li>
+          <li><strong>Unnamed</strong>: walk <code>priority_hosts</code> (example <code>["ubuntu-mini","macbook-air"]</code>). First host that is alive and has a free matching agent wins.</li>
+        </ul>
+      </li>
+      <li>Dispatcher creates a <strong>job + lease</strong> so two hosts cannot take the same work.</li>
+      <li>Dispatcher notifies that host’s <strong>pool client</strong>. If the winner is Ubuntu, that notify travels over <strong>Tailscale</strong> (or another private path you configure). If the winner is the Mac itself, it is local.</li>
+      <li>Pool client starts the agent. Agent uses MCP tools (Jira, git, WDIO). When done, result goes back to the dispatcher, which posts a <strong>Telegram reply</strong> and releases the lease.</li>
+    </ol>
+
+    <h3>4.5 Pool registry vs Tailscale (setup Step 2)</h3>
+    <div class="card">
+      <p>On the interactive setup page, <strong>Step 2 Install Tailscale</strong> is networking prep for the mesh. It is <strong>not</strong> the pool registry itself.</p>
+      <ul style="margin-left:18px;color:#e2e8f0;">
+        <li><strong>Tailscale:</strong> “Can Mac reach Ubuntu at a stable private IP?”</li>
+        <li><strong>Pool registry:</strong> “Which agents exist, which host owns them, who is alive, who holds which lease?” Built in later steps when you create <code>~/ai-workstation</code>, the dispatcher, and pool clients.</li>
+      </ul>
+      <p style="margin-top:10px;margin-bottom:0;">You install Tailscale early so when Ubuntu joins, heartbeats and job notify already have a path. A single Mac can still receive Telegram without Ubuntu, as long as the dispatcher has internet.</p>
+    </div>
+
+    <h3>4.6 Priority (how the “preferred” agent gets work)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Message</th><th>Who decides</th><th>Who runs</th></tr></thead>
+        <tbody>
+          <tr><td><code>Dev1, fix VET-1111</code></td><td>Pool registry (where <code>Dev1</code> is registered + heartbeat)</td><td>That host only. Priority list is ignored.</td></tr>
+          <tr><td><code>fix VET-1111</code> (no name)</td><td>Dispatcher + <code>priority_hosts</code> + alive heartbeats</td><td>First preferred host that is up and free (Ubuntu before Mac in the default example).</td></tr>
+          <tr><td>Preferred host asleep / offline</td><td>Same priority walk, skip dead heartbeats</td><td>Next host in the list (Mac failover).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Agents do not race each other for unnamed jobs. They only report “I’m alive / I’m free.” The dispatcher picks once and issues one lease.</p>
+
+    <h3>4.7 What must be running for Telegram → work</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Need</th><th>Required?</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Your Telegram app (phone)</td><td>To send / read</td><td>Human side only.</td></tr>
+          <tr><td>Telegram app on Mac / Ubuntu</td><td><span class="tag tag-no">No</span></td><td>Bot API replaces that.</td></tr>
+          <tr><td>Mac online + dispatcher process</td><td><span class="tag tag-yes">Yes</span> for v1</td><td>Control plane. If Mac is fully off, bot updates wait until dispatcher is back (or you later move control plane).</td></tr>
+          <tr><td>Tailscale on Mac</td><td>Needed for multi-host pool</td><td>Single-host Mac-only dry run can still pull Telegram without Ubuntu. Mesh matters when a second laptop joins.</td></tr>
+          <tr><td>Ubuntu + Tailscale + pool client</td><td>For Ubuntu workers</td><td>Heartbeats so priority can select Ubuntu.</td></tr>
+          <tr><td><code>caffeinate</code> / no sleep</td><td><span class="tag tag-opt">Later</span></td><td>Optional. Sleeping Mac pauses dispatcher until wake.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="workflows">
+    <h2 class="section-title">5. Workflows (infrastructure diagrams)</h2>
+    <p>Visual map of Telegram → dispatcher → pool → named agents on Mac and Ubuntu. Read <a href="#system-flow">System flow</a> first for the Telegram-vs-Tailscale split. Tables under each diagram keep the rules readable.</p>
+
+    <h3>5.0 System map (big picture)</h3>
     <div class="diagram-box" aria-label="System architecture diagram">
       <svg viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg" role="img">
         <defs>
@@ -460,15 +619,15 @@
 
         <rect x="24" y="60" width="200" height="150" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
         <text x="40" y="92" fill="#38bdf8" font-size="15" font-weight="700" font-family="IBM Plex Sans, sans-serif">You</text>
-        <text x="40" y="118" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Telegram (standard)</text>
+        <text x="40" y="118" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Telegram bot chat</text>
         <text x="40" y="138" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Slack / Cursor later</text>
-        <text x="40" y="158" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Phone or laptop</text>
-        <text x="40" y="186" fill="#86efac" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">Tailscale mesh</text>
+        <text x="40" y="158" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Phone (Telegram app)</text>
+        <text x="40" y="186" fill="#94a3b8" font-size="11" font-weight="600" font-family="IBM Plex Sans, sans-serif">via Telegram cloud</text>
 
         <rect x="280" y="70" width="220" height="130" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
         <text x="296" y="102" fill="#d8b4fe" font-size="15" font-weight="700" font-family="IBM Plex Sans, sans-serif">Dispatcher (Mac)</text>
-        <text x="296" y="126" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Parse Dev1 / no name</text>
-        <text x="296" y="146" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Apply priority settings</text>
+        <text x="296" y="126" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Pull Bot API updates</text>
+        <text x="296" y="146" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Parse name / priority</text>
         <text x="296" y="166" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">Create job + lease</text>
 
         <rect x="560" y="70" width="200" height="130" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
@@ -503,11 +662,12 @@
         <line x1="640" y1="200" x2="270" y2="275" stroke="#22c55e" stroke-width="2" marker-end="url(#arrg)"/>
         <line x1="680" y1="200" x2="700" y2="275" stroke="#f59e0b" stroke-width="2" marker-end="url(#arro)"/>
         <text x="700" y="240" fill="#fcd34d" font-size="11" font-family="IBM Plex Sans, sans-serif">claim by name / priority</text>
+        <text x="560" y="250" fill="#86efac" font-size="11" font-family="IBM Plex Sans, sans-serif">Tailscale mesh = host↔host only</text>
       </svg>
     </div>
-    <p class="diagram-caption">Control plane on Mac. Workers on Mac and Ubuntu. Agent names are portable.</p>
+    <p class="diagram-caption">Control plane on Mac. Telegram reaches the Mac over the public internet. Tailscale connects Mac workers to Ubuntu workers. Agent names are portable.</p>
 
-    <h3>4.1 Named agent (normal flow)</h3>
+    <h3>5.1 Named agent (normal flow)</h3>
     <div class="diagram-box" aria-label="Named agent sequence diagram">
       <svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg" role="img">
         <rect width="980" height="420" fill="#0b1120"/>
@@ -563,7 +723,7 @@
       <li>Result posts to Telegram. Lease released.</li>
     </ol>
 
-    <h3>4.2 No agent name (priority routing)</h3>
+    <h3>5.2 No agent name (priority routing)</h3>
     <div class="diagram-box" aria-label="Priority routing flowchart">
       <svg viewBox="0 0 980 460" xmlns="http://www.w3.org/2000/svg" role="img">
         <defs>
@@ -610,7 +770,7 @@
       </svg>
     </div>
 
-    <h3>4.3 Multiple agents on one Mac</h3>
+    <h3>5.3 Multiple agents on one Mac</h3>
     <div class="diagram-box" aria-label="Multiple agents on Mac">
       <svg viewBox="0 0 980 340" xmlns="http://www.w3.org/2000/svg" role="img">
         <rect width="980" height="340" fill="#0b1120"/>
@@ -648,7 +808,7 @@
       </table>
     </div>
 
-    <h3>4.4 Mac + Ubuntu both alive</h3>
+    <h3>5.4 Mac + Ubuntu both alive</h3>
     <div class="diagram-box" aria-label="Dual host routing">
       <svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg" role="img">
         <defs>
@@ -698,7 +858,7 @@
       </table>
     </div>
 
-    <h3>4.5 One or both offline (failover)</h3>
+    <h3>5.5 One or both offline (failover)</h3>
     <div class="diagram-box" aria-label="Offline failover diagram">
       <svg viewBox="0 0 980 480" xmlns="http://www.w3.org/2000/svg" role="img">
         <defs>
@@ -756,7 +916,7 @@
       </table>
     </div>
 
-    <h3>4.6 Boot after both offline</h3>
+    <h3>5.6 Boot after both offline</h3>
     <div class="diagram-box" aria-label="Boot recovery timeline">
       <svg viewBox="0 0 980 300" xmlns="http://www.w3.org/2000/svg" role="img">
         <defs>
@@ -795,7 +955,7 @@
   </section>
 
 <section id="mac-install">
-    <h2 class="section-title">5. How to implement on Mac (first host)</h2>
+    <h2 class="section-title">6. How to implement on Mac (first host)</h2>
     <div class="callout ok">
       <strong>Strategy:</strong> maintain current environment. Do not migrate everything into Docker. Install missing pieces only (Tailscale, pool/dispatcher, WebdriverIO where needed).
     </div>
@@ -822,7 +982,7 @@
   </section>
 
   <section id="ubuntu-install">
-    <h2 class="section-title">6. Second laptop: Ubuntu 24.04 LTS (preferred)</h2>
+    <h2 class="section-title">7. Second laptop: Ubuntu 24.04 LTS (preferred)</h2>
     <div class="table-wrap">
       <table>
         <thead><tr><th>OS</th><th>Pros</th><th>Cons</th><th>Verdict</th><th>Reference</th></tr></thead>
@@ -865,9 +1025,15 @@
   </section>
 
   <section id="answers">
-    <h2 class="section-title">7. Direct answers</h2>
+    <h2 class="section-title">8. Direct answers</h2>
     <div class="card">
       <ul>
+        <li><strong>Telegram → what?</strong> Your message goes to a <em>bot</em> in Telegram’s cloud. The Mac <strong>Pool Dispatcher</strong> pulls it via Bot API. Full path: <a href="#system-flow">System flow</a>.</li>
+        <li><strong>Do laptops open Telegram?</strong> No. Only you chat with the bot. Laptops run dispatcher / pool client processes.</li>
+        <li><strong>How can a laptop receive a cloud Telegram message?</strong> The Mac dispatcher calls Telegram over normal internet (long-poll or webhook). Tailscale is not required for that hop.</li>
+        <li><strong>Role of Tailscale?</strong> Private mesh between Mac and Ubuntu for heartbeats, leases, and job notify. Not the Telegram inbox.</li>
+        <li><strong>Is Tailscale the pool registry?</strong> No. Tailscale = network. Pool registry = software map of agents, hosts, heartbeats, leases.</li>
+        <li><strong>Who picks the preferred agent?</strong> The dispatcher, using named route or <code>priority_hosts</code> + alive heartbeats. Agents do not vote by pinging each other.</li>
         <li><strong>Docker?</strong> Not needed to start. Keep Mac as-is; add Tailscale + pool + agents. Docker only later for optional Redis/n8n.</li>
         <li><strong>n8n?</strong> Optional visual Zapier. Spine is Telegram dispatcher + pool + named agents + MCP.</li>
         <li><strong><code>ai-workstation</code>?</strong> Local project/config home and start scripts, not containers.</li>
@@ -878,6 +1044,8 @@
     <p><a class="btn btn-primary" href="multi-agent-ai-flow.html">Continue to interactive setup flow →</a></p>
   </section>
 </main>
+
+<footer class="page-footer">mohdizzudin@2026</footer>
 
 <script>
   const SIDEBAR_KEY = 'multi_agent_docs_sidebar_compact_v1';

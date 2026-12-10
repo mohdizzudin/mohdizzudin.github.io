@@ -174,6 +174,20 @@
   th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; vertical-align: top; }
   th { background: var(--surface-alt); color: var(--accent); }
   tr:last-child td { border-bottom: none; }
+  footer.page-footer {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    padding: 20px 40px 36px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    transition: margin-left 0.25s ease, width 0.25s ease;
+  }
+  body.sidebar-compact footer.page-footer {
+    margin-left: var(--sidebar-compact-width);
+    width: calc(100% - var(--sidebar-compact-width));
+  }
   @media (max-width: 900px) {
     nav { transform: translateX(-100%); width: min(86vw, 300px) !important; }
     body.sidebar-mobile-open nav { transform: translateX(0); }
@@ -182,6 +196,9 @@
     body.sidebar-compact .sidebar-hint { display: block; }
     body.sidebar-compact nav a.nav-item { justify-content: flex-start; padding: 8px 10px; }
     main, body.sidebar-compact main { margin-left: 0; width: 100%; padding: 72px 18px 40px; }
+    footer.page-footer, body.sidebar-compact footer.page-footer {
+      margin-left: 0; width: 100%; padding: 18px 18px 32px;
+    }
     #mobile-menu-btn { display: inline-flex !important; }
   }
   #mobile-menu-btn { display: none; position: fixed; top: 14px; left: 14px; z-index: 120; }
@@ -261,6 +278,7 @@
         <li style="margin-bottom:6px;">AI-owned steps: execute, write <code>.agent-log-box</code>, mark completed, continue.</li>
         <li style="margin-bottom:6px;">Human steps: set <code>waiting_human</code>, stop until submit on this page.</li>
         <li style="margin-bottom:6px;">Dispatcher stays on Mac. Ubuntu joins as worker with heartbeats. Priority prefers Ubuntu for unnamed jobs when alive.</li>
+        <li style="margin-bottom:6px;">If the human asks how Telegram/Tailscale/pool fit together: point them to <a href="multi-agent-ai.html#system-flow" target="_blank" rel="noopener">System flow</a>. Telegram = Bot API into Mac dispatcher. Tailscale = Mac↔Ubuntu mesh. Pool registry = software map, not the VPN.</li>
       </ol>
     </div>
   </section>
@@ -304,7 +322,7 @@
           </div>
           <span class="status-pill pill-pending" id="pill-2">Pending</span>
         </div>
-        <p><strong>Host:</strong> Mac · <strong>Owner:</strong> Hybrid. Install Tailscale Standalone, sign in, paste IP. <a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">Tailscale macOS</a></p>
+        <p><strong>Host:</strong> Mac · <strong>Owner:</strong> Hybrid. Install Tailscale Standalone, sign in, paste IP. This is the <strong>private mesh</strong> for Mac ↔ Ubuntu heartbeats/jobs later. It is <strong>not</strong> how Telegram arrives (that is Bot API → Mac dispatcher) and it is <strong>not</strong> the pool registry itself. See <a href="multi-agent-ai.html#system-flow" target="_blank" rel="noopener">System flow docs</a>. <a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">Tailscale macOS</a></p>
         
         
         <div class="human-request-box" id="req-box-2">
@@ -656,6 +674,8 @@ mkdir -p ~/ai-workstation/{config/agents,bin,logs,jobs}
     </div>
   </section>
 </main>
+
+<footer class="page-footer">mohdizzudin@2026</footer>
 
 <script id="agent-state-json" type="application/json">
 {
