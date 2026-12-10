@@ -1,4 +1,4 @@
-# Agent rules — mohdizzudin.github.io
+not ju# Agent rules — mohdizzudin.github.io
 
 This repo is GitHub Pages for `mohdizzudin.github.io` (source: `master` at `/`).
 
