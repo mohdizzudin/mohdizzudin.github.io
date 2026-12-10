@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Named Agent Pool — Interactive Setup Flow (Mac first)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #273549;
+    --border: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --purple: #a855f7;
+    --code-bg: #0b1120;
+    --sidebar-width: 280px;
+    --sidebar-compact-width: 56px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh;
+  }
+  a { color: var(--accent); }
+  nav {
+    width: var(--sidebar-width); background: #0b1120; border-right: 1px solid var(--border);
+    padding: 20px 14px; position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto; z-index: 100;
+    transition: width 0.25s ease, padding 0.25s ease;
+  }
+  body.sidebar-compact nav { width: var(--sidebar-compact-width); padding: 16px 8px; }
+  .sidebar-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+  nav h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  body.sidebar-compact nav h2,
+  body.sidebar-compact .sidebar-link-cross,
+  body.sidebar-compact .nav-label,
+  body.sidebar-compact .sidebar-progress-text,
+  body.sidebar-compact .sidebar-hint { display: none; }
+  .collapse-btn {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    padding: 5px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 700;
+  }
+  nav ul { list-style: none; }
+  nav li { margin-bottom: 4px; position: relative; }
+  nav a.nav-item {
+    display: flex; align-items: center; gap: 10px; color: var(--text-muted);
+    text-decoration: none; font-size: 0.88rem; padding: 8px 10px; border-radius: 8px;
+  }
+  nav a.nav-item:hover { background: var(--surface); color: var(--text); }
+  .nav-num {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; background: var(--surface);
+    border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 700; color: var(--accent);
+  }
+  body.sidebar-compact nav a.nav-item { justify-content: center; padding: 8px 0; }
+  body.sidebar-compact nav a.nav-item[data-label]:hover::after {
+    content: attr(data-label); position: absolute; left: calc(100% + 10px); top: 50%;
+    transform: translateY(-50%); background: #020617; color: var(--text); border: 1px solid var(--accent);
+    padding: 8px 12px; border-radius: 8px; white-space: nowrap; font-size: 0.82rem; font-weight: 600;
+    z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.45); pointer-events: none;
+  }
+  .sidebar-progress {
+    margin-top: 18px; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  }
+  body.sidebar-compact .sidebar-progress { padding: 8px 4px; }
+  .progress-bar-bg { width: 100%; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .progress-bar-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.3s ease; }
+  .sidebar-link-cross { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .sidebar-link-cross a {
+    display: block; text-decoration: none; background: rgba(168,85,247,0.12); color: #d8b4fe;
+    border: 1px solid rgba(168,85,247,0.35); border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; font-weight: 700;
+  }
+  .sidebar-hint { margin-top: 10px; font-size: 0.72rem; color: var(--text-muted); }
+
+  main {
+    margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width));
+    padding: 36px 40px 64px; transition: margin-left 0.25s ease, width 0.25s ease;
+  }
+  body.sidebar-compact main {
+    margin-left: var(--sidebar-compact-width); width: calc(100% - var(--sidebar-compact-width));
+  }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 22px; margin-bottom: 28px; }
+  .badge {
+    display: inline-block; background: rgba(56,189,248,0.15); color: var(--accent);
+    border: 1px solid rgba(56,189,248,0.3); padding: 4px 12px; border-radius: 999px;
+    font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;
+  }
+  header h1 { font-size: 1.75rem; margin-bottom: 10px; }
+  header p { color: var(--text-muted); max-width: 860px; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  button, .btn {
+    font-weight: 700; border: none; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-size: 0.86rem;
+  }
+  .btn-primary { background: var(--accent); color: #0f172a; }
+  .btn-success { background: var(--success); color: #052e16; }
+  .btn-ghost { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+  section { margin-bottom: 40px; scroll-margin-top: 24px; }
+  h2.section-title {
+    font-size: 1.3rem; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1.05rem; color: var(--accent); margin: 14px 0 8px; }
+  p { margin-bottom: 12px; color: #e2e8f0; }
+  code {
+    font-family: "IBM Plex Mono", Consolas, monospace; background: rgba(15,23,42,0.85);
+    padding: 2px 6px; border-radius: 4px; font-size: 0.86em; color: #7dd3fc;
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; white-space: pre-wrap; word-break: break-word;
+    font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.84rem; color: #cbd5e1; margin: 12px 0;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;
+  }
+  .step-card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--border);
+    border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;
+  }
+  .step-card[data-status="completed"] {
+    border-left-color: var(--success);
+    background: linear-gradient(90deg, rgba(34,197,94,0.06) 0%, var(--surface) 25%);
+  }
+  .step-card[data-status="in_progress"] {
+    border-left-color: var(--accent);
+    background: linear-gradient(90deg, rgba(56,189,248,0.08) 0%, var(--surface) 25%);
+  }
+  .step-card[data-status="waiting_human"] {
+    border-left-color: var(--warning);
+    background: linear-gradient(90deg, rgba(245,158,11,0.1) 0%, var(--surface) 25%);
+  }
+  .step-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .step-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .step-checkbox { width: 22px; height: 22px; accent-color: var(--success); cursor: pointer; }
+  .step-title { font-size: 1.08rem; font-weight: 700; }
+  .step-card[data-status="completed"] .step-title { text-decoration: line-through; color: var(--text-muted); }
+  .status-pill {
+    padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .pill-pending { background: rgba(148,163,184,0.2); color: #cbd5e1; }
+  .pill-in_progress { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+  .pill-waiting_human { background: rgba(245,158,11,0.25); color: #fcd34d; }
+  .pill-completed { background: rgba(34,197,94,0.2); color: #86efac; }
+  .human-request-box {
+    margin-top: 12px; padding: 14px; border-radius: 10px;
+    background: rgba(245,158,11,0.1); border: 1px dashed var(--warning);
+  }
+  .human-request-box h4 { color: #fcd34d; font-size: 0.92rem; margin-bottom: 8px; }
+  .agent-log-box {
+    margin-top: 12px; padding: 12px; border-radius: 8px; background: var(--code-bg);
+    border: 1px solid var(--border); font-size: 0.82rem; color: #94a3b8;
+    font-family: "IBM Plex Mono", Consolas, monospace; white-space: pre-wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 10px 0; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
+  .form-group input, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 0.9rem; font-family: inherit;
+  }
+  .handshake-panel {
+    background: linear-gradient(180deg, rgba(56,189,248,0.08), var(--surface));
+    border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-top: 18px;
+  }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; vertical-align: top; }
+  th { background: var(--surface-alt); color: var(--accent); }
+  tr:last-child td { border-bottom: none; }
+
+  @media (max-width: 900px) {
+    nav { transform: translateX(-100%); width: min(86vw, 300px) !important; }
+    body.sidebar-mobile-open nav { transform: translateX(0); }
+    body.sidebar-compact .nav-label, body.sidebar-compact nav h2,
+    body.sidebar-compact .sidebar-link-cross, body.sidebar-compact .sidebar-progress-text { display: block; }
+    body.sidebar-compact nav a.nav-item { justify-content: flex-start; padding: 8px 10px; }
+    main, body.sidebar-compact main { margin-left: 0; width: 100%; padding: 72px 18px 40px; }
+    #mobile-menu-btn { display: inline-flex !important; }
+  }
+  #mobile-menu-btn { display: none; position: fixed; top: 14px; left: 14px; z-index: 120; }
+</style>
+</head>
+<body>
+<button id="mobile-menu-btn" class="btn-ghost" type="button" onclick="document.body.classList.toggle('sidebar-mobile-open')">Menu</button>
+
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <h2>Setup flow</h2>
+    <button class="collapse-btn" type="button" onclick="toggleCompact()" title="Compact panel">«</button>
+  </div>
+  <ul>
+    <li><a class="nav-item" href="#ai-protocol" data-label="0. AI protocol"><span class="nav-num">0</span><span class="nav-label">AI protocol</span></a></li>
+    <li><a class="nav-item" href="#steps" data-label="1. Setup steps"><span class="nav-num">1</span><span class="nav-label">Setup steps</span></a></li>
+    <li><a class="nav-item" href="#handshake" data-label="2. Handshake"><span class="nav-num">2</span><span class="nav-label">Handshake</span></a></li>
+    <li><a class="nav-item" href="#architecture" data-label="3. Architecture"><span class="nav-num">3</span><span class="nav-label">Architecture</span></a></li>
+    <li><a class="nav-item" href="#readiness" data-label="4. Mac readiness"><span class="nav-num">4</span><span class="nav-label">Mac readiness</span></a></li>
+  </ul>
+  <div class="sidebar-progress">
+    <div class="sidebar-progress-text" style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;">
+      <span>Progress</span><span id="progress-text">0 / 7</span>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-bar"></div></div>
+    <button class="btn-ghost sidebar-progress-text" style="width:100%;font-size:0.78rem;padding:7px;" type="button" onclick="resetAllProgress()">Reset</button>
+  </div>
+  <div class="sidebar-link-cross">
+    <a href="multi-agent-ai.html">← Documentation</a>
+  </div>
+  <p class="sidebar-hint">Compact = numbers only. Hover for title.</p>
+</nav>
+
+<main>
+  <header>
+    <span class="badge">Interactive setup · Mac = first host + dispatcher</span>
+    <h1>Named Agent Pool — Setup Progress Flow</h1>
+    <p>Track Mac-first setup for the Telegram → pool → named agent model. Feed this page to Claude Code / Cursor. Tick steps, submit human answers, copy the JSON handshake payload. Full architecture lives in the <a href="multi-agent-ai.html">documentation</a>.</p>
+    <div class="header-actions">
+      <a class="btn btn-primary" href="multi-agent-ai.html">Open documentation</a>
+      <button class="btn-ghost" type="button" onclick="toggleCompact()">Toggle compact panel</button>
+      <button class="btn-ghost" type="button" onclick="copyMasterPromptForAI()">Copy AI master prompt</button>
+      <span id="copy-toast" style="color:var(--success);font-size:0.85rem;display:none;align-self:center;">Copied!</span>
+    </div>
+  </header>
+
+  <section id="ai-protocol">
+    <h2 class="section-title">0. AI Agent Execution Protocol</h2>
+    <div class="card" style="border-left:4px solid var(--purple);">
+      <p><strong>When fed this HTML / JSON state:</strong></p>
+      <ol style="margin-left:20px;color:#e2e8f0;">
+        <li style="margin-bottom:6px;">Read <code>#agent-state-json</code> and <code>localStorage['ai_named_agent_pool_flow_v1']</code>.</li>
+        <li style="margin-bottom:6px;">Find <code>current_active_step</code>. Execute host-native Mac commands only (no Docker required for v1).</li>
+        <li style="margin-bottom:6px;">If the step is AI-owned: run commands, write verification into the step’s <code>.agent-log-box</code>, mark completed, continue.</li>
+        <li style="margin-bottom:6px;">If human input is required: set <code>waiting_human</code>, stop, ask the human to submit on this page.</li>
+        <li style="margin-bottom:6px;">QA uses <strong>WebdriverIO</strong>, not Playwright. Prefer Ubuntu later as second host. See docs for pool / priority rules.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2 class="section-title">1. Interactive setup steps (Mac first)</h2>
+    <div id="setup-steps-container">
+
+      <div class="step-card" id="step-1" data-step="1" data-owner="human" data-status="waiting_human">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(1, this.checked)">
+            <span class="step-title">Step 1: Mac power / network prep</span>
+          </div>
+          <span class="status-pill pill-waiting_human" id="pill-1">Waiting for Human</span>
+        </div>
+        <p><strong>Owner:</strong> Human. On AC power, reduce sleep for long runs (or plan to use <code>caffeinate</code> in <code>workstation-up</code>). Note chip (Apple Silicon), RAM, username, Wi‑Fi or Ethernet.</p>
+        <div class="human-request-box" id="req-box-1">
+          <h4>Human confirmation</h4>
+          <ul style="margin-left:18px;margin-bottom:10px;font-size:0.9rem;">
+            <li>Mac can stay on AC when hosting</li>
+            <li>Sleep policy noted (or will use caffeinate)</li>
+            <li>Username + RAM recorded</li>
+          </ul>
+          <div class="form-group">
+            <label for="input-1">Confirmation</label>
+            <input type="text" id="input-1" placeholder="Ready | M4 | 16GB | user: NAME | AC sleep noted">
+          </div>
+          <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(1)">Submit Step 1</button>
+        </div>
+        <div class="agent-log-box" id="log-1">Waiting for human prep confirmation.</div>
+      </div>
+
+      <div class="step-card" id="step-2" data-step="2" data-owner="hybrid" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(2, this.checked)">
+            <span class="step-title">Step 2: Install Tailscale + note IP</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-2">Pending</span>
+        </div>
+        <p><strong>Owner:</strong> Hybrid. Install Tailscale Standalone on Mac, sign in, paste Tailscale IP. Docs: <a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">tailscale.com/docs/install/mac</a></p>
+        <div class="human-request-box" id="req-box-2">
+          <h4>Paste Tailscale IP</h4>
+          <div class="form-group">
+            <label for="input-2">Tailscale IPv4 + notes</label>
+            <input type="text" id="input-2" placeholder="100.x.y.z | signed in | hostname: Mohds-MacBook-Air">
+          </div>
+          <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(2)">Submit Step 2</button>
+        </div>
+        <div class="agent-log-box" id="log-2">Pending Step 1.</div>
+      </div>
+
+      <div class="step-card" id="step-3" data-step="3" data-owner="ai" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(3, this.checked)">
+            <span class="step-title">Step 3: Create ~/ai-workstation + Dev1 agent + settings</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-3">Pending</span>
+        </div>
+        <p><strong>Owner:</strong> AI. Create folder layout, <code>settings.json</code> (priority hosts, lease minutes), <code>config/agents/Dev1.json</code>, stub <code>bin/workstation-up</code> / <code>workstation-down</code>. No Docker.</p>
+        <pre>mkdir -p ~/ai-workstation/{config/agents,bin,logs,jobs}
+# settings.json: priority_hosts, lease_minutes, queue_when_offline
+# agents/Dev1.json: role=coding, host=macbook-air, mcp_profile=default</pre>
+        <div class="human-request-box" id="req-box-3" style="display:none;">
+          <input type="text" id="input-3" placeholder="Optional human note">
+        </div>
+        <div class="agent-log-box" id="log-3">Queued: create ai-workstation layout.</div>
+      </div>
+
+      <div class="step-card" id="step-4" data-step="4" data-owner="hybrid" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(4, this.checked)">
+            <span class="step-title">Step 4: Telegram bot + Pool Dispatcher (grammY)</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-4">Pending</span>
+        </div>
+        <p><strong>Owner:</strong> Hybrid. Human creates bot via BotFather and pastes token confirmation (never paste the raw token into this public HTML if sharing). AI scaffolds Node + grammY dispatcher that writes jobs into the pool. Refs: <a href="https://core.telegram.org/bots/tutorial" target="_blank" rel="noopener">BotFather tutorial</a>, <a href="https://grammy.dev/guide/getting-started" target="_blank" rel="noopener">grammY</a>.</p>
+        <div class="human-request-box" id="req-box-4">
+          <h4>Human: bot created?</h4>
+          <div class="form-group">
+            <label for="input-4">Confirmation (no secret token)</label>
+            <input type="text" id="input-4" placeholder="Bot @MyPoolBot created | token stored in Keychain / .env (not here)">
+          </div>
+          <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(4)">Submit Step 4</button>
+        </div>
+        <div class="agent-log-box" id="log-4">Pending earlier steps.</div>
+      </div>
+
+      <div class="step-card" id="step-5" data-step="5" data-owner="ai" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(5, this.checked)">
+            <span class="step-title">Step 5: Pool client heartbeats + finish workstation-up</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-5">Pending</span>
+        </div>
+        <p><strong>Owner:</strong> AI. <code>workstation-up</code> checks Tailscale, starts dispatcher (if Mac owns it), starts pool client, heartbeats for Dev1 (and any other local agents).</p>
+        <pre>~/ai-workstation/bin/workstation-up
+# → Tailscale OK | dispatcher PID | Dev1 heartbeat OK</pre>
+        <div class="agent-log-box" id="log-5">Queued.</div>
+      </div>
+
+      <div class="step-card" id="step-6" data-step="6" data-owner="hybrid" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(6, this.checked)">
+            <span class="step-title">Step 6: MCP (Jira/git) + WebdriverIO for QA role</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-6">Pending</span>
+        </div>
+        <p><strong>Owner:</strong> Hybrid. Configure Claude Code / Cursor MCP for Dev1. Add WebdriverIO where QA is needed (<code>npm init wdio@latest</code>). Refs: <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude MCP</a>, <a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WDIO</a>.</p>
+        <div class="human-request-box" id="req-box-6">
+          <h4>Human: MCP + auth ready?</h4>
+          <div class="form-group">
+            <label for="input-6">What is connected</label>
+            <input type="text" id="input-6" placeholder="Jira MCP ok | gh auth ok | WDIO scaffolded in REPO">
+          </div>
+          <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(6)">Submit Step 6</button>
+        </div>
+        <div class="agent-log-box" id="log-6">Pending.</div>
+      </div>
+
+      <div class="step-card" id="step-7" data-step="7" data-owner="hybrid" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(7, this.checked)">
+            <span class="step-title">Step 7: Dry run Telegram → Dev1 + reboot workstation-up</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-7">Pending</span>
+        </div>
+        <p><strong>Owner:</strong> Hybrid. Send <code>Dev1, summarize a sample task</code> via Telegram. Confirm lease → agent → reply. Power-cycle or stop services, run <code>workstation-up</code> once, confirm heartbeats return. Ubuntu second host is later (see docs).</p>
+        <div class="human-request-box" id="req-box-7">
+          <h4>Human verification</h4>
+          <div class="form-group">
+            <label for="input-7">Result</label>
+            <input type="text" id="input-7" placeholder="Verified & Live | Telegram reply ok | workstation-up ok">
+          </div>
+          <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(7)">Submit Step 7</button>
+        </div>
+        <div class="agent-log-box" id="log-7">Final verification.</div>
+      </div>
+    </div>
+
+    <div class="handshake-panel" id="handshake">
+      <h3 style="margin-top:0;color:var(--accent);">Human ↔ AI Handshake Console</h3>
+      <p style="font-size:0.92rem;color:var(--text-muted);">After a manual step, submit above (or use override). Copy JSON into Claude Code / Cursor so it continues from <code>current_active_step</code>.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="webhook-url">Optional webhook URL</label>
+          <input type="text" id="webhook-url" placeholder="http://100.x.y.z:8787/webhook/setup-agent">
+        </div>
+        <div class="form-group">
+          <label for="human-override-msg">Override message to AI</label>
+          <input type="text" id="human-override-msg" placeholder="Proceed to next AI step.">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <button class="btn-primary" type="button" onclick="triggerAIResume()">Submit &amp; Trigger AI Next Step</button>
+        <button class="btn-ghost" type="button" onclick="copyAgentPayload()">Copy JSON payload</button>
+        <button class="btn-ghost" type="button" onclick="downloadUpdatedHTML()">Download HTML snapshot</button>
+      </div>
+      <label style="font-size:0.8rem;font-weight:700;color:var(--accent);display:block;margin-bottom:6px;">LIVE PAYLOAD</label>
+      <textarea id="ai-payload-output" rows="8" readonly></textarea>
+      <div id="webhook-status" style="margin-top:8px;font-size:0.85rem;color:var(--success);"></div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <h2 class="section-title">3. Architecture (short)</h2>
+    <div class="card">
+      <pre>Telegram → Dispatcher (Mac v1) → Pool (registry + lease)
+                ↓
+     Named agent on host (Dev1 / QA1 / …)
+                ↓
+     MCP: Jira, git, gh, WebdriverIO
+                ↓
+     Telegram reply (commit/PR per settings)</pre>
+      <p style="margin-bottom:0;">Full tables, offline cases, and Ubuntu join: <a href="multi-agent-ai.html#workflows">documentation workflows</a>.</p>
+    </div>
+  </section>
+
+  <section id="readiness">
+    <h2 class="section-title">4. Mac readiness checklist (from scan)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Status</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>M4 / 16 GB / Node / gh / Claude Code</td><td>Ready</td><td>Local scan</td></tr>
+          <tr><td>Tailscale</td><td>Missing → Step 2</td><td><a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">Install</a></td></tr>
+          <tr><td>Docker</td><td>Not required v1</td><td><a href="multi-agent-ai.html#docker-n8n">Docs</a></td></tr>
+          <tr><td>Playwright</td><td>Do not use</td><td><a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WebdriverIO</a></td></tr>
+          <tr><td><code>~/ai-workstation</code></td><td>Missing → Step 3</td><td>This flow</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script id="agent-state-json" type="application/json">
+{
+  "workstation": "Named Agent Pool",
+  "current_active_step": 1,
+  "agent_host": "macOS (first host + dispatcher)",
+  "target_host": "macOS host-native (no Docker v1)",
+  "qa_tool": "WebdriverIO",
+  "second_host_preferred": "Ubuntu 24.04 LTS Desktop",
+  "last_agent_action": "",
+  "steps": {
+    "1": { "title": "Mac power / network prep", "status": "waiting_human", "human_response": "" },
+    "2": { "title": "Install Tailscale + note IP", "status": "pending", "human_response": "" },
+    "3": { "title": "Create ~/ai-workstation + Dev1 + settings", "status": "pending", "human_response": "" },
+    "4": { "title": "Telegram bot + Pool Dispatcher", "status": "pending", "human_response": "" },
+    "5": { "title": "Pool client heartbeats + workstation-up", "status": "pending", "human_response": "" },
+    "6": { "title": "MCP + WebdriverIO", "status": "pending", "human_response": "" },
+    "7": { "title": "Dry run Telegram → Dev1 + reboot up", "status": "pending", "human_response": "" }
+  }
+}
+</script>
+
+<script>
+  const STORAGE_KEY = 'ai_named_agent_pool_flow_v1';
+  const SIDEBAR_KEY = 'multi_agent_flow_sidebar_compact_v1';
+
+  function toggleCompact(force) {
+    const next = force !== undefined ? force : !document.body.classList.contains('sidebar-compact');
+    document.body.classList.toggle('sidebar-compact', next);
+    localStorage.setItem(SIDEBAR_KEY, next ? '1' : '0');
+    const btn = document.querySelector('.collapse-btn');
+    if (btn) btn.textContent = next ? '»' : '«';
+  }
+  if (localStorage.getItem(SIDEBAR_KEY) === '1' && window.innerWidth > 900) toggleCompact(true);
+
+  function getDefaultState() {
+    return JSON.parse(document.getElementById('agent-state-json').textContent);
+  }
+  let appState = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || getDefaultState();
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    document.getElementById('agent-state-json').textContent = JSON.stringify(appState, null, 2);
+    updatePayloadBox();
+    updateProgressUI();
+  }
+
+  function updateProgressUI() {
+    const total = Object.keys(appState.steps).length;
+    let completedCount = 0;
+    const labels = {
+      pending: 'Pending',
+      in_progress: 'AI Working...',
+      waiting_human: 'Waiting for Human',
+      completed: 'Completed'
+    };
+    for (let i = 1; i <= total; i++) {
+      const stepData = appState.steps[String(i)];
+      const card = document.getElementById('step-' + i);
+      const pill = document.getElementById('pill-' + i);
+      const checkbox = card.querySelector('.step-checkbox');
+      const input = document.getElementById('input-' + i);
+      const logBox = document.getElementById('log-' + i);
+      card.setAttribute('data-status', stepData.status);
+      checkbox.checked = stepData.status === 'completed';
+      if (stepData.status === 'completed') completedCount++;
+      pill.className = 'status-pill pill-' + stepData.status;
+      pill.textContent = labels[stepData.status] || stepData.status;
+      if (input && stepData.human_response) input.value = stepData.human_response;
+      if (stepData.human_response && logBox) {
+        logBox.textContent = 'Human Submitted: "' + stepData.human_response + '" | Status: ' + labels[stepData.status];
+      }
+    }
+    document.getElementById('progress-text').textContent = completedCount + ' / ' + total;
+    document.getElementById('progress-bar').style.width = Math.round((completedCount / total) * 100) + '%';
+  }
+
+  function advancePointer() {
+    for (let i = 1; i <= 7; i++) {
+      if (appState.steps[String(i)].status !== 'completed') {
+        appState.current_active_step = i;
+        if (appState.steps[String(i)].status === 'pending') {
+          const owner = document.getElementById('step-' + i).getAttribute('data-owner');
+          appState.steps[String(i)].status = owner === 'ai' ? 'in_progress' : 'waiting_human';
+        }
+        return;
+      }
+    }
+    appState.current_active_step = 8;
+  }
+
+  function toggleStepComplete(stepNum, isChecked) {
+    appState.steps[String(stepNum)].status = isChecked ? 'completed' : 'pending';
+    advancePointer();
+    saveState();
+  }
+
+  function submitHumanResponse(stepNum) {
+    const input = document.getElementById('input-' + stepNum);
+    const val = input ? input.value.trim() : 'Completed';
+    if (!val) {
+      alert('Enter confirmation before submitting.');
+      return;
+    }
+    appState.steps[String(stepNum)].human_response = val;
+    appState.steps[String(stepNum)].status = 'completed';
+    advancePointer();
+    saveState();
+    triggerAIResume(stepNum, val);
+  }
+
+  async function triggerAIResume(completedStep = null, responseText = '') {
+    const webhookUrl = document.getElementById('webhook-url').value.trim();
+    const overrideMsg = document.getElementById('human-override-msg').value.trim();
+    const statusEl = document.getElementById('webhook-status');
+    if (overrideMsg) {
+      appState.latest_human_message = overrideMsg;
+    } else if (completedStep) {
+      appState.latest_human_message = 'Human completed Step ' + completedStep + ': "' + responseText + '". AI may execute Step ' + appState.current_active_step + '.';
+    }
+    saveState();
+    if (webhookUrl) {
+      statusEl.style.color = '#38bdf8';
+      statusEl.textContent = 'Sending to ' + webhookUrl + '...';
+      try {
+        const res = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(appState)
+        });
+        statusEl.style.color = res.ok ? '#22c55e' : '#f59e0b';
+        statusEl.textContent = res.ok
+          ? 'Webhook OK. Continue Step ' + appState.current_active_step + '.'
+          : 'Webhook status ' + res.status + '. Copy JSON below.';
+      } catch (err) {
+        statusEl.style.color = '#f59e0b';
+        statusEl.textContent = 'Webhook unreachable from browser. Copy JSON payload instead.';
+      }
+    } else {
+      statusEl.style.color = '#22c55e';
+      statusEl.textContent = 'State updated. Copy payload into Claude Code for Step ' + appState.current_active_step + '.';
+    }
+  }
+
+  function updatePayloadBox() {
+    const payload = {
+      instruction_to_ai: 'Read this state. Execute current_active_step on Mac host-native. Use WebdriverIO not Playwright. Stop for waiting_human. Update this HTML/JSON when done.',
+      docs_url: 'multi-agent-ai.html',
+      ...appState
+    };
+    document.getElementById('ai-payload-output').value = JSON.stringify(payload, null, 2);
+  }
+
+  function copyAgentPayload() {
+    const box = document.getElementById('ai-payload-output');
+    box.select();
+    navigator.clipboard.writeText(box.value);
+    const statusEl = document.getElementById('webhook-status');
+    statusEl.style.color = '#22c55e';
+    statusEl.textContent = 'Copied JSON handshake payload.';
+  }
+
+  function copyMasterPromptForAI() {
+    const promptText = 'Read multi-agent-ai-flow.html (named agent pool setup). Follow Section 0. Inspect #agent-state-json. Execute current_active_step on this Mac (host-native, no Docker required for v1). Use WebdriverIO not Playwright. When human input is required, set waiting_human and pause. Docs: multi-agent-ai.html.';
+    navigator.clipboard.writeText(promptText);
+    const toast = document.getElementById('copy-toast');
+    toast.style.display = 'inline';
+    setTimeout(() => { toast.style.display = 'none'; }, 3000);
+  }
+
+  function downloadUpdatedHTML() {
+    saveState();
+    const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'multi-agent-ai-flow-snapshot.html';
+    a.click();
+  }
+
+  function resetAllProgress() {
+    if (!confirm('Reset all setup progress?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    appState = getDefaultState();
+    for (let i = 1; i <= 7; i++) {
+      const inp = document.getElementById('input-' + i);
+      if (inp) inp.value = '';
+    }
+    saveState();
+  }
+
+  document.querySelectorAll('nav a.nav-item').forEach(a => {
+    a.addEventListener('click', () => document.body.classList.remove('sidebar-mobile-open'));
+  });
+
+  saveState();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>24/7 Multi-Agent AI Workstation — Interactive Setup & Handshake Console</title>
+<title>Named Agent Pool — Documentation (Mac first, Ubuntu second)</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -19,167 +19,166 @@
     --purple: #a855f7;
     --code-bg: #0b1120;
     --sidebar-width: 280px;
+    --sidebar-compact-width: 56px;
   }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-    background-color: var(--bg);
+    font-family: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
     color: var(--text);
     line-height: 1.65;
     min-height: 100vh;
-    overflow-x: hidden;
   }
+  a { color: var(--accent); }
+  a:hover { color: #7dd3fc; }
 
-  /* Collapsible Sidebar Navigation */
   nav {
     width: var(--sidebar-width);
-    background-color: #0b1120;
+    background: #0b1120;
     border-right: 1px solid var(--border);
-    padding: 24px 18px;
+    padding: 20px 14px;
     position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
+    top: 0; bottom: 0; left: 0;
     overflow-y: auto;
     z-index: 100;
-    transition: transform 0.25s ease;
+    transition: width 0.25s ease, padding 0.25s ease;
   }
-
-  body.sidebar-collapsed nav {
-    transform: translateX(calc(-1 * var(--sidebar-width)));
+  body.sidebar-compact nav {
+    width: var(--sidebar-compact-width);
+    padding: 16px 8px;
   }
-
   .sidebar-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 14px;
   }
-
   nav h2 {
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--accent);
-    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
   }
-
+  body.sidebar-compact nav h2,
+  body.sidebar-compact .sidebar-link-cross,
+  body.sidebar-compact .nav-label,
+  body.sidebar-compact .sidebar-hint {
+    display: none;
+  }
   .collapse-btn {
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border);
-    padding: 5px 10px;
+    padding: 5px 8px;
     border-radius: 6px;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     cursor: pointer;
     font-weight: 700;
+    flex-shrink: 0;
   }
-
-  .collapse-btn:hover {
-    background: var(--surface-alt);
-    border-color: var(--accent);
-  }
-
-  /* Floating Re-open Button when sidebar is collapsed */
-  #open-sidebar-btn {
-    position: fixed;
-    top: 16px;
-    left: 16px;
-    z-index: 90;
-    background: var(--surface);
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: none;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-  }
-
-  body.sidebar-collapsed #open-sidebar-btn {
-    display: inline-flex;
+  .collapse-btn:hover { border-color: var(--accent); }
+  nav ul { list-style: none; }
+  nav li { margin-bottom: 4px; position: relative; }
+  nav a.nav-item {
+    display: flex;
     align-items: center;
-    gap: 6px;
-  }
-
-  nav ul {
-    list-style: none;
-  }
-
-  nav li {
-    margin-bottom: 6px;
-  }
-
-  nav a {
-    display: block;
+    gap: 10px;
     color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.9rem;
-    padding: 8px 12px;
-    border-radius: 6px;
-    transition: all 0.2s;
+    font-size: 0.88rem;
+    padding: 8px 10px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
   }
-
-  nav a:hover {
-    background-color: var(--surface);
+  nav a.nav-item:hover {
+    background: var(--surface);
     color: var(--text);
   }
-
-  /* Progress Box in Sidebar */
-  .sidebar-progress {
-    margin-top: 22px;
-    padding: 14px;
+  .nav-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  body.sidebar-compact nav a.nav-item {
+    justify-content: center;
+    padding: 8px 0;
+  }
+  body.sidebar-compact .nav-num { margin: 0 auto; }
+  body.sidebar-compact nav a.nav-item:hover .nav-num,
+  body.sidebar-compact nav a.nav-item:focus .nav-num {
+    border-color: var(--accent);
+    background: rgba(56,189,248,0.15);
+  }
+  /* Hover label tooltip when compact */
+  body.sidebar-compact nav a.nav-item[data-label]:hover::after {
+    content: attr(data-label);
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: #020617;
+    color: var(--text);
+    border: 1px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    font-weight: 600;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    pointer-events: none;
+  }
+  .sidebar-link-cross {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .sidebar-link-cross a {
+    display: block;
+    text-decoration: none;
+    background: rgba(56,189,248,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,0.35);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .sidebar-hint {
+    margin-top: 10px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
   }
 
-  .progress-bar-bg {
-    width: 100%;
-    height: 8px;
-    background: var(--bg);
-    border-radius: 999px;
-    overflow: hidden;
-    margin: 10px 0;
-  }
-
-  .progress-bar-fill {
-    height: 100%;
-    background: var(--success);
-    width: 0%;
-    transition: width 0.3s ease;
-  }
-
-  /* Full-Width Responsive Main Content */
   main {
     margin-left: var(--sidebar-width);
     width: calc(100% - var(--sidebar-width));
-    max-width: 100%;
-    padding: 36px 40px;
-    transition: margin-left 0.25s ease, width 0.25s ease, padding 0.25s ease;
+    padding: 36px 40px 64px;
+    transition: margin-left 0.25s ease, width 0.25s ease;
   }
-
-  body.sidebar-collapsed main {
-    margin-left: 0;
-    width: 100%;
-    padding: 64px 40px 40px;
+  body.sidebar-compact main {
+    margin-left: var(--sidebar-compact-width);
+    width: calc(100% - var(--sidebar-compact-width));
   }
 
   header {
     border-bottom: 1px solid var(--border);
-    padding-bottom: 24px;
-    margin-bottom: 36px;
+    padding-bottom: 22px;
+    margin-bottom: 32px;
   }
-
-  header .badge {
+  .badge {
     display: inline-block;
     background: rgba(56, 189, 248, 0.15);
     color: var(--accent);
@@ -190,1042 +189,407 @@
     font-weight: 600;
     margin-bottom: 12px;
   }
-
   header h1 {
-    font-size: 2rem;
+    font-size: 1.85rem;
     font-weight: 700;
     line-height: 1.25;
     margin-bottom: 10px;
   }
-
-  header p {
-    color: var(--text-muted);
-    font-size: 1rem;
+  header p { color: var(--text-muted); max-width: 820px; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-weight: 700; border: none; padding: 9px 14px; border-radius: 8px;
+    cursor: pointer; font-size: 0.86rem; text-decoration: none;
   }
+  .btn-primary { background: var(--accent); color: #0f172a; }
+  .btn-ghost { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
 
-  section {
-    margin-bottom: 48px;
-    scroll-margin-top: 24px;
-  }
-
+  section { margin-bottom: 44px; scroll-margin-top: 24px; }
   h2.section-title {
-    font-size: 1.42rem;
-    margin-bottom: 16px;
-    padding-bottom: 8px;
+    font-size: 1.35rem; margin-bottom: 14px; padding-bottom: 8px;
     border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 10px;
   }
-
-  h3 {
-    font-size: 1.12rem;
-    color: var(--accent);
-    margin: 18px 0 10px;
-  }
-
-  p {
-    margin-bottom: 14px;
-    color: #e2e8f0;
-  }
-
+  h3 { font-size: 1.05rem; color: var(--accent); margin: 18px 0 10px; }
+  p { margin-bottom: 12px; color: #e2e8f0; }
+  ul, ol { margin: 0 0 14px 22px; color: #e2e8f0; }
+  li { margin-bottom: 6px; }
   .card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px 24px;
-    margin-bottom: 20px;
-    width: 100%;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;
   }
-
-  /* Responsive Tables (No Horizontal Overflow) */
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
+  .callout {
+    border-left: 4px solid var(--warning);
+    background: rgba(245,158,11,0.08);
+    padding: 14px 16px; border-radius: 0 10px 10px 0; margin-bottom: 16px;
   }
+  .callout.ok { border-left-color: var(--success); background: rgba(34,197,94,0.08); }
+  .callout.info { border-left-color: var(--accent); background: rgba(56,189,248,0.08); }
 
+  .table-wrap { width: 100%; overflow-x: auto; margin: 12px 0 18px; }
   table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 16px 0;
-    background-color: var(--surface);
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--border);
+    width: 100%; border-collapse: collapse; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
   }
-
   th, td {
-    padding: 13px 16px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.92rem;
-    vertical-align: top;
-    word-break: break-word;
+    padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border);
+    font-size: 0.9rem; vertical-align: top; word-break: break-word;
   }
-
-  th {
-    background-color: var(--surface-alt);
-    color: var(--accent);
-    font-weight: 600;
+  th { background: var(--surface-alt); color: var(--accent); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  code, .mono {
+    font-family: "IBM Plex Mono", Consolas, monospace;
+    background: rgba(15,23,42,0.85); padding: 2px 6px; border-radius: 4px;
+    font-size: 0.86em; color: #7dd3fc;
   }
-
-  tr:last-child td {
-    border-bottom: none;
-  }
-
-  /* Code Blocks — Wrap Long Lines so Zero Horizontal Scroll */
   pre {
-    background-color: var(--code-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px 16px;
-    white-space: pre-wrap;
-    word-break: break-word;
-    font-family: "Fira Code", Consolas, Monaco, monospace;
-    font-size: 0.85rem;
-    color: #cbd5e1;
-    margin: 12px 0;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; white-space: pre-wrap; word-break: break-word;
+    font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.84rem;
+    color: #cbd5e1; margin: 12px 0;
   }
-
-  code {
-    font-family: "Fira Code", Consolas, Monaco, monospace;
-    background-color: rgba(15, 23, 42, 0.85);
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 0.88em;
-    color: #7dd3fc;
-    word-break: break-word;
+  .flow-box {
+    background: #0b1120; border: 1px dashed var(--border); border-radius: 12px;
+    padding: 16px; margin: 14px 0; font-size: 0.9rem; color: #cbd5e1;
   }
-
-  /* Buttons & Form Inputs */
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
-    margin-bottom: 16px;
-  }
-
-  .form-group label {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-    color: var(--text-muted);
-  }
-
-  .form-group input, .form-group select, textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background-color: var(--bg);
-    color: var(--text);
-    font-size: 0.92rem;
-    font-family: inherit;
-  }
-
-  .form-group input:focus, .form-group select:focus, textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-
-  button {
-    font-weight: 700;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: all 0.2s;
-  }
-
-  .btn-primary { background-color: var(--accent); color: #0f172a; }
-  .btn-primary:hover { background-color: #7dd3fc; }
-
-  .btn-success { background-color: var(--success); color: #052e16; }
-  .btn-success:hover { background-color: #4ade80; }
-
-  .btn-warning { background-color: var(--warning); color: #451a03; }
-  .btn-warning:hover { background-color: #fbbf24; }
-
-  .btn-ghost {
-    background-color: var(--surface-alt);
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .btn-ghost:hover { background-color: #334155; }
-
-  /* Interactive Step Cards */
-  .step-card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 5px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin-bottom: 18px;
-    transition: all 0.25s ease;
-    width: 100%;
-  }
-
-  .step-card[data-status="completed"] {
-    border-left-color: var(--success);
-    background: linear-gradient(90deg, rgba(34, 197, 94, 0.06) 0%, var(--surface) 25%);
-  }
-
-  .step-card[data-status="in_progress"] {
-    border-left-color: var(--accent);
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.08) 0%, var(--surface) 25%);
-  }
-
-  .step-card[data-status="waiting_human"] {
-    border-left-color: var(--warning);
-    background: linear-gradient(90deg, rgba(245, 158, 11, 0.1) 0%, var(--surface) 25%);
-  }
-
-  .step-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
-
-  .step-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .step-checkbox {
-    width: 22px;
-    height: 22px;
-    accent-color: var(--success);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .step-title {
-    font-size: 1.12rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .step-card[data-status="completed"] .step-title {
-    text-decoration: line-through;
-    color: var(--text-muted);
-  }
-
-  .status-pill {
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .pill-pending { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
-  .pill-in_progress { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
-  .pill-waiting_human { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
-  .pill-completed { background: rgba(34, 197, 94, 0.2); color: #86efac; }
-
-  /* Human Handshake Request Box inside Steps */
-  .human-request-box {
-    margin-top: 14px;
-    padding: 16px;
-    border-radius: 10px;
-    background-color: rgba(245, 158, 11, 0.1);
-    border: 1px dashed var(--warning);
-  }
-
-  .human-request-box h4 {
-    color: #fcd34d;
-    font-size: 0.95rem;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .agent-log-box {
-    margin-top: 10px;
-    padding: 10px 14px;
-    border-radius: 8px;
-    background-color: var(--code-bg);
-    border: 1px solid var(--border);
-    font-family: "Fira Code", monospace;
-    font-size: 0.83rem;
-    color: #94a3b8;
-    word-break: break-word;
-  }
-
-  .handshake-panel {
-    background-color: #0b1120;
-    border: 2px solid var(--accent);
-    border-radius: 12px;
-    padding: 22px;
-    margin-top: 24px;
-  }
-
+  .flow-box strong { color: var(--accent); }
   .tag {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    margin-right: 4px;
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 700;
   }
-  .tag-blue { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
-  .tag-green { background: rgba(34, 197, 94, 0.2); color: #86efac; }
-  .tag-purple { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
-  .tag-amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
-
-  #validation-result {
-    margin-top: 16px;
-    display: none;
-    padding: 16px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-  }
-  .status-pass { background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.4) !important; }
-  .status-warn { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4) !important; }
-  .status-fail { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.4) !important; }
-
-  /* Responsive Full-Width SVG Container (No Horizontal Scroll) */
-  .diagram-box {
-    background-color: var(--code-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px;
-    margin: 18px 0;
-    width: 100%;
-  }
-
-  .diagram-box svg {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
+  .tag-yes { background: rgba(34,197,94,0.2); color: #86efac; }
+  .tag-no { background: rgba(148,163,184,0.2); color: #cbd5e1; }
+  .tag-opt { background: rgba(245,158,11,0.2); color: #fcd34d; }
 
   @media (max-width: 900px) {
-    main {
-      margin-left: 0;
-      width: 100%;
-      padding: 64px 18px 28px;
-    }
     nav {
-      transform: translateX(calc(-1 * var(--sidebar-width)));
+      transform: translateX(-100%);
+      width: min(86vw, 300px) !important;
     }
-    body.sidebar-mobile-open nav {
-      transform: translateX(0);
+    body.sidebar-mobile-open nav { transform: translateX(0); }
+    body.sidebar-compact nav { width: min(86vw, 300px) !important; }
+    body.sidebar-compact .nav-label,
+    body.sidebar-compact nav h2,
+    body.sidebar-compact .sidebar-link-cross { display: block; }
+    body.sidebar-compact nav a.nav-item { justify-content: flex-start; padding: 8px 10px; }
+    main, body.sidebar-compact main {
+      margin-left: 0; width: 100%; padding: 72px 18px 40px;
     }
-    #open-sidebar-btn {
-      display: inline-flex;
-    }
+    #mobile-menu-btn { display: inline-flex !important; }
+  }
+  #mobile-menu-btn {
+    display: none;
+    position: fixed; top: 14px; left: 14px; z-index: 120;
   }
 </style>
 </head>
 <body>
+<button id="mobile-menu-btn" class="btn btn-ghost" type="button" onclick="document.body.classList.toggle('sidebar-mobile-open')">Menu</button>
 
-<!-- Floating Open Button when Sidebar is Collapsed -->
-<button id="open-sidebar-btn" onclick="toggleSidebar(false)">&#9776; Menu & Progress</button>
-
-<nav id="sidebar">
+<nav id="sidebar" aria-label="Contents">
   <div class="sidebar-header">
-    <h2>Blueprint & Console</h2>
-    <button class="collapse-btn" onclick="toggleSidebar(true)" title="Collapse Panel">&#10005; Hide</button>
+    <h2>Contents</h2>
+    <button class="collapse-btn" type="button" onclick="toggleCompact()" title="Compact panel">«</button>
   </div>
   <ul>
-    <li><a href="#ai-instructions">0. AI Agent Protocol</a></li>
-    <li><a href="#interactive-setup">1. Interactive Setup Tracker</a></li>
-    <li><a href="#handshake-console">2. Submit & Trigger AI Console</a></li>
-    <li><a href="#overview">3. Architecture Diagram</a></li>
-    <li><a href="#hardware-validator">4. Hardware Validator</a></li>
-    <li><a href="#software-stack">5. Tools & Libraries Stack</a></li>
-    <li><a href="#agent-rules">6. Agent Rules & CLAUDE.md</a></li>
+    <li><a class="nav-item" href="#overview" data-label="0. Overview"><span class="nav-num">0</span><span class="nav-label">Overview</span></a></li>
+    <li><a class="nav-item" href="#glossary" data-label="1. Glossary"><span class="nav-num">1</span><span class="nav-label">Glossary</span></a></li>
+    <li><a class="nav-item" href="#software" data-label="2. Software"><span class="nav-num">2</span><span class="nav-label">Software</span></a></li>
+    <li><a class="nav-item" href="#docker-n8n" data-label="3. Docker &amp; n8n"><span class="nav-num">3</span><span class="nav-label">Docker &amp; n8n</span></a></li>
+    <li><a class="nav-item" href="#workflows" data-label="4. Workflows"><span class="nav-num">4</span><span class="nav-label">Workflows</span></a></li>
+    <li><a class="nav-item" href="#mac-install" data-label="5. Mac install"><span class="nav-num">5</span><span class="nav-label">Mac install</span></a></li>
+    <li><a class="nav-item" href="#ubuntu-install" data-label="6. Ubuntu install"><span class="nav-num">6</span><span class="nav-label">Ubuntu install</span></a></li>
+    <li><a class="nav-item" href="#answers" data-label="7. Direct answers"><span class="nav-num">7</span><span class="nav-label">Direct answers</span></a></li>
   </ul>
-
-  <div class="sidebar-progress">
-    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700;">
-      <span>Setup Progress</span>
-      <span id="progress-text">0 / 7 Done</span>
-    </div>
-    <div class="progress-bar-bg">
-      <div class="progress-bar-fill" id="progress-bar"></div>
-    </div>
-    <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">Auto-saved in browser + exportable JSON state for AI Agents.</p>
-    <button class="btn-ghost" style="width:100%; font-size:0.8rem; padding:7px;" onclick="resetAllProgress()">Reset All Steps</button>
+  <div class="sidebar-link-cross">
+    <a href="multi-agent-ai-flow.html">Open setup progress flow →</a>
   </div>
+  <p class="sidebar-hint">Compact mode shows numbers only. Hover a number to read the title.</p>
 </nav>
 
 <main>
   <header>
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-      <span class="badge" style="margin-bottom:0;">Human-in-the-Loop Interactive Setup Console</span>
-      <button class="btn-ghost" style="font-size:0.82rem; padding:6px 12px;" onclick="toggleSidebar()">&#9776; Toggle Left Panel</button>
+    <span class="badge">Documentation · Telegram pool · MCP agents</span>
+    <h1>Named Agent Pool (Mac first, Ubuntu second)</h1>
+    <p>Architecture for sending work from Telegram (later Slack / Cursor / Claude) into a shared agent pool. Named agents like <code>Dev1</code> are portable across machines. QA uses WebdriverIO. Docker and n8n are optional, not required for v1.</p>
+    <div class="header-actions">
+      <a class="btn btn-primary" href="multi-agent-ai-flow.html">Setup progress flow</a>
+      <button class="btn btn-ghost" type="button" onclick="toggleCompact()">Toggle compact panel</button>
     </div>
-    <h1>24/7 Multi-Agent Workstation — Interactive Execution Blueprint</h1>
-    <p>Feed this HTML file directly to your AI Agent (Claude Code / Cursor / Local Agent). The AI reads the step statuses, executes automated tasks, pauses and requests your manual input inside this page when needed, and resumes once you click <strong>Submit & Trigger AI</strong>.</p>
   </header>
 
-  <!-- SECTION 0: MACHINE-READABLE PROTOCOL FOR AI AGENTS -->
-  <section id="ai-instructions">
-    <h2 class="section-title">0. AI Agent Execution Protocol (Instructions for Claude / AI)</h2>
-    <div class="card" style="border-left: 4px solid var(--purple);">
-      <p><strong>AI Agent Instructions:</strong> When the user feeds you this HTML file (or its exported JSON state), follow this exact execution loop:</p>
-      <ol style="margin-left: 20px; color: #e2e8f0; margin-bottom: 12px;">
-        <li style="margin-bottom: 6px;">Inspect the <code>#setup-steps-container</code> elements (and <code>localStorage['ai_workstation_setup_state_v2']</code> if running in browser/Playwright, or the <code>&lt;script id="agent-state-json"&gt;</code> block).</li>
-        <li style="margin-bottom: 6px;">Find the first step where <code>data-status</code> is <code>pending</code> or <code>in_progress</code>.</li>
-        <li style="margin-bottom: 6px;"><strong>If the step is Automated (AI Task):</strong> Execute the shell commands/scripts directly. Once verified, update that step's <code>data-status="completed"</code>, check its checkbox, write a short verification note in its <code>.agent-log-box</code>, and proceed to the next step.</li>
-        <li style="margin-bottom: 6px;"><strong>If the step requires Human Manual Action or Credentials:</strong> Set <code>data-status="waiting_human"</code>, populate the <code>.human-request-box</code> with the exact action/credentials needed from the user, and <strong>STOP</strong> until the user fills the input box in this HTML and clicks <strong>Submit & Trigger AI</strong>.</li>
-        <li style="margin-bottom: 6px;"><strong>When the user submits an answer:</strong> Read the user's response from the step's input field, mark that manual requirement satisfied, set <code>data-status="completed"</code>, and continue executing the remaining steps.</li>
-      </ol>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn-primary" onclick="copyMasterPromptForAI()">Copy Prompt to Feed This HTML to AI Agent</button>
-        <span id="copy-toast" style="color:var(--success); font-size:0.88rem; align-self:center; display:none;">Copied prompt to clipboard!</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 1: INTERACTIVE STEP-BY-STEP TRACKER -->
-  <section id="interactive-setup">
-    <h2 class="section-title">1. Interactive Step-by-Step Setup & AI Handshake Flow</h2>
-    <p>Each step below tracks whether it is <strong>Pending</strong>, <strong>In Progress (AI Working)</strong>, <strong>Waiting for Human Action</strong>, or <strong>Completed (Ticked)</strong>. When a step requires you to do something manually (e.g., thermal paste, BIOS, login auth, API keys), fill in the box and click <strong>Submit & Trigger AI</strong>.</p>
-
-    <div id="setup-steps-container">
-
-      <!-- STEP 1 -->
-      <div class="step-card" id="step-1" data-step="1" data-owner="human" data-status="waiting_human">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(1, this.checked)">
-            <span class="step-title">Step 1: Old Windows 10 Laptop Physical Prep & Fresh OS</span>
-          </div>
-          <span class="status-pill pill-waiting_human" id="pill-1">Waiting for Human</span>
-        </div>
-        <p><strong>Owner:</strong> Human (Manual) &rarr; Ensure thermal paste is replaced, heatsink dust cleaned, battery conservation mode (80% cap) enabled, lid-close set to <em>Do Nothing</em>, Ethernet plugged in, and fresh Windows 10 ready.</p>
-        <div class="human-request-box" id="req-box-1">
-          <h4>&#9888; AI Requesting Human Action:</h4>
-          <p style="font-size:0.9rem; margin-bottom:8px;">Cursor is running on your <strong>MacBook Air</strong> (control laptop), not the 24/7 Windows workstation. Complete this physical checklist on the <strong>old Windows 10 laptop</strong>, then submit confirmation here:</p>
-          <ol style="margin:0 0 10px 18px; font-size:0.9rem; color:#e2e8f0;">
-            <li>Thermal paste replaced + heatsink dust cleaned (if not already done)</li>
-            <li>Fresh Windows 10 installed and booted to desktop</li>
-            <li>AC power plugged in + battery charge limit ~80% (conservation mode) if available</li>
-            <li>Lid-close action set to <em>Do nothing</em> (Power Options)</li>
-            <li>Ethernet connected (preferred for stable remote work)</li>
-            <li>Note RAM size + Windows username for Step 2</li>
-          </ol>
-          <div class="form-grid" style="margin-bottom:10px;">
-            <div class="form-group">
-              <label>Confirmation / Notes (required format)</label>
-              <input type="text" id="input-1" placeholder="Sudah siap | Win10 fresh | 16GB RAM | user: NAME | Ethernet: yes">
-            </div>
-          </div>
-          <button class="btn-warning" onclick="submitHumanResponse(1)">Submit Answer & Trigger AI for Step 2</button>
-        </div>
-        <div class="agent-log-box" id="log-1">[2026-05-06 Cursor] Inspected multi-agent-ai.html. current_active_step=1, status=waiting_human. Agent host is macOS (Mohds-MacBook-Air-2), not the Win10 workstation. Cannot execute physical prep. STOPPED for human confirmation. After you submit, paste updated HTML / human_response back into chat to unlock Step 2 (WSL2 + Tailscale).</div>
-      </div>
-
-      <!-- STEP 2 -->
-      <div class="step-card" id="step-2" data-step="2" data-owner="hybrid" data-status="pending">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(2, this.checked)">
-            <span class="step-title">Step 2: Install WSL2 (Ubuntu 24.04), Power Config & Tailscale VPN</span>
-          </div>
-          <span class="status-pill pill-pending" id="pill-2">Pending</span>
-        </div>
-        <p><strong>Owner:</strong> AI + Human Auth &rarr; Run PowerShell commands to install Ubuntu 24.04 WSL2, disable Windows sleep/lid suspend, install Tailscale + SSH server, and connect both laptops.</p>
-        <pre>wsl --install -d Ubuntu-24.04
-powercfg /change standby-timeout-ac 0
-# Inside Ubuntu WSL2:
-sudo apt update && sudo apt install -y openssh-server nodejs npm git curl
-curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up</pre>
-        <div class="human-request-box" id="req-box-2">
-          <h4>&#9888; AI Requesting Manual Auth & Tailscale IP:</h4>
-          <p style="font-size:0.9rem; margin-bottom:8px;">After running <code>sudo tailscale up</code> and logging in via browser, paste your 24/7 laptop's <strong>Tailscale IP</strong> (e.g., <code>100.84.x.x</code>) and Ubuntu username so the AI can configure remote SSH and n8n URLs:</p>
-          <div class="form-grid" style="margin-bottom:10px;">
-            <div class="form-group">
-              <label>Tailscale IP & Ubuntu Username</label>
-              <input type="text" id="input-2" placeholder="e.g., 100.84.12.9 | user: izzudin">
-            </div>
-          </div>
-          <button class="btn-warning" onclick="submitHumanResponse(2)">Submit Tailscale IP & Trigger AI</button>
-        </div>
-        <div class="agent-log-box" id="log-2">Status: Pending Step 1 completion.</div>
-      </div>
-
-      <!-- STEP 3 -->
-      <div class="step-card" id="step-3" data-step="3" data-owner="ai" data-status="pending">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(3, this.checked)">
-            <span class="step-title">Step 3: AI Automated Infrastructure Setup (Docker, n8n, Folders)</span>
-          </div>
-          <span class="status-pill pill-pending" id="pill-3">Pending</span>
-        </div>
-        <p><strong>Owner:</strong> AI Agent (Fully Automated) &rarr; AI installs Docker Engine & Docker Compose in Ubuntu, creates <code>~/ai-workstation/{repos,worktrees,logs,scripts,n8n-data}</code>, writes <code>docker-compose.yml</code>, and starts <strong>n8n</strong> on port <code>5678</code>.</p>
-        <div class="human-request-box" id="req-box-3" style="display:none;">
-          <h4>&#9888; AI Requesting Manual Fallback (Only if Docker needs sudo/restart):</h4>
-          <input type="text" id="input-3" placeholder="Reply 'Done' if AI requested manual restart...">
-          <button class="btn-warning" style="margin-top:8px;" onclick="submitHumanResponse(3)">Submit & Resume AI</button>
-        </div>
-        <div class="agent-log-box" id="log-3">Status: AI will execute automatically once Step 2 is submitted.</div>
-      </div>
-
-      <!-- STEP 4 -->
-      <div class="step-card" id="step-4" data-step="4" data-owner="ai" data-status="pending">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(4, this.checked)">
-            <span class="step-title">Step 4: AI Installs Playwright QA, GitHub CLI & Watchdog Guardrails</span>
-          </div>
-          <span class="status-pill pill-pending" id="pill-4">Pending</span>
-        </div>
-        <p><strong>Owner:</strong> AI Agent (Fully Automated) &rarr; AI installs <code>gh</code> CLI, Playwright + headless Chromium, writes <code>~/ai-workstation/scripts/watchdog.py</code> (15-min hard timeout + 12-file scope guard), and creates project <code>CLAUDE.md</code> rules.</p>
-        <div class="agent-log-box" id="log-4">Status: Queued for AI execution.</div>
-      </div>
-
-      <!-- STEP 5 -->
-      <div class="step-card" id="step-5" data-step="5" data-owner="human" data-status="pending">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(5, this.checked)">
-            <span class="step-title">Step 5: Human Auth for GitHub CLI, Slack, Jira & Email APIs</span>
-          </div>
-          <span class="status-pill pill-pending" id="pill-5">Pending</span>
-        </div>
-        <p><strong>Owner:</strong> Human (Browser OAuth / API Keys) &rarr; Run <code>gh auth login</code> in terminal, open n8n at <code>http://&lt;tailscale-ip&gt;:5678</code> from your primary Windows laptop, and connect Slack, Jira, Gmail/Outlook, and Claude/Gemini API credentials.</p>
-        <div class="human-request-box" id="req-box-5">
-          <h4>&#9888; AI Requesting Confirmation of Connected Accounts:</h4>
-          <p style="font-size:0.9rem; margin-bottom:8px;">Confirm which integrations you have connected in n8n + GitHub CLI (do NOT paste raw secret passwords here—just confirm status & Slack channel ID):</p>
-          <div class="form-grid" style="margin-bottom:10px;">
-            <div class="form-group">
-              <label>Connected Services & Alert Channel ID</label>
-              <input type="text" id="input-5" placeholder="e.g., GitHub, Slack (#ai-ops), Jira, Gmail connected">
-            </div>
-          </div>
-          <button class="btn-warning" onclick="submitHumanResponse(5)">Confirm Credentials & Trigger AI</button>
-        </div>
-        <div class="agent-log-box" id="log-5">Status: Waiting for Step 4 completion before requesting API connections.</div>
-      </div>
-
-      <!-- STEP 6 -->
-      <div class="step-card" id="step-6" data-step="6" data-owner="ai" data-status="pending">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(6, this.checked)">
-            <span class="step-title">Step 6: AI Generates & Imports Multi-Agent n8n Workflows</span>
-          </div>
-          <span class="status-pill pill-pending" id="pill-6">Pending</span>
-        </div>
-        <p><strong>Owner:</strong> AI Agent &rarr; AI generates and imports the 5 n8n workflows (Email Triage, Daily Scrum Master, Slack @mention PR Reviewer, Jira UI Coding Agent, and Playwright QA Runner) + activates the Supervisor Watchdog service.</p>
-        <div class="agent-log-box" id="log-6">Status: Queued for AI execution.</div>
-      </div>
-
-      <!-- STEP 7 -->
-      <div class="step-card" id="step-7" data-step="7" data-owner="hybrid" data-status="pending">
-        <div class="step-header">
-          <div class="step-title-wrap">
-            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(7, this.checked)">
-            <span class="step-title">Step 7: End-to-End Dry Run & Remote Trigger Test</span>
-          </div>
-          <span class="status-pill pill-pending" id="pill-7">Pending</span>
-        </div>
-        <p><strong>Owner:</strong> AI + Human Verification &rarr; AI runs a test Jira task on a sample branch, executes Playwright verification, and sends a test alert to your Slack from your primary Windows laptop.</p>
-        <div class="human-request-box" id="req-box-7">
-          <h4>&#9888; Final Sign-Off:</h4>
-          <p style="font-size:0.9rem; margin-bottom:8px;">Verify you received the test Slack alert and can view the PR branch on your primary laptop:</p>
-          <input type="text" id="input-7" placeholder="Type 'Verified & Live' to complete setup...">
-          <button class="btn-success" style="margin-top:8px;" onclick="submitHumanResponse(7)">Complete Setup</button>
-        </div>
-        <div class="agent-log-box" id="log-7">Status: Final verification step.</div>
-      </div>
-
-    </div>
-
-    <!-- HANDSHAKE TRIGGER CONSOLE -->
-    <div class="handshake-panel" id="handshake-console">
-      <h3 style="margin-top:0; color:var(--accent);">&#9889; Human &harr; AI Handshake Trigger Console</h3>
-      <p style="font-size:0.92rem; color:var(--text-muted);">Whenever you complete a manual step or answer an AI question above, click <strong>Submit & Trigger AI Next Step</strong>. Copy or feed this updated state/command to your AI agent (or local webhook) so it immediately continues from the exact step you just unlocked.</p>
-
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Optional Local Agent Webhook URL (if running n8n / local listener)</label>
-          <input type="text" id="webhook-url" placeholder="http://100.x.y.z:5678/webhook/setup-agent">
-        </div>
-        <div class="form-group">
-          <label>Quick Message / Override Instruction to AI</label>
-          <input type="text" id="human-override-msg" placeholder="e.g., I have completed the manual step, proceed now.">
-        </div>
-      </div>
-
-      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
-        <button class="btn-primary" onclick="triggerAIResume()">Submit & Trigger AI Next Step</button>
-        <button class="btn-ghost" onclick="downloadUpdatedHTML()">Download Updated HTML (With Your Answers & Ticks)</button>
-        <button class="btn-ghost" onclick="copyAgentPayload()">Copy JSON State Payload for AI</button>
-      </div>
-
-      <label style="font-size:0.82rem; font-weight:700; color:var(--accent); display:block; margin-bottom:6px;">LIVE AI HANDSHAKE PAYLOAD (Auto-Updated When You Answer):</label>
-      <textarea id="ai-payload-output" rows="7" readonly></textarea>
-      <div id="webhook-status" style="margin-top:8px; font-size:0.85rem; color:var(--success);"></div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: OVERVIEW & ARCHITECTURE -->
   <section id="overview">
-    <h2 class="section-title">3. Multi-Agent Architecture & Process Flow</h2>
-    <p>Every agent runs locally on your 24/7 laptop with real build & browser checks before creating any Pull Request, supervised by a hard-coded Watchdog layer.</p>
-
-    <div class="diagram-box">
-      <svg viewBox="0 0 980 580" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, sans-serif">
-        <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-          </marker>
-          <marker id="arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
-          </marker>
-          <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e" />
-          </marker>
-        </defs>
-
-        <rect x="250" y="15" width="710" height="550" rx="16" fill="#0f172a" stroke="#334155" stroke-width="2" stroke-dasharray="6,4"/>
-        <text x="270" y="42" fill="#94a3b8" font-size="13" font-weight="700">24/7 DEDICATED HOST LAPTOP (WINDOWS 10 + WSL2 UBUNTU + DOCKER)</text>
-
-        <rect x="20" y="110" width="190" height="170" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <text x="38" y="140" fill="#38bdf8" font-size="14" font-weight="700">Primary Win Laptop</text>
-        <text x="38" y="165" fill="#cbd5e1" font-size="12">• Slack / Telegram Cmds</text>
-        <text x="38" y="185" fill="#cbd5e1" font-size="12">• Cursor / VS Code SSH</text>
-        <text x="38" y="205" fill="#cbd5e1" font-size="12">• n8n Web Dashboard</text>
-        <text x="38" y="235" fill="#86efac" font-size="11" font-weight="600">Tailscale Private VPN</text>
-
-        <rect x="20" y="315" width="190" height="150" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
-        <text x="38" y="345" fill="#d8b4fe" font-size="14" font-weight="700">External Triggers</text>
-        <text x="38" y="370" fill="#cbd5e1" font-size="12">• Slack @mention (Review)</text>
-        <text x="38" y="390" fill="#cbd5e1" font-size="12">• Jira Ticket Assigned</text>
-        <text x="38" y="410" fill="#cbd5e1" font-size="12">• Gmail / Outlook Inbox</text>
-        <text x="38" y="430" fill="#cbd5e1" font-size="12">• Daily Scrum Cron</text>
-
-        <rect x="280" y="205" width="170" height="175" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <text x="305" y="235" fill="#38bdf8" font-size="15" font-weight="700">n8n Orchestrator</text>
-        <text x="298" y="260" fill="#cbd5e1" font-size="12">• Routes tasks to agents</text>
-        <text x="298" y="280" fill="#cbd5e1" font-size="12">• Manages API tokens</text>
-        <text x="298" y="300" fill="#cbd5e1" font-size="12">• Sends Slack approvals</text>
-        <text x="298" y="320" fill="#cbd5e1" font-size="12">• Logs execution states</text>
-
-        <line x1="210" y1="205" x2="275" y2="255" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
-        <line x1="210" y1="385" x2="275" y2="335" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
-
-        <rect x="500" y="65" width="210" height="90" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
-        <text x="515" y="90" fill="#86efac" font-size="13" font-weight="700">1. UI/UX Coding Agent</text>
-        <text x="515" y="110" fill="#cbd5e1" font-size="11">• Isolated git worktree branch</text>
-        <text x="515" y="127" fill="#cbd5e1" font-size="11">• Writes UI + local build check</text>
-        <text x="515" y="144" fill="#cbd5e1" font-size="11">• Opens Pull Request (PR)</text>
-
-        <rect x="735" y="65" width="205" height="90" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
-        <text x="750" y="90" fill="#86efac" font-size="13" font-weight="700">2. QA & Playwright Agent</text>
-        <text x="750" y="110" fill="#cbd5e1" font-size="11">• Reads Jira acceptance rules</text>
-        <text x="750" y="127" fill="#cbd5e1" font-size="11">• Runs E2E browser + visual UI</text>
-        <text x="750" y="144" fill="#cbd5e1" font-size="11">• Attaches test report to PR</text>
-
-        <rect x="500" y="180" width="440" height="75" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
-        <text x="515" y="203" fill="#7dd3fc" font-size="13" font-weight="700">3. PR Code Review Agent (Slack @mention Trigger)</text>
-        <text x="515" y="222" fill="#cbd5e1" font-size="11">• Checks PR diff locally, runs tests, verifies UI accessibility & coding conventions</text>
-        <text x="515" y="239" fill="#cbd5e1" font-size="11">• Sends draft review summary to Slack for 1-click human approval before posting</text>
-
-        <rect x="500" y="275" width="440" height="80" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.8"/>
-        <text x="515" y="298" fill="#d8b4fe" font-size="13" font-weight="700">4. Scrum Master Agent & 5. Email Triage Agent</text>
-        <text x="515" y="317" fill="#cbd5e1" font-size="11">• Scrum: Flags stalled Jira tickets, tracks sprint blockers, drafts daily standup digest</text>
-        <text x="515" y="334" fill="#cbd5e1" font-size="11">• Email: Scans inbox every 20 mins, filters noise, alerts only on urgent stakeholder emails</text>
-
-        <rect x="500" y="395" width="440" height="145" rx="12" fill="#271722" stroke="#ef4444" stroke-width="2"/>
-        <text x="515" y="422" fill="#fca5a5" font-size="14" font-weight="700">6. SUPERVISOR / WATCHDOG AGENT (Guardrail Layer)</text>
-        <text x="515" y="445" fill="#e2e8f0" font-size="12">• Hard Timeout Enforcer: Kills any agent running > 15 mins or > 25 tool steps</text>
-        <text x="515" y="465" fill="#e2e8f0" font-size="12">• Scope Auditor: Compares git diff files against Jira ticket allowed paths</text>
-        <text x="515" y="485" fill="#e2e8f0" font-size="12">• Token & Loop Guard: Detects repeated identical build errors and halts execution</text>
-        <text x="515" y="510" fill="#fcd34d" font-size="12" font-weight="600">→ Immediately alerts your Slack/Telegram if an agent is killed or out of scope</text>
-
-        <line x1="450" y1="225" x2="495" y2="115" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
-        <line x1="450" y1="260" x2="495" y2="220" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
-        <line x1="450" y1="305" x2="495" y2="315" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
-        <line x1="710" y1="110" x2="730" y2="110" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow-green)"/>
-        <line x1="605" y1="395" x2="605" y2="360" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-warn)"/>
-        <line x1="835" y1="395" x2="835" y2="160" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-warn)"/>
-      </svg>
-    </div>
-  </section>
-
-  <!-- SECTION 4: INTERACTIVE HARDWARE VALIDATOR -->
-  <section id="hardware-validator">
-    <h2 class="section-title">4. Interactive Hardware Compatibility Validator</h2>
+    <h2 class="section-title">0. Overview (locked model)</h2>
     <div class="card">
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="cpu-cores">CPU Logical Threads / Cores</label>
-          <input type="number" id="cpu-cores" min="2" max="64" value="8">
-        </div>
-        <div class="form-group">
-          <label for="ram-gb">Installed RAM (GB)</label>
-          <input type="number" id="ram-gb" min="4" max="256" value="16">
-        </div>
-        <div class="form-group">
-          <label for="storage-type">Primary Storage Type</label>
-          <select id="storage-type">
-            <option value="nvme">NVMe SSD (256GB+)</option>
-            <option value="sata-ssd">SATA SSD (256GB+)</option>
-            <option value="hdd">Mechanical Hard Drive (HDD)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="gpu-vram">Dedicated GPU VRAM (GB)</label>
-          <select id="gpu-vram">
-            <option value="0">None / Integrated Graphics (0 GB)</option>
-            <option value="4">4 GB – 6 GB VRAM</option>
-            <option value="8">8 GB VRAM</option>
-            <option value="12">12 GB+ VRAM</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="os-choice">Host OS Setup</label>
-          <select id="os-choice">
-            <option value="wsl2">Windows 10 + WSL2 Ubuntu 24.04</option>
-            <option value="ubuntu">Native Ubuntu Server 24.04 LTS</option>
-            <option value="windows-native">Native Windows Only (No WSL2)</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn-primary" onclick="validateHardware()">Validate Hardware Specs</button>
-      <div id="validation-result"></div>
+      <ul>
+        <li><strong>Entry:</strong> Telegram is the standard front door. Slack / Cursor / Claude can call the same pool API later.</li>
+        <li><strong>Pool:</strong> Machines register. Agents have unique portable names (<code>Dev1</code>, <code>Dev2</code>, …).</li>
+        <li><strong>Roles:</strong> One laptop can host multiple named agents.</li>
+        <li><strong>Routing:</strong> Message may name <code>Dev1</code>, or omit a name so the dispatcher uses priority settings (example: Ubuntu preferred when alive, else Mac).</li>
+        <li><strong>Work:</strong> Agent runs like a Cursor chat via MCP (Jira, git, browser tools). Commit / PR-to-QA policy is a later setting.</li>
+        <li><strong>QA:</strong> WebdriverIO (not Playwright).</li>
+        <li><strong>Power:</strong> Any laptop may power off. After boot, one command (<code>workstation-up</code>) starts local services.</li>
+      </ul>
     </div>
-  </section>
-
-  <!-- SECTION 5: SOFTWARE & LIBRARIES -->
-  <section id="software-stack">
-    <h2 class="section-title">5. Tools, Software & Libraries Stack</h2>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Layer</th>
-            <th>Tool / Software / Library</th>
-            <th>Purpose</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Question</th><th>Decision</th><th>Reference</th></tr></thead>
         <tbody>
-          <tr>
-            <td><span class="tag tag-blue">Networking</span></td>
-            <td><strong>Tailscale</strong></td>
-            <td>Private encrypted mesh VPN connecting your primary Windows laptop and 24/7 host laptop with zero router port-forwarding.</td>
-          </tr>
-          <tr>
-            <td><span class="tag tag-blue">Runtime</span></td>
-            <td><strong>WSL2 (Ubuntu 24.04) + Docker Compose</strong></td>
-            <td>Runs Linux containers, n8n, and headless CLI tools cleanly inside Windows 10.</td>
-          </tr>
-          <tr>
-            <td><span class="tag tag-purple">Orchestrator</span></td>
-            <td><strong>n8n (Self-Hosted)</strong></td>
-            <td>Connects Slack, Jira, Gmail/Outlook, Cron schedules, and triggers local coding/QA scripts.</td>
-          </tr>
-          <tr>
-            <td><span class="tag tag-green">Coding & QA</span></td>
-            <td><strong>Claude Code CLI + Playwright + GitHub CLI</strong></td>
-            <td>Writes UI code in isolated git worktrees, verifies builds + headless Chromium rendering, and opens Pull Requests.</td>
-          </tr>
-          <tr>
-            <td><span class="tag tag-amber">Supervisor</span></td>
-            <td><strong>Python Watchdog (<code>watchdog.py</code>)</strong></td>
-            <td>Enforces 15-min timeouts, 3-strike build loop termination, and <code>git diff</code> scope protection.</td>
-          </tr>
+          <tr><td>Why Docker?</td><td><span class="tag tag-no">Not required v1</span> Keep Mac host tools. Docker only later for Redis/n8n isolation.</td><td><a href="https://docs.docker.com/" target="_blank" rel="noopener">Docker docs</a></td></tr>
+          <tr><td>What is n8n?</td><td>Visual workflow tool. <span class="tag tag-no">Not default</span>. Prefer a Pool Dispatcher bot.</td><td><a href="https://docs.n8n.io/" target="_blank" rel="noopener">n8n docs</a></td></tr>
+          <tr><td>What is <code>ai-workstation</code>?</td><td>Local folder for config, agents, start scripts, logs. Not “everything in Docker.”</td><td>Page convention (<code>~/ai-workstation/</code>)</td></tr>
+          <tr><td>Second laptop OS?</td><td><strong>Ubuntu 24.04 LTS Desktop</strong> preferred over Windows for always-on + Cursor + future NAS mounts.</td><td><a href="https://ubuntu.com/tutorials/install-ubuntu-desktop" target="_blank" rel="noopener">Install Ubuntu Desktop</a></td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- SECTION 6: AGENT RULES -->
-  <section id="agent-rules">
-    <h2 class="section-title">6. Agent Rules, Skills & <code>CLAUDE.md</code> Guardrails</h2>
-    <div class="card">
-      <pre># AGENT WORKSPACE RULES (CLAUDE.md)
-1. BRANCHING: Always work in the assigned `agent/jira-*` branch. Never push to `main` or `develop`.
-2. SCOPE: Only modify files directly required by the Jira ticket description. Do not refactor unrelated components.
-3. UI/UX STANDARDS: Use existing design system components, CSS/Tailwind variables, keyboard accessibility, and mobile responsiveness.
-4. VERIFICATION: Run `npm run lint` and `npm run build` before finishing. Fix all errors before opening a PR.
-5. STOP CONDITION: If requirements are ambiguous or the same build error occurs 3 times, stop immediately and alert human.</pre>
+  <section id="glossary">
+    <h2 class="section-title">1. Glossary (core ideas)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Term</th><th>What it is</th><th>Why we use it</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>Telegram entry</td><td>Chat bot you message. Standardized front door.</td><td>One place to send “Dev1, check VET-1111…” from phone.</td><td><a href="https://core.telegram.org/bots/" target="_blank" rel="noopener">Bots intro</a> · <a href="https://core.telegram.org/bots/tutorial" target="_blank" rel="noopener">Tutorial</a> · <a href="https://core.telegram.org/bots/api/" target="_blank" rel="noopener">Bot API</a></td></tr>
+          <tr><td>Pool</td><td>Registry of machines + named agents + heartbeats.</td><td>Knows who can take work.</td><td><a href="https://redis.io/docs/latest/develop/data-types/lists/" target="_blank" rel="noopener">Redis lists</a> (optional later)</td></tr>
+          <tr><td>Dispatcher</td><td>Parses message, resolves agent or priority, assigns job.</td><td>Named route or failover by settings.</td><td><a href="https://core.telegram.org/bots/api/" target="_blank" rel="noopener">Bot API</a> · <a href="https://grammy.dev/guide/getting-started" target="_blank" rel="noopener">grammY</a></td></tr>
+          <tr><td>Named agent (<code>Dev1</code>)</td><td>Portable identity + role. One live host at a time.</td><td>Address people-like names; move name between laptops.</td><td>This page</td></tr>
+          <tr><td>Worker host</td><td>Mac or Ubuntu laptop running agents.</td><td>Runs git, MCP, WebdriverIO, Cursor.</td><td>—</td></tr>
+          <tr><td>Heartbeat</td><td>Periodic alive signal.</td><td>Skip offline hosts; expire leases.</td><td><a href="https://redis.io/docs/" target="_blank" rel="noopener">Redis docs</a></td></tr>
+          <tr><td>Claim / lease</td><td>Job locked to one agent for N minutes.</td><td>Prevents two hosts fixing the same ticket.</td><td><a href="https://redis.io/docs/latest/commands/" target="_blank" rel="noopener">Redis commands</a></td></tr>
+          <tr><td>Priority settings</td><td>Ordered preference when message has no name.</td><td>Ubuntu-first / Mac failover lives here.</td><td><code>~/ai-workstation/config/settings.json</code></td></tr>
+          <tr><td>MCP</td><td>Model Context Protocol for tools (Jira, git, browser).</td><td>Same style as Cursor chat, runnable unattended.</td><td><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP intro</a> · <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code MCP</a> · <a href="https://cursor.com/docs/mcp" target="_blank" rel="noopener">Cursor MCP</a></td></tr>
+          <tr><td><code>ai-workstation</code></td><td>Home folder on each laptop.</td><td>Config, agents, <code>workstation-up</code>, logs.</td><td>This page</td></tr>
+          <tr><td><code>workstation-up</code></td><td>One command after boot.</td><td>Tailscale check, pool client, agent heartbeats.</td><td>This page</td></tr>
+        </tbody>
+      </table>
     </div>
+  </section>
+
+  <section id="software">
+    <h2 class="section-title">2. Software and libraries</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Role</th><th>Required v1?</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>Telegram Bot API + grammY</td><td>Receive/send Telegram; dispatcher.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://core.telegram.org/bots/api/" target="_blank" rel="noopener">Bot API</a> · <a href="https://grammy.dev/guide/getting-started" target="_blank" rel="noopener">grammY</a> · <a href="https://core.telegram.org/bots/samples" target="_blank" rel="noopener">Samples</a></td></tr>
+          <tr><td>Tailscale</td><td>Private mesh VPN between hosts / phone.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">macOS</a> · <a href="https://tailscale.com/docs/install/linux" target="_blank" rel="noopener">Linux</a></td></tr>
+          <tr><td>Node.js + npm</td><td>Dispatcher, pool client, WebdriverIO.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://nodejs.org/en/download" target="_blank" rel="noopener">Node</a> · <a href="https://docs.npmjs.com/" target="_blank" rel="noopener">npm</a></td></tr>
+          <tr><td>Claude Code / Cursor Agent</td><td>Runs coding/analysis with MCP.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude MCP</a> · <a href="https://cursor.com/docs" target="_blank" rel="noopener">Cursor</a></td></tr>
+          <tr><td>WebdriverIO</td><td>E2E / UI verification.</td><td><span class="tag tag-yes">Yes (QA)</span></td><td><a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">Getting started</a> · <a href="https://webdriver.io/docs/why-webdriverio/" target="_blank" rel="noopener">Why WDIO</a></td></tr>
+          <tr><td>Git + GitHub CLI</td><td>Branch, commit, PR when allowed.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://git-scm.com/doc" target="_blank" rel="noopener">Git</a> · <a href="https://cli.github.com/manual/" target="_blank" rel="noopener">gh</a></td></tr>
+          <tr><td>Homebrew / apt</td><td>Package installs on Mac / Ubuntu.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://docs.brew.sh/" target="_blank" rel="noopener">Homebrew</a> · <a href="https://ubuntu.com/server/docs" target="_blank" rel="noopener">Ubuntu</a></td></tr>
+          <tr><td>SQLite / JSON registry</td><td>Agents, heartbeats, jobs without Docker.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://www.sqlite.org/docs.html" target="_blank" rel="noopener">SQLite</a></td></tr>
+          <tr><td>Docker</td><td>Optional containers.</td><td><span class="tag tag-no">No v1</span></td><td><a href="https://docs.docker.com/" target="_blank" rel="noopener">Docker</a> · <a href="https://docs.docker.com/desktop/setup/install/mac-install/" target="_blank" rel="noopener">Desktop Mac</a></td></tr>
+          <tr><td>Redis</td><td>Stronger shared queue later.</td><td><span class="tag tag-opt">Optional</span></td><td><a href="https://redis.io/docs/" target="_blank" rel="noopener">Redis</a></td></tr>
+          <tr><td>n8n</td><td>Optional GUI orchestrator.</td><td><span class="tag tag-no">No</span></td><td><a href="https://docs.n8n.io/" target="_blank" rel="noopener">n8n</a></td></tr>
+          <tr><td>Playwright</td><td>Old page QA tool.</td><td><span class="tag tag-no">Removed</span></td><td>Replaced by <a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WebdriverIO</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="docker-n8n">
+    <h2 class="section-title">3. Docker, n8n, and <code>ai-workstation</code></h2>
+    <div class="callout info">
+      <strong>v1 choice:</strong> host-native. Keep your current Mac environment. Add Tailscale + pool + agents on the OS. Do not put Cursor, Claude Code, or WebdriverIO inside Docker.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Approach</th><th>Meaning</th><th>When to use</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>Host-native (chosen)</td><td>Add pool client + Telegram + WDIO on the OS.</td><td>Default. Matches current Mac scan.</td><td>This page</td></tr>
+          <tr><td>Docker beside host</td><td>Only Redis/n8n in containers.</td><td>Multi-host lease needs shared Redis.</td><td><a href="https://docs.docker.com/" target="_blank" rel="noopener">Docker</a> · <a href="https://redis.io/docs/" target="_blank" rel="noopener">Redis</a></td></tr>
+          <tr><td>Everything in Docker</td><td>Wrong for Cursor GUI / MCP local tools.</td><td>Do not use.</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>n8n:</strong> self-hosted Zapier-like engine for visual Slack/Jira graphs. Your spine is <strong>dispatcher + named agents + MCP</strong>, so n8n stays optional. Docs: <a href="https://docs.n8n.io/" target="_blank" rel="noopener">docs.n8n.io</a>.</p>
+    <h3><code>~/ai-workstation</code> layout</h3>
+    <pre>~/ai-workstation/
+  config/settings.json      # priority, lease minutes, allow-commit flags
+  config/agents/*.json      # Dev1 role, MCP profile, owning host
+  bin/workstation-up
+  bin/workstation-down
+  logs/
+  jobs/                     # or sqlite db</pre>
+  </section>
+
+  <section id="workflows">
+    <h2 class="section-title">4. Workflows (infrastructure)</h2>
+
+    <h3>4.1 Named agent (normal flow)</h3>
+    <div class="flow-box">
+      <strong>You (Telegram)</strong> → DispatcherBot parses <code>Dev1</code> + job →
+      <strong>Pool</strong> lookup Dev1 + heartbeat → create lease →
+      <strong>Worker host</strong> starts agent session →
+      <strong>MCP</strong> (Jira / git / WDIO) → result → Telegram reply → lease released.
+    </div>
+    <ol>
+      <li>Send Telegram text (standard channel).</li>
+      <li>Dispatcher parses optional agent name + instruction.</li>
+      <li>Pool looks up registration and heartbeat freshness.</li>
+      <li>If alive: create job + lease; notify that host’s pool client.</li>
+      <li>Host starts Claude Code / Cursor agent with MCP servers.</li>
+      <li>Agent works. Policy decides commit / PR / stop-for-human.</li>
+      <li>Result posts to Telegram. Lease released.</li>
+    </ol>
+
+    <h3>4.2 No agent name (priority)</h3>
+    <ol>
+      <li>Message: <code>please check ticket VET-1111…</code> (no Dev1).</li>
+      <li>Dispatcher reads <code>settings.priority_hosts</code> e.g. <code>["ubuntu-mini","macbook-air"]</code>.</li>
+      <li>First host with fresh heartbeat and a free coding agent wins.</li>
+      <li>Same lease → execute → reply path as 4.1.</li>
+    </ol>
+
+    <h3>4.3 Multiple agents on one Mac</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Event</th><th>What happens</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><code>Dev1, fix VET-1111</code></td><td>Only Dev1 runs. QA1 idle.</td><td>This page</td></tr>
+          <tr><td><code>QA1, run wdio on branch x</code></td><td>QA1 runs WebdriverIO.</td><td><a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WDIO</a></td></tr>
+          <tr><td>Two jobs for Dev1</td><td>Second waits until lease frees (unless parallel slots enabled).</td><td>settings.json</td></tr>
+          <tr><td><code>workstation-up</code></td><td>Pool client + heartbeats for all local agents resume.</td><td>This page</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.4 Mac + Ubuntu both alive</h3>
+    <p>Assume priority prefers Ubuntu for unnamed jobs. Dev1 currently registered on Mac.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Message</th><th>Alive</th><th>Who runs</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><code>Dev1, fix VET-1111</code></td><td>Both</td><td><strong>Mac</strong> (Dev1 registered there)</td><td>Pool registry</td></tr>
+          <tr><td><code>fix VET-1111</code> (no name)</td><td>Both</td><td><strong>Ubuntu</strong> free coding agent</td><td>priority settings</td></tr>
+          <tr><td>Move Dev1 registration to Ubuntu</td><td>Both</td><td>Next <code>Dev1, …</code> on <strong>Ubuntu</strong></td><td>agents/*.json</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.5 One or both offline</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Message</th><th>Mac</th><th>Ubuntu</th><th>Result</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td><code>Dev1,…</code> on Mac</td><td>Off</td><td>On</td><td>Reply: Dev1 offline (optional reassign if settings allow)</td><td>Dispatcher</td></tr>
+          <tr><td>unnamed job</td><td>Off</td><td>On</td><td>Ubuntu takes it</td><td>priority</td></tr>
+          <tr><td>unnamed job</td><td>On</td><td>Off</td><td>Mac takes it</td><td>priority</td></tr>
+          <tr><td>any</td><td>Off</td><td>Off</td><td>Both offline; queue or reject per settings. No silent invent.</td><td>settings.json</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.6 Boot after both offline</h3>
+    <ol>
+      <li>Jobs with <code>queue_when_offline=true</code> sit in pool DB.</li>
+      <li>Host boots → <code>workstation-up</code> → heartbeats → dispatcher assigns queued priority jobs.</li>
+      <li>Named jobs wait until the owning host is back (or you re-register the name elsewhere).</li>
+    </ol>
+  </section>
+
+  <section id="mac-install">
+    <h2 class="section-title">5. How to implement on Mac (first host)</h2>
+    <div class="callout ok">
+      <strong>Strategy:</strong> maintain current environment. Do not migrate everything into Docker. Install missing pieces only (Tailscale, pool/dispatcher, WebdriverIO where needed).
+    </div>
+    <div class="card">
+      <p><strong>Scan snapshot:</strong> macOS 15.8, Apple M4, 16 GB RAM, Homebrew, Node 22, git, gh (authed), Claude Code present. Missing: Tailscale, <code>~/ai-workstation</code>, pool client, Telegram bot, sleep tuned for long runs.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Action</th><th>Docker?</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Install Tailscale Standalone; note Tailscale IP</td><td>No</td><td><a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">Tailscale macOS</a></td></tr>
+          <tr><td>2</td><td>Create <code>~/ai-workstation</code> + settings + Dev1 agent JSON</td><td>No</td><td>This page</td></tr>
+          <tr><td>3</td><td>Create Telegram bot via BotFather; store token securely</td><td>No</td><td><a href="https://core.telegram.org/bots/tutorial" target="_blank" rel="noopener">BotFather tutorial</a></td></tr>
+          <tr><td>4</td><td>Run Pool Dispatcher (Node + grammY) on Mac as v1 control plane</td><td>No</td><td><a href="https://grammy.dev/guide/getting-started" target="_blank" rel="noopener">grammY</a></td></tr>
+          <tr><td>5</td><td>Add pool client + <code>bin/workstation-up</code></td><td>No</td><td>This page · <a href="multi-agent-ai-flow.html">progress flow</a></td></tr>
+          <tr><td>6</td><td>Configure Claude Code / Cursor MCP (Jira, …) for Dev1</td><td>No</td><td><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude MCP</a> · <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP intro</a></td></tr>
+          <tr><td>7</td><td>Add WebdriverIO in repos that need QA</td><td>No</td><td><a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WDIO</a></td></tr>
+          <tr><td>8</td><td>Tune AC sleep / use <code>caffeinate</code> in <code>workstation-up</code></td><td>No</td><td>man caffeinate</td></tr>
+          <tr><td>9</td><td>Optional later: Docker + Redis for multi-host leases</td><td>Optional</td><td><a href="https://docs.docker.com/desktop/setup/install/mac-install/" target="_blank" rel="noopener">Docker Mac</a> · <a href="https://redis.io/docs/" target="_blank" rel="noopener">Redis</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>workstation-up</code> (v1): check Tailscale → start pool client → start agent heartbeats → start Telegram dispatcher if this Mac owns it → print status.</p>
+  </section>
+
+  <section id="ubuntu-install">
+    <h2 class="section-title">6. Second laptop: Ubuntu 24.04 LTS (preferred)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>OS</th><th>Pros</th><th>Cons</th><th>Verdict</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>Ubuntu 24.04 LTS Desktop</td><td>Lighter always-on, apt, Tailscale, NFS/SMB for future NAS, Cursor Linux</td><td>Some Linux literacy</td><td><strong>Preferred</strong></td><td><a href="https://ubuntu.com/tutorials/install-ubuntu-desktop" target="_blank" rel="noopener">Install guide</a></td></tr>
+          <tr><td>Windows 10/11 + WSL2</td><td>Familiar; Cursor strong</td><td>Heavier sleep/update; WSL complexity</td><td>Only if you must</td><td>—</td></tr>
+          <tr><td>Ubuntu Server only</td><td>Lightest</td><td>Harder for Cursor GUI debug</td><td>Skip for this laptop</td><td>—</td></tr>
+          <tr><td>TrueNAS as AI host</td><td>Great NAS</td><td>Wrong OS for Cursor agents</td><td>Separate NAS box later</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>NAS note: Ubuntu keeps SMB/NFS client install simple later. Do not make the AI laptop itself the NAS appliance.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Software</th><th>Purpose</th><th>Required</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>Ubuntu 24.04 LTS Desktop</td><td>Host OS</td><td>Yes</td><td><a href="https://ubuntu.com/tutorials/install-ubuntu-desktop" target="_blank" rel="noopener">Install</a></td></tr>
+          <tr><td>Cursor (Linux)</td><td>Manual check / Grok Build</td><td>Yes</td><td><a href="https://cursor.com/docs" target="_blank" rel="noopener">Cursor docs</a></td></tr>
+          <tr><td>Tailscale</td><td>Join pool network</td><td>Yes</td><td><a href="https://tailscale.com/docs/install/linux" target="_blank" rel="noopener">Linux install</a></td></tr>
+          <tr><td>Node.js 20+ / npm</td><td>Pool client, WDIO</td><td>Yes</td><td><a href="https://nodejs.org/en/download" target="_blank" rel="noopener">Node</a></td></tr>
+          <tr><td>Git + gh</td><td>Same as Mac</td><td>Yes</td><td><a href="https://git-scm.com/doc" target="_blank" rel="noopener">Git</a> · <a href="https://cli.github.com/manual/" target="_blank" rel="noopener">gh</a></td></tr>
+          <tr><td>Claude Code CLI</td><td>Agent runner</td><td>Yes</td><td><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude MCP</a></td></tr>
+          <tr><td>WebdriverIO + Chromium</td><td>QA role</td><td>Yes for QA</td><td><a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WDIO</a></td></tr>
+          <tr><td><code>~/ai-workstation</code></td><td>Same layout as Mac</td><td>Yes</td><td>This page</td></tr>
+          <tr><td>cifs-utils / nfs-common</td><td>Later NAS mounts</td><td>Later</td><td><a href="https://ubuntu.com/server/docs/network-file-system-nfs" target="_blank" rel="noopener">NFS</a></td></tr>
+          <tr><td>Docker Engine</td><td>Optional Redis</td><td>Optional</td><td><a href="https://docs.docker.com/engine/install/ubuntu/" target="_blank" rel="noopener">Docker Ubuntu</a></td></tr>
+          <tr><td>n8n</td><td>Optional GUI</td><td>No</td><td><a href="https://docs.n8n.io/" target="_blank" rel="noopener">n8n</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Join flow after Mac dispatcher exists</h3>
+    <ol>
+      <li>Install OS + Cursor + Tailscale + Node + git/gh + Claude Code.</li>
+      <li>Copy <code>ai-workstation</code> config; register host id <code>ubuntu-mini</code>.</li>
+      <li>Register agents (move <code>Dev1</code> here, or add <code>Dev2</code>).</li>
+      <li><code>workstation-up</code> → heartbeats appear in pool.</li>
+      <li>Set priority if Ubuntu should win unnamed jobs.</li>
+      <li>Test Telegram named + unnamed; power off Ubuntu; confirm Mac failover for unnamed jobs.</li>
+    </ol>
+  </section>
+
+  <section id="answers">
+    <h2 class="section-title">7. Direct answers</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Docker?</strong> Not needed to start. Keep Mac as-is; add Tailscale + pool + agents. Docker only later for optional Redis/n8n.</li>
+        <li><strong>n8n?</strong> Optional visual Zapier. Spine is Telegram dispatcher + pool + named agents + MCP.</li>
+        <li><strong><code>ai-workstation</code>?</strong> Local project/config home and start scripts, not containers.</li>
+        <li><strong>Playwright?</strong> No. Use WebdriverIO.</li>
+        <li><strong>Second OS?</strong> Ubuntu 24.04 LTS Desktop over Windows.</li>
+      </ul>
+    </div>
+    <p><a class="btn btn-primary" href="multi-agent-ai-flow.html">Continue to interactive setup flow →</a></p>
   </section>
 </main>
 
-<!-- EMBEDDED JSON STATE FOR AI AGENTS -->
-<script id="agent-state-json" type="application/json">
-{
-  "workstation": "24/7 Multi-Agent AI Workstation",
-  "current_active_step": 1,
-  "agent_host": "macOS Mohds-MacBook-Air-2 (control laptop)",
-  "target_host": "Windows 10 + WSL2 Ubuntu 24.04 (24/7 workstation)",
-  "last_agent_action": "2026-05-06: Inspected state; Step 1 waiting_human; STOPPED for physical prep confirmation",
-  "steps": {
-    "1": { "title": "Old Windows 10 Laptop Physical Prep & Fresh OS", "status": "waiting_human", "human_response": "" },
-    "2": { "title": "Install WSL2 (Ubuntu 24.04), Power Config & Tailscale VPN", "status": "pending", "human_response": "" },
-    "3": { "title": "AI Automated Infrastructure Setup (Docker, n8n, Folders)", "status": "pending", "human_response": "" },
-    "4": { "title": "AI Installs Playwright QA, GitHub CLI & Watchdog Guardrails", "status": "pending", "human_response": "" },
-    "5": { "title": "Human Auth for GitHub CLI, Slack, Jira & Email APIs", "status": "pending", "human_response": "" },
-    "6": { "title": "AI Generates & Imports Multi-Agent n8n Workflows", "status": "pending", "human_response": "" },
-    "7": { "title": "End-to-End Dry Run & Remote Trigger Test", "status": "pending", "human_response": "" }
-  }
-}
-</script>
-
 <script>
-  const STORAGE_KEY = 'ai_workstation_setup_state_v2';
-  const SIDEBAR_KEY = 'ai_workstation_sidebar_collapsed';
-
-  function toggleSidebar(forceCollapse = null) {
-    const isMobile = window.innerWidth <= 900;
-    if (isMobile) {
-      document.body.classList.toggle('sidebar-mobile-open');
-      return;
-    }
-    const shouldCollapse = forceCollapse !== null
-      ? forceCollapse
-      : !document.body.classList.contains('sidebar-collapsed');
-
-    document.body.classList.toggle('sidebar-collapsed', shouldCollapse);
-    localStorage.setItem(SIDEBAR_KEY, shouldCollapse ? '1' : '0');
+  const SIDEBAR_KEY = 'multi_agent_docs_sidebar_compact_v1';
+  function toggleCompact(force) {
+    const next = force !== undefined ? force : !document.body.classList.contains('sidebar-compact');
+    document.body.classList.toggle('sidebar-compact', next);
+    localStorage.setItem(SIDEBAR_KEY, next ? '1' : '0');
+    const btn = document.querySelector('.collapse-btn');
+    if (btn) btn.textContent = next ? '»' : '«';
   }
-
-  // Restore sidebar state on load
   if (localStorage.getItem(SIDEBAR_KEY) === '1' && window.innerWidth > 900) {
-    document.body.classList.add('sidebar-collapsed');
+    toggleCompact(true);
   }
-
-  function getDefaultState() {
-    const embedded = document.getElementById('agent-state-json');
-    return JSON.parse(embedded.textContent);
-  }
-
-  let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || getDefaultState();
-
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-    const embedded = document.getElementById('agent-state-json');
-    if (embedded) {
-      embedded.textContent = JSON.stringify(appState, null, 2);
-    }
-    updatePayloadBox();
-    updateProgressUI();
-  }
-
-  function updateProgressUI() {
-    const total = Object.keys(appState.steps).length;
-    let completedCount = 0;
-
-    for (let i = 1; i <= total; i++) {
-      const stepData = appState.steps[String(i)];
-      const card = document.getElementById('step-' + i);
-      const pill = document.getElementById('pill-' + i);
-      const checkbox = card.querySelector('.step-checkbox');
-      const input = document.getElementById('input-' + i);
-      const logBox = document.getElementById('log-' + i);
-
-      card.setAttribute('data-status', stepData.status);
-      checkbox.checked = (stepData.status === 'completed');
-
-      if (stepData.status === 'completed') completedCount++;
-
-      pill.className = 'status-pill pill-' + stepData.status;
-      const labels = {
-        'pending': 'Pending',
-        'in_progress': 'AI Working...',
-        'waiting_human': 'Waiting for Human',
-        'completed': 'Completed ✓'
-      };
-      pill.textContent = labels[stepData.status] || stepData.status;
-
-      if (input && stepData.human_response) {
-        input.value = stepData.human_response;
-      }
-
-      if (stepData.human_response && logBox) {
-        logBox.textContent = 'Human Submitted: "' + stepData.human_response + '" | Status: ' + labels[stepData.status];
-      }
-    }
-
-    document.getElementById('progress-text').textContent = completedCount + ' / ' + total + ' Done';
-    document.getElementById('progress-bar').style.width = Math.round((completedCount / total) * 100) + '%';
-  }
-
-  function toggleStepComplete(stepNum, isChecked) {
-    const key = String(stepNum);
-    appState.steps[key].status = isChecked ? 'completed' : 'pending';
-    advancePointer();
-    saveState();
-  }
-
-  function advancePointer() {
-    for (let i = 1; i <= 7; i++) {
-      if (appState.steps[String(i)].status !== 'completed') {
-        appState.current_active_step = i;
-        if (appState.steps[String(i)].status === 'pending') {
-          const owner = document.getElementById('step-' + i).getAttribute('data-owner');
-          appState.steps[String(i)].status = (owner === 'ai') ? 'in_progress' : 'waiting_human';
-        }
-        return;
-      }
-    }
-    appState.current_active_step = 8;
-  }
-
-  function submitHumanResponse(stepNum) {
-    const input = document.getElementById('input-' + stepNum);
-    const val = input ? input.value.trim() : 'Completed';
-    if (!val) {
-      alert('Please enter your confirmation or required info before submitting to the AI.');
-      return;
-    }
-
-    appState.steps[String(stepNum)].human_response = val;
-    appState.steps[String(stepNum)].status = 'completed';
-
-    advancePointer();
-    saveState();
-    triggerAIResume(stepNum, val);
-  }
-
-  async function triggerAIResume(completedStep = null, responseText = '') {
-    const webhookUrl = document.getElementById('webhook-url').value.trim();
-    const overrideMsg = document.getElementById('human-override-msg').value.trim();
-    const statusEl = document.getElementById('webhook-status');
-
-    if (overrideMsg) {
-      appState.latest_human_message = overrideMsg;
-    } else if (completedStep) {
-      appState.latest_human_message = `Human completed Step ${completedStep}: "${responseText}". AI may now execute Step ${appState.current_active_step}.`;
-    }
-
-    saveState();
-
-    if (webhookUrl) {
-      statusEl.style.color = '#38bdf8';
-      statusEl.textContent = 'Sending trigger payload to ' + webhookUrl + '...';
-      try {
-        const res = await fetch(webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(appState)
-        });
-        if (res.ok) {
-          statusEl.style.color = '#22c55e';
-          statusEl.textContent = '✓ Webhook triggered! AI Agent received your response and is executing Step ' + appState.current_active_step + '.';
-        } else {
-          statusEl.style.color = '#f59e0b';
-          statusEl.textContent = 'Webhook responded with status ' + res.status + '. Copy the JSON payload below and paste it to Claude Code.';
-        }
-      } catch (err) {
-        statusEl.style.color = '#f59e0b';
-        statusEl.textContent = 'Could not reach webhook URL directly from browser. Copy the JSON payload below or download the updated HTML and feed it to Claude Code!';
-      }
-    } else {
-      statusEl.style.color = '#22c55e';
-      statusEl.textContent = '✓ State updated! Copy the payload below (or download updated HTML) and paste it into Claude Code so it proceeds to Step ' + appState.current_active_step + '.';
-    }
-  }
-
-  function updatePayloadBox() {
-    const payload = {
-      instruction_to_ai: "Read this updated state. Mark completed steps as verified, read human_response values, and execute the current_active_step. Stop and update the HTML if another human action is required.",
-      ...appState
-    };
-    document.getElementById('ai-payload-output').value = JSON.stringify(payload, null, 2);
-  }
-
-  function copyAgentPayload() {
-    const box = document.getElementById('ai-payload-output');
-    box.select();
-    navigator.clipboard.writeText(box.value);
-    const statusEl = document.getElementById('webhook-status');
-    statusEl.style.color = '#22c55e';
-    statusEl.textContent = '✓ Copied JSON Handshake Payload to clipboard! Paste it directly into Claude Code.';
-  }
-
-  function copyMasterPromptForAI() {
-    const promptText = `Read the attached/current HTML setup blueprint (ai_agent_workstation_blueprint.html). Follow Section 0 (AI Agent Execution Protocol): inspect the step statuses and #agent-state-json, execute the current_active_step on this machine, tick completed steps in the HTML file, and whenever a step requires human manual input or credentials, update the step's status to waiting_human, write your exact request inside its .human-request-box in the HTML, and pause until I submit my answer.`;
-    navigator.clipboard.writeText(promptText);
-    const toast = document.getElementById('copy-toast');
-    toast.style.display = 'inline';
-    setTimeout(() => { toast.style.display = 'none'; }, 3500);
-  }
-
-  function downloadUpdatedHTML() {
-    saveState();
-    const fullHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    const blob = new Blob([fullHTML], { type: 'text/html' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'ai_agent_workstation_blueprint.html';
-    a.click();
-  }
-
-  function resetAllProgress() {
-    if (confirm('Reset all setup checkboxes and human responses?')) {
-      localStorage.removeItem(STORAGE_KEY);
-      appState = getDefaultState();
-      for (let i = 1; i <= 7; i++) {
-        const inp = document.getElementById('input-' + i);
-        if (inp) inp.value = '';
-      }
-      saveState();
-    }
-  }
-
-  function validateHardware() {
-    const cores = parseInt(document.getElementById('cpu-cores').value, 10) || 0;
-    const ram = parseInt(document.getElementById('ram-gb').value, 10) || 0;
-    const storage = document.getElementById('storage-type').value;
-    const vram = parseInt(document.getElementById('gpu-vram').value, 10) || 0;
-    const os = document.getElementById('os-choice').value;
-
-    const resultBox = document.getElementById('validation-result');
-    resultBox.style.display = 'block';
-    resultBox.className = '';
-
-    let issues = [];
-    let warnings = [];
-    let recommendations = [];
-
-    if (ram < 8) issues.push("<strong>RAM Critical (< 8 GB):</strong> Cannot run Docker, n8n, Node.js builds, and Playwright simultaneously.");
-    else if (ram < 16) warnings.push("<strong>RAM Tight (8–15 GB):</strong> Enable an 8 GB swap file in WSL2 or upgrade to 16 GB RAM.");
-    else recommendations.push("<strong>RAM Passed (" + ram + " GB):</strong> Sufficient for Docker, n8n, and Playwright.");
-
-    if (cores < 4) issues.push("<strong>CPU Weak (< 4 Threads):</strong> Builds and Playwright tests will time out.");
-    else if (cores < 6) warnings.push("<strong>CPU Adequate (4 Threads):</strong> Queue 1 coding/QA task at a time.");
-    else recommendations.push("<strong>CPU Passed (" + cores + " Threads):</strong> Good for concurrent agent tasks.");
-
-    if (storage === 'hdd') issues.push("<strong>Storage Bottleneck (HDD):</strong> Replace HDD with an SSD so builds don't time out.");
-    else recommendations.push("<strong>Storage Passed (" + storage.toUpperCase() + "):</strong> Fast I/O for Git worktrees.");
-
-    if (os === 'windows-native') warnings.push("<strong>OS Warning:</strong> Use WSL2 Ubuntu 24.04 instead of native Windows.");
-    else recommendations.push("<strong>OS Optimal (" + os.toUpperCase() + "):</strong> Ready for headless CLI agents.");
-
-    if (vram >= 12) recommendations.push("<strong>LLM Mode:</strong> Hybrid Local (Ollama) + Cloud API.");
-    else recommendations.push("<strong>LLM Mode:</strong> Cloud API (Claude / Gemini) recommended.");
-
-    if (issues.length > 0) {
-      resultBox.classList.add('status-fail');
-      resultBox.innerHTML = '<h3 style="color:#fca5a5;margin-top:0;">Status: Upgrade Needed</h3><ul>' + issues.concat(warnings, recommendations).map(x => '<li>' + x + '</li>').join('') + '</ul>';
-    } else if (warnings.length > 0) {
-      resultBox.classList.add('status-warn');
-      resultBox.innerHTML = '<h3 style="color:#fcd34d;margin-top:0;">Status: Compatible with Optimizations</h3><ul>' + warnings.concat(recommendations).map(x => '<li>' + x + '</li>').join('') + '</ul>';
-    } else {
-      resultBox.classList.add('status-pass');
-      resultBox.innerHTML = '<h3 style="color:#86efac;margin-top:0;">Status: Ready for 24/7 Deployment</h3><ul>' + recommendations.map(x => '<li>' + x + '</li>').join('') + '</ul>';
-    }
-  }
-
-  saveState();
+  document.querySelectorAll('nav a.nav-item').forEach(a => {
+    a.addEventListener('click', () => document.body.classList.remove('sidebar-mobile-open'));
+  });
 </script>
 </body>
 </html>
