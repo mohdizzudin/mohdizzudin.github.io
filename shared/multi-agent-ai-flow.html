@@ -3,23 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Named Agent Pool — Interactive Setup Flow (Mac first)</title>
+<title>Named Agent Pool — Setup Flow (Mac + Ubuntu)</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-alt: #273549;
-    --border: #334155;
-    --text: #f1f5f9;
-    --text-muted: #94a3b8;
-    --accent: #38bdf8;
-    --success: #22c55e;
-    --warning: #f59e0b;
-    --danger: #ef4444;
-    --purple: #a855f7;
-    --code-bg: #0b1120;
-    --sidebar-width: 280px;
-    --sidebar-compact-width: 56px;
+    --bg: #0f172a; --surface: #1e293b; --surface-alt: #273549; --border: #334155;
+    --text: #f1f5f9; --text-muted: #94a3b8; --accent: #38bdf8; --success: #22c55e;
+    --warning: #f59e0b; --purple: #a855f7; --code-bg: #0b1120;
+    --sidebar-width: 280px; --sidebar-compact-width: 56px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -75,7 +65,6 @@
     border: 1px solid rgba(168,85,247,0.35); border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; font-weight: 700;
   }
   .sidebar-hint { margin-top: 10px; font-size: 0.72rem; color: var(--text-muted); }
-
   main {
     margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width));
     padding: 36px 40px 64px; transition: margin-left 0.25s ease, width 0.25s ease;
@@ -89,8 +78,11 @@
     border: 1px solid rgba(56,189,248,0.3); padding: 4px 12px; border-radius: 999px;
     font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;
   }
+  .badge-ubuntu {
+    background: rgba(249,115,22,0.15); color: #fdba74; border-color: rgba(249,115,22,0.35);
+  }
   header h1 { font-size: 1.75rem; margin-bottom: 10px; }
-  header p { color: var(--text-muted); max-width: 860px; }
+  header p { color: var(--text-muted); max-width: 900px; }
   .header-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   button, .btn {
     font-weight: 700; border: none; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-size: 0.86rem;
@@ -99,7 +91,6 @@
   .btn-success { background: var(--success); color: #052e16; }
   .btn-ghost { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
   a.btn { text-decoration: none; display: inline-flex; align-items: center; }
-
   section { margin-bottom: 40px; scroll-margin-top: 24px; }
   h2.section-title {
     font-size: 1.3rem; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
@@ -118,6 +109,12 @@
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;
   }
+  .phase-banner {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    margin: 8px 0 18px; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: rgba(56,189,248,0.06);
+  }
+  .phase-banner.ubuntu { background: rgba(249,115,22,0.08); border-color: rgba(249,115,22,0.35); }
   .step-card {
     background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--border);
     border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;
@@ -137,7 +134,7 @@
   .step-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
   .step-title-wrap { display: flex; align-items: center; gap: 12px; }
   .step-checkbox { width: 22px; height: 22px; accent-color: var(--success); cursor: pointer; }
-  .step-title { font-size: 1.08rem; font-weight: 700; }
+  .step-title { font-size: 1.05rem; font-weight: 700; }
   .step-card[data-status="completed"] .step-title { text-decoration: line-through; color: var(--text-muted); }
   .status-pill {
     padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
@@ -172,12 +169,12 @@
   th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; vertical-align: top; }
   th { background: var(--surface-alt); color: var(--accent); }
   tr:last-child td { border-bottom: none; }
-
   @media (max-width: 900px) {
     nav { transform: translateX(-100%); width: min(86vw, 300px) !important; }
     body.sidebar-mobile-open nav { transform: translateX(0); }
     body.sidebar-compact .nav-label, body.sidebar-compact nav h2,
-    body.sidebar-compact .sidebar-link-cross, body.sidebar-compact .sidebar-progress-text { display: block; }
+    body.sidebar-compact .sidebar-link-cross, body.sidebar-compact .sidebar-progress-text,
+    body.sidebar-compact .sidebar-hint { display: block; }
     body.sidebar-compact nav a.nav-item { justify-content: flex-start; padding: 8px 10px; }
     main, body.sidebar-compact main { margin-left: 0; width: 100%; padding: 72px 18px 40px; }
     #mobile-menu-btn { display: inline-flex !important; }
@@ -193,18 +190,37 @@
     <h2>Setup flow</h2>
     <button class="collapse-btn" type="button" onclick="toggleCompact()" title="Compact panel">«</button>
   </div>
+  
   <ul>
     <li><a class="nav-item" href="#ai-protocol" data-label="0. AI protocol"><span class="nav-num">0</span><span class="nav-label">AI protocol</span></a></li>
-    <li><a class="nav-item" href="#steps" data-label="1. Setup steps"><span class="nav-num">1</span><span class="nav-label">Setup steps</span></a></li>
-    <li><a class="nav-item" href="#handshake" data-label="2. Handshake"><span class="nav-num">2</span><span class="nav-label">Handshake</span></a></li>
-    <li><a class="nav-item" href="#architecture" data-label="3. Architecture"><span class="nav-num">3</span><span class="nav-label">Architecture</span></a></li>
-    <li><a class="nav-item" href="#readiness" data-label="4. Mac readiness"><span class="nav-num">4</span><span class="nav-label">Mac readiness</span></a></li>
+    <li><a class="nav-item" href="#steps-mac" data-label="1. Mac steps 1-7"><span class="nav-num">1</span><span class="nav-label">Mac 1–7</span></a></li>
+    <li><a class="nav-item" href="#steps-ubuntu" data-label="2. Ubuntu steps 8-13"><span class="nav-num">2</span><span class="nav-label">Ubuntu 8–13</span></a></li>
+    <li><a class="nav-item" href="#handshake" data-label="3. Handshake"><span class="nav-num">3</span><span class="nav-label">Handshake</span></a></li>
+    <li><a class="nav-item" href="#architecture" data-label="4. Architecture"><span class="nav-num">4</span><span class="nav-label">Architecture</span></a></li>
+    <li><a class="nav-item" href="#readiness" data-label="5. Readiness"><span class="nav-num">5</span><span class="nav-label">Readiness</span></a></li>
+  </ul>
+  <p class="sidebar-hint" style="margin-top:12px;margin-bottom:4px;font-weight:700;color:var(--accent);">Jump to step</p>
+  <ul>
+    <li><a class="nav-item" href="#step-1" data-label="Step 1"><span class="nav-num">1</span><span class="nav-label">Step 1</span></a></li>
+    <li><a class="nav-item" href="#step-2" data-label="Step 2"><span class="nav-num">2</span><span class="nav-label">Step 2</span></a></li>
+    <li><a class="nav-item" href="#step-3" data-label="Step 3"><span class="nav-num">3</span><span class="nav-label">Step 3</span></a></li>
+    <li><a class="nav-item" href="#step-4" data-label="Step 4"><span class="nav-num">4</span><span class="nav-label">Step 4</span></a></li>
+    <li><a class="nav-item" href="#step-5" data-label="Step 5"><span class="nav-num">5</span><span class="nav-label">Step 5</span></a></li>
+    <li><a class="nav-item" href="#step-6" data-label="Step 6"><span class="nav-num">6</span><span class="nav-label">Step 6</span></a></li>
+    <li><a class="nav-item" href="#step-7" data-label="Step 7"><span class="nav-num">7</span><span class="nav-label">Step 7</span></a></li>
+    <li><a class="nav-item" href="#step-8" data-label="Step 8"><span class="nav-num">8</span><span class="nav-label">Step 8</span></a></li>
+    <li><a class="nav-item" href="#step-9" data-label="Step 9"><span class="nav-num">9</span><span class="nav-label">Step 9</span></a></li>
+    <li><a class="nav-item" href="#step-10" data-label="Step 10"><span class="nav-num">10</span><span class="nav-label">Step 10</span></a></li>
+    <li><a class="nav-item" href="#step-11" data-label="Step 11"><span class="nav-num">11</span><span class="nav-label">Step 11</span></a></li>
+    <li><a class="nav-item" href="#step-12" data-label="Step 12"><span class="nav-num">12</span><span class="nav-label">Step 12</span></a></li>
+    <li><a class="nav-item" href="#step-13" data-label="Step 13"><span class="nav-num">13</span><span class="nav-label">Step 13</span></a></li>
   </ul>
   <div class="sidebar-progress">
     <div class="sidebar-progress-text" style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;">
-      <span>Progress</span><span id="progress-text">0 / 7</span>
+      <span>Progress</span><span id="progress-text">0 / 13</span>
     </div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-bar"></div></div>
+    <p class="sidebar-progress-text" id="progress-hosts" style="font-size:0.72rem;color:var(--text-muted);margin-bottom:8px;">Mac 0/7 · Ubuntu 0/6</p>
     <button class="btn-ghost sidebar-progress-text" style="width:100%;font-size:0.78rem;padding:7px;" type="button" onclick="resetAllProgress()">Reset</button>
   </div>
   <div class="sidebar-link-cross">
@@ -215,11 +231,14 @@
 
 <main>
   <header>
-    <span class="badge">Interactive setup · Mac = first host + dispatcher</span>
+    <span class="badge">Mac track 1–7</span>
+    <span class="badge badge-ubuntu">Ubuntu track 8–13</span>
     <h1>Named Agent Pool — Setup Progress Flow</h1>
-    <p>Track Mac-first setup for the Telegram → pool → named agent model. Feed this page to Claude Code / Cursor. Tick steps, submit human answers, copy the JSON handshake payload. Full architecture lives in the <a href="multi-agent-ai.html">documentation</a>.</p>
+    <p>Interactive setup for <strong>both</strong> hosts: Mac (dispatcher + first workers) then Ubuntu 24.04 (preferred second worker). Tick steps, submit human answers, copy the JSON handshake. Architecture: <a href="multi-agent-ai.html">documentation</a>.</p>
     <div class="header-actions">
       <a class="btn btn-primary" href="multi-agent-ai.html">Open documentation</a>
+      <a class="btn btn-ghost" href="#steps-mac">Jump to Mac</a>
+      <a class="btn btn-ghost" href="#steps-ubuntu">Jump to Ubuntu</a>
       <button class="btn-ghost" type="button" onclick="toggleCompact()">Toggle compact panel</button>
       <button class="btn-ghost" type="button" onclick="copyMasterPromptForAI()">Copy AI master prompt</button>
       <span id="copy-toast" style="color:var(--success);font-size:0.85rem;display:none;align-self:center;">Copied!</span>
@@ -231,18 +250,23 @@
     <div class="card" style="border-left:4px solid var(--purple);">
       <p><strong>When fed this HTML / JSON state:</strong></p>
       <ol style="margin-left:20px;color:#e2e8f0;">
-        <li style="margin-bottom:6px;">Read <code>#agent-state-json</code> and <code>localStorage['ai_named_agent_pool_flow_v1']</code>.</li>
-        <li style="margin-bottom:6px;">Find <code>current_active_step</code>. Execute host-native Mac commands only (no Docker required for v1).</li>
-        <li style="margin-bottom:6px;">If the step is AI-owned: run commands, write verification into the step’s <code>.agent-log-box</code>, mark completed, continue.</li>
-        <li style="margin-bottom:6px;">If human input is required: set <code>waiting_human</code>, stop, ask the human to submit on this page.</li>
-        <li style="margin-bottom:6px;">QA uses <strong>WebdriverIO</strong>, not Playwright. Prefer Ubuntu later as second host. See docs for pool / priority rules.</li>
+        <li style="margin-bottom:6px;">Read <code>#agent-state-json</code> and <code>localStorage['ai_named_agent_pool_flow_v2']</code>.</li>
+        <li style="margin-bottom:6px;">Find <code>current_active_step</code> (1–13). Steps 1–7 run on <strong>Mac</strong>. Steps 8–13 run on <strong>Ubuntu</strong> (or dual-host checks).</li>
+        <li style="margin-bottom:6px;">Host-native only for v1 (no Docker required). QA = <strong>WebdriverIO</strong>, not Playwright.</li>
+        <li style="margin-bottom:6px;">AI-owned steps: execute, write <code>.agent-log-box</code>, mark completed, continue.</li>
+        <li style="margin-bottom:6px;">Human steps: set <code>waiting_human</code>, stop until submit on this page.</li>
+        <li style="margin-bottom:6px;">Dispatcher stays on Mac. Ubuntu joins as worker with heartbeats. Priority prefers Ubuntu for unnamed jobs when alive.</li>
       </ol>
     </div>
   </section>
 
-  <section id="steps">
-    <h2 class="section-title">1. Interactive setup steps (Mac first)</h2>
-    <div id="setup-steps-container">
+  <section id="steps-mac">
+    <h2 class="section-title">1. Mac track (steps 1–7)</h2>
+    <div class="phase-banner">
+      <span class="badge">Mac</span>
+      <span style="font-size:0.9rem;color:var(--text-muted);">First host: Tailscale, <code>ai-workstation</code>, Telegram dispatcher, Dev1, MCP, dry run.</span>
+    </div>
+    <div id="setup-steps-mac">
 
       <div class="step-card" id="step-1" data-step="1" data-owner="human" data-status="waiting_human">
         <div class="step-header">
@@ -252,14 +276,12 @@
           </div>
           <span class="status-pill pill-waiting_human" id="pill-1">Waiting for Human</span>
         </div>
-        <p><strong>Owner:</strong> Human. On AC power, reduce sleep for long runs (or plan to use <code>caffeinate</code> in <code>workstation-up</code>). Note chip (Apple Silicon), RAM, username, Wi‑Fi or Ethernet.</p>
+        <p><strong>Host:</strong> Mac · <strong>Owner:</strong> Human. On AC power, reduce sleep for long runs (or use <code>caffeinate</code> in <code>workstation-up</code>). Note chip, RAM, username, Wi‑Fi or Ethernet.</p>
+        
+        
         <div class="human-request-box" id="req-box-1">
           <h4>Human confirmation</h4>
-          <ul style="margin-left:18px;margin-bottom:10px;font-size:0.9rem;">
-            <li>Mac can stay on AC when hosting</li>
-            <li>Sleep policy noted (or will use caffeinate)</li>
-            <li>Username + RAM recorded</li>
-          </ul>
+          <ul style="margin-left:18px;margin-bottom:10px;font-size:0.9rem;"><li>Mac can stay on AC when hosting</li><li>Sleep policy noted</li><li>Username + RAM recorded</li></ul>
           <div class="form-group">
             <label for="input-1">Confirmation</label>
             <input type="text" id="input-1" placeholder="Ready | M4 | 16GB | user: NAME | AC sleep noted">
@@ -273,15 +295,18 @@
         <div class="step-header">
           <div class="step-title-wrap">
             <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(2, this.checked)">
-            <span class="step-title">Step 2: Install Tailscale + note IP</span>
+            <span class="step-title">Step 2: Mac: Install Tailscale + note IP</span>
           </div>
           <span class="status-pill pill-pending" id="pill-2">Pending</span>
         </div>
-        <p><strong>Owner:</strong> Hybrid. Install Tailscale Standalone on Mac, sign in, paste Tailscale IP. Docs: <a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">tailscale.com/docs/install/mac</a></p>
+        <p><strong>Host:</strong> Mac · <strong>Owner:</strong> Hybrid. Install Tailscale Standalone, sign in, paste IP. <a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">Tailscale macOS</a></p>
+        
+        
         <div class="human-request-box" id="req-box-2">
           <h4>Paste Tailscale IP</h4>
+          
           <div class="form-group">
-            <label for="input-2">Tailscale IPv4 + notes</label>
+            <label for="input-2">Confirmation</label>
             <input type="text" id="input-2" placeholder="100.x.y.z | signed in | hostname: Mohds-MacBook-Air">
           </div>
           <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(2)">Submit Step 2</button>
@@ -293,14 +318,14 @@
         <div class="step-header">
           <div class="step-title-wrap">
             <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(3, this.checked)">
-            <span class="step-title">Step 3: Create ~/ai-workstation + Dev1 agent + settings</span>
+            <span class="step-title">Step 3: Mac: Create ~/ai-workstation + Dev1 + settings</span>
           </div>
           <span class="status-pill pill-pending" id="pill-3">Pending</span>
         </div>
-        <p><strong>Owner:</strong> AI. Create folder layout, <code>settings.json</code> (priority hosts, lease minutes), <code>config/agents/Dev1.json</code>, stub <code>bin/workstation-up</code> / <code>workstation-down</code>. No Docker.</p>
+        <p><strong>Host:</strong> Mac · <strong>Owner:</strong> AI. Create layout, <code>settings.json</code> (include <code>priority_hosts: ["ubuntu-mini","macbook-air"]</code>), <code>agents/Dev1.json</code>, stub <code>workstation-up</code> / <code>down</code>. No Docker.</p>
         <pre>mkdir -p ~/ai-workstation/{config/agents,bin,logs,jobs}
 # settings.json: priority_hosts, lease_minutes, queue_when_offline
-# agents/Dev1.json: role=coding, host=macbook-air, mcp_profile=default</pre>
+# agents/Dev1.json: role=coding, host=macbook-air</pre>
         <div class="human-request-box" id="req-box-3" style="display:none;">
           <input type="text" id="input-3" placeholder="Optional human note">
         </div>
@@ -311,16 +336,19 @@
         <div class="step-header">
           <div class="step-title-wrap">
             <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(4, this.checked)">
-            <span class="step-title">Step 4: Telegram bot + Pool Dispatcher (grammY)</span>
+            <span class="step-title">Step 4: Mac: Telegram bot + Pool Dispatcher</span>
           </div>
           <span class="status-pill pill-pending" id="pill-4">Pending</span>
         </div>
-        <p><strong>Owner:</strong> Hybrid. Human creates bot via BotFather and pastes token confirmation (never paste the raw token into this public HTML if sharing). AI scaffolds Node + grammY dispatcher that writes jobs into the pool. Refs: <a href="https://core.telegram.org/bots/tutorial" target="_blank" rel="noopener">BotFather tutorial</a>, <a href="https://grammy.dev/guide/getting-started" target="_blank" rel="noopener">grammY</a>.</p>
+        <p><strong>Host:</strong> Mac · <strong>Owner:</strong> Hybrid. Create bot via BotFather (do not paste raw token into this public page). AI scaffolds Node + grammY dispatcher. <a href="https://core.telegram.org/bots/tutorial" target="_blank" rel="noopener">Tutorial</a> · <a href="https://grammy.dev/guide/getting-started" target="_blank" rel="noopener">grammY</a></p>
+        
+        
         <div class="human-request-box" id="req-box-4">
           <h4>Human: bot created?</h4>
+          
           <div class="form-group">
-            <label for="input-4">Confirmation (no secret token)</label>
-            <input type="text" id="input-4" placeholder="Bot @MyPoolBot created | token stored in Keychain / .env (not here)">
+            <label for="input-4">Confirmation</label>
+            <input type="text" id="input-4" placeholder="Bot @MyPoolBot created | token in Keychain / .env (not here)">
           </div>
           <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(4)">Submit Step 4</button>
         </div>
@@ -331,13 +359,16 @@
         <div class="step-header">
           <div class="step-title-wrap">
             <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(5, this.checked)">
-            <span class="step-title">Step 5: Pool client heartbeats + finish workstation-up</span>
+            <span class="step-title">Step 5: Mac: Pool client + workstation-up</span>
           </div>
           <span class="status-pill pill-pending" id="pill-5">Pending</span>
         </div>
-        <p><strong>Owner:</strong> AI. <code>workstation-up</code> checks Tailscale, starts dispatcher (if Mac owns it), starts pool client, heartbeats for Dev1 (and any other local agents).</p>
+        <p><strong>Host:</strong> Mac · <strong>Owner:</strong> AI. Finish <code>workstation-up</code>: Tailscale check, start dispatcher, pool client, Dev1 heartbeat.</p>
         <pre>~/ai-workstation/bin/workstation-up
 # → Tailscale OK | dispatcher PID | Dev1 heartbeat OK</pre>
+        <div class="human-request-box" id="req-box-5" style="display:none;">
+          <input type="text" id="input-5" placeholder="Optional human note">
+        </div>
         <div class="agent-log-box" id="log-5">Queued.</div>
       </div>
 
@@ -345,15 +376,18 @@
         <div class="step-header">
           <div class="step-title-wrap">
             <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(6, this.checked)">
-            <span class="step-title">Step 6: MCP (Jira/git) + WebdriverIO for QA role</span>
+            <span class="step-title">Step 6: Mac: MCP (Jira/git) + WebdriverIO</span>
           </div>
           <span class="status-pill pill-pending" id="pill-6">Pending</span>
         </div>
-        <p><strong>Owner:</strong> Hybrid. Configure Claude Code / Cursor MCP for Dev1. Add WebdriverIO where QA is needed (<code>npm init wdio@latest</code>). Refs: <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude MCP</a>, <a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WDIO</a>.</p>
+        <p><strong>Host:</strong> Mac · <strong>Owner:</strong> Hybrid. Configure Claude Code / Cursor MCP for Dev1. Add WDIO where QA is needed. <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude MCP</a> · <a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WDIO</a></p>
+        
+        
         <div class="human-request-box" id="req-box-6">
           <h4>Human: MCP + auth ready?</h4>
+          
           <div class="form-group">
-            <label for="input-6">What is connected</label>
+            <label for="input-6">Confirmation</label>
             <input type="text" id="input-6" placeholder="Jira MCP ok | gh auth ok | WDIO scaffolded in REPO">
           </div>
           <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(6)">Submit Step 6</button>
@@ -365,26 +399,181 @@
         <div class="step-header">
           <div class="step-title-wrap">
             <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(7, this.checked)">
-            <span class="step-title">Step 7: Dry run Telegram → Dev1 + reboot workstation-up</span>
+            <span class="step-title">Step 7: Mac: Dry run Telegram → Dev1 + workstation-up</span>
           </div>
           <span class="status-pill pill-pending" id="pill-7">Pending</span>
         </div>
-        <p><strong>Owner:</strong> Hybrid. Send <code>Dev1, summarize a sample task</code> via Telegram. Confirm lease → agent → reply. Power-cycle or stop services, run <code>workstation-up</code> once, confirm heartbeats return. Ubuntu second host is later (see docs).</p>
+        <p><strong>Host:</strong> Mac · <strong>Owner:</strong> Hybrid. Send <code>Dev1, summarize a sample task</code>. Confirm lease → agent → Telegram reply. Restart with one <code>workstation-up</code>.</p>
+        
+        
         <div class="human-request-box" id="req-box-7">
-          <h4>Human verification</h4>
+          <h4>Human verification (Mac live)</h4>
+          
           <div class="form-group">
-            <label for="input-7">Result</label>
-            <input type="text" id="input-7" placeholder="Verified & Live | Telegram reply ok | workstation-up ok">
+            <label for="input-7">Confirmation</label>
+            <input type="text" id="input-7" placeholder="Verified Mac Live | Telegram reply ok | workstation-up ok">
           </div>
           <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(7)">Submit Step 7</button>
         </div>
-        <div class="agent-log-box" id="log-7">Final verification.</div>
+        <div class="agent-log-box" id="log-7">Mac track final check.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps-ubuntu">
+    <h2 class="section-title">2. Ubuntu track (steps 8–13)</h2>
+    <div class="phase-banner ubuntu">
+      <span class="badge badge-ubuntu">Ubuntu 24.04 LTS Desktop</span>
+      <span style="font-size:0.9rem;color:var(--text-muted);">Second host (preferred over Windows): join same pool, register agents, failover tests. Start after Mac dispatcher works (Step 7).</span>
+    </div>
+    <div id="setup-steps-ubuntu">
+
+      <div class="step-card" id="step-8" data-step="8" data-owner="human" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(8, this.checked)">
+            <span class="step-title">Step 8: Ubuntu: Install 24.04 Desktop + Cursor</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-8">Pending</span>
+        </div>
+        <p><strong>Host:</strong> Ubuntu second laptop · <strong>Owner:</strong> Human. Install <strong>Ubuntu 24.04 LTS Desktop</strong> (preferred over Windows). Install Cursor for manual checks. <a href="https://ubuntu.com/tutorials/install-ubuntu-desktop" target="_blank" rel="noopener">Install Ubuntu</a> · <a href="https://cursor.com/docs" target="_blank" rel="noopener">Cursor</a></p>
+        
+        
+        <div class="human-request-box" id="req-box-8">
+          <h4>Ubuntu OS + Cursor ready?</h4>
+          <ul style="margin-left:18px;margin-bottom:10px;font-size:0.9rem;"><li>Desktop (not Server-only) so Cursor GUI works</li><li>Updates applied</li></ul>
+          <div class="form-group">
+            <label for="input-8">Confirmation</label>
+            <input type="text" id="input-8" placeholder="Ubuntu 24.04 Desktop installed | Cursor installed | user: NAME">
+          </div>
+          <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(8)">Submit Step 8</button>
+        </div>
+        <div class="agent-log-box" id="log-8">Pending Mac track (or start after Mac dispatcher exists).</div>
+      </div>
+
+      <div class="step-card" id="step-9" data-step="9" data-owner="hybrid" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(9, this.checked)">
+            <span class="step-title">Step 9: Ubuntu: Tailscale + note IP</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-9">Pending</span>
+        </div>
+        <p><strong>Host:</strong> Ubuntu · <strong>Owner:</strong> Hybrid. Same Tailscale account as Mac. Paste IP. <a href="https://tailscale.com/docs/install/linux" target="_blank" rel="noopener">Tailscale Linux</a></p>
+        
+        
+        <div class="human-request-box" id="req-box-9">
+          <h4>Paste Ubuntu Tailscale IP</h4>
+          
+          <div class="form-group">
+            <label for="input-9">Confirmation</label>
+            <input type="text" id="input-9" placeholder="100.x.y.z | hostname: ubuntu-mini | visible to Mac">
+          </div>
+          <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(9)">Submit Step 9</button>
+        </div>
+        <div class="agent-log-box" id="log-9">Pending.</div>
+      </div>
+
+      <div class="step-card" id="step-10" data-step="10" data-owner="hybrid" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(10, this.checked)">
+            <span class="step-title">Step 10: Ubuntu: Node/git/gh/Claude + ai-workstation join</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-10">Pending</span>
+        </div>
+        <p><strong>Host:</strong> Ubuntu · <strong>Owner:</strong> Hybrid. Install Node 20+, git, gh, Claude Code. Copy or create <code>~/ai-workstation</code>. Register host id <code>ubuntu-mini</code>. Register <code>Dev2</code> (or move <code>Dev1</code> here). Keep dispatcher on Mac.</p>
+        <pre># On Ubuntu
+mkdir -p ~/ai-workstation/{config/agents,bin,logs,jobs}
+# agents/Dev2.json → host=ubuntu-mini
+# settings.priority_hosts already prefers ubuntu-mini</pre>
+        
+        <div class="human-request-box" id="req-box-10">
+          <h4>Join confirmation</h4>
+          
+          <div class="form-group">
+            <label for="input-10">Confirmation</label>
+            <input type="text" id="input-10" placeholder="Node ok | gh auth ok | host=ubuntu-mini | agents: Dev2 (or Dev1 moved)">
+          </div>
+          <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(10)">Submit Step 10</button>
+        </div>
+        <div class="agent-log-box" id="log-10">Pending.</div>
+      </div>
+
+      <div class="step-card" id="step-11" data-step="11" data-owner="ai" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(11, this.checked)">
+            <span class="step-title">Step 11: Ubuntu: workstation-up + heartbeats in pool</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-11">Pending</span>
+        </div>
+        <p><strong>Host:</strong> Ubuntu · <strong>Owner:</strong> AI. <code>workstation-up</code> starts pool client only (dispatcher stays on Mac). Confirm Mac pool sees Ubuntu heartbeats.</p>
+        <pre>~/ai-workstation/bin/workstation-up
+# → Tailscale OK | pool client PID | Dev2 heartbeat OK
+# Mac dispatcher lists ubuntu-mini alive</pre>
+        <div class="human-request-box" id="req-box-11" style="display:none;">
+          <input type="text" id="input-11" placeholder="Optional human note">
+        </div>
+        <div class="agent-log-box" id="log-11">Queued.</div>
+      </div>
+
+      <div class="step-card" id="step-12" data-step="12" data-owner="hybrid" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(12, this.checked)">
+            <span class="step-title">Step 12: Ubuntu: MCP + WebdriverIO</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-12">Pending</span>
+        </div>
+        <p><strong>Host:</strong> Ubuntu · <strong>Owner:</strong> Hybrid. MCP for agents on this host. Chromium + WDIO for QA role. <a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WDIO</a></p>
+        
+        
+        <div class="human-request-box" id="req-box-12">
+          <h4>Ubuntu MCP / WDIO ready?</h4>
+          
+          <div class="form-group">
+            <label for="input-12">Confirmation</label>
+            <input type="text" id="input-12" placeholder="MCP ok | Chromium ok | WDIO ok">
+          </div>
+          <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(12)">Submit Step 12</button>
+        </div>
+        <div class="agent-log-box" id="log-12">Pending.</div>
+      </div>
+
+      <div class="step-card" id="step-13" data-step="13" data-owner="hybrid" data-status="pending">
+        <div class="step-header">
+          <div class="step-title-wrap">
+            <input type="checkbox" class="step-checkbox" onchange="toggleStepComplete(13, this.checked)">
+            <span class="step-title">Step 13: Both: priority + failover dry run</span>
+          </div>
+          <span class="status-pill pill-pending" id="pill-13">Pending</span>
+        </div>
+        <p><strong>Hosts:</strong> Mac + Ubuntu · <strong>Owner:</strong> Hybrid. Prove pool routing:</p>
+    <ol style="margin-left:20px;color:#e2e8f0;font-size:0.92rem;">
+      <li style="margin-bottom:4px;"><code>Dev1, …</code> (registered on Mac) → Mac runs.</li>
+      <li style="margin-bottom:4px;">Unnamed job while both alive → Ubuntu preferred (priority).</li>
+      <li style="margin-bottom:4px;">Power off Ubuntu → unnamed job → Mac failover.</li>
+      <li style="margin-bottom:4px;">Both off → bot says offline (or queues). No silent invent.</li>
+    </ol>
+        
+        
+        <div class="human-request-box" id="req-box-13">
+          <h4>Failover verified</h4>
+          
+          <div class="form-group">
+            <label for="input-13">Confirmation</label>
+            <input type="text" id="input-13" placeholder="Named→Mac ok | Unnamed→Ubuntu ok | Ubuntu off→Mac ok | both off messaged">
+          </div>
+          <button class="btn-success" type="button" style="margin-top:8px;" onclick="submitHumanResponse(13)">Submit Step 13</button>
+        </div>
+        <div class="agent-log-box" id="log-13">Dual-host final verification.</div>
       </div>
     </div>
 
     <div class="handshake-panel" id="handshake">
       <h3 style="margin-top:0;color:var(--accent);">Human ↔ AI Handshake Console</h3>
-      <p style="font-size:0.92rem;color:var(--text-muted);">After a manual step, submit above (or use override). Copy JSON into Claude Code / Cursor so it continues from <code>current_active_step</code>.</p>
+      <p style="font-size:0.92rem;color:var(--text-muted);">Works for Mac and Ubuntu steps. Copy JSON into Claude Code / Cursor on the machine that owns <code>current_active_step</code>.</p>
       <div class="form-grid">
         <div class="form-group">
           <label for="webhook-url">Optional webhook URL</label>
@@ -392,7 +581,7 @@
         </div>
         <div class="form-group">
           <label for="human-override-msg">Override message to AI</label>
-          <input type="text" id="human-override-msg" placeholder="Proceed to next AI step.">
+          <input type="text" id="human-override-msg" placeholder="Proceed to next AI step on the correct host.">
         </div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
@@ -407,30 +596,35 @@
   </section>
 
   <section id="architecture">
-    <h2 class="section-title">3. Architecture (short)</h2>
+    <h2 class="section-title">4. Architecture (short)</h2>
     <div class="card">
-      <pre>Telegram → Dispatcher (Mac v1) → Pool (registry + lease)
-                ↓
-     Named agent on host (Dev1 / QA1 / …)
-                ↓
-     MCP: Jira, git, gh, WebdriverIO
-                ↓
-     Telegram reply (commit/PR per settings)</pre>
-      <p style="margin-bottom:0;">Full tables, offline cases, and Ubuntu join: <a href="multi-agent-ai.html#workflows">documentation workflows</a>.</p>
+      <pre>Telegram → Dispatcher (Mac) → Pool (registry + lease)
+              ↓                        ↓
+     Mac agents (Dev1, …)      Ubuntu agents (Dev2, …)
+              ↓                        ↓
+           MCP + WebdriverIO on whichever host claimed the job
+              ↓
+     Telegram reply (commit/PR per settings)
+
+Priority (unnamed): ubuntu-mini → macbook-air
+Named: always the host where that agent is registered</pre>
+      <p style="margin-bottom:0;">Details: <a href="multi-agent-ai.html#workflows">documentation workflows</a> · <a href="multi-agent-ai.html#ubuntu-install">Ubuntu install</a></p>
     </div>
   </section>
 
   <section id="readiness">
-    <h2 class="section-title">4. Mac readiness checklist (from scan)</h2>
+    <h2 class="section-title">5. Readiness (both hosts)</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Item</th><th>Status</th><th>Reference</th></tr></thead>
+        <thead><tr><th>Host</th><th>Item</th><th>Status / action</th><th>Reference</th></tr></thead>
         <tbody>
-          <tr><td>M4 / 16 GB / Node / gh / Claude Code</td><td>Ready</td><td>Local scan</td></tr>
-          <tr><td>Tailscale</td><td>Missing → Step 2</td><td><a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">Install</a></td></tr>
-          <tr><td>Docker</td><td>Not required v1</td><td><a href="multi-agent-ai.html#docker-n8n">Docs</a></td></tr>
-          <tr><td>Playwright</td><td>Do not use</td><td><a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WebdriverIO</a></td></tr>
-          <tr><td><code>~/ai-workstation</code></td><td>Missing → Step 3</td><td>This flow</td></tr>
+          <tr><td>Mac</td><td>M4 / 16GB / Node / gh / Claude</td><td>Ready</td><td>Local scan</td></tr>
+          <tr><td>Mac</td><td>Tailscale</td><td>Step 2</td><td><a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">Install</a></td></tr>
+          <tr><td>Mac</td><td><code>ai-workstation</code> + dispatcher</td><td>Steps 3–5</td><td>This flow</td></tr>
+          <tr><td>Ubuntu</td><td>24.04 Desktop + Cursor</td><td>Step 8</td><td><a href="https://ubuntu.com/tutorials/install-ubuntu-desktop" target="_blank" rel="noopener">Ubuntu</a></td></tr>
+          <tr><td>Ubuntu</td><td>Tailscale + pool join</td><td>Steps 9–11</td><td><a href="https://tailscale.com/docs/install/linux" target="_blank" rel="noopener">Linux</a></td></tr>
+          <tr><td>Both</td><td>Docker</td><td>Not required v1</td><td><a href="multi-agent-ai.html#docker-n8n">Docs</a></td></tr>
+          <tr><td>Both</td><td>QA tool</td><td>WebdriverIO</td><td><a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WDIO</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -441,26 +635,99 @@
 {
   "workstation": "Named Agent Pool",
   "current_active_step": 1,
-  "agent_host": "macOS (first host + dispatcher)",
-  "target_host": "macOS host-native (no Docker v1)",
+  "total_steps": 13,
+  "agent_host": "macOS (dispatcher) + Ubuntu 24.04 (second worker)",
+  "target_host": "host-native both (no Docker v1)",
   "qa_tool": "WebdriverIO",
   "second_host_preferred": "Ubuntu 24.04 LTS Desktop",
   "last_agent_action": "",
   "steps": {
-    "1": { "title": "Mac power / network prep", "status": "waiting_human", "human_response": "" },
-    "2": { "title": "Install Tailscale + note IP", "status": "pending", "human_response": "" },
-    "3": { "title": "Create ~/ai-workstation + Dev1 + settings", "status": "pending", "human_response": "" },
-    "4": { "title": "Telegram bot + Pool Dispatcher", "status": "pending", "human_response": "" },
-    "5": { "title": "Pool client heartbeats + workstation-up", "status": "pending", "human_response": "" },
-    "6": { "title": "MCP + WebdriverIO", "status": "pending", "human_response": "" },
-    "7": { "title": "Dry run Telegram → Dev1 + reboot up", "status": "pending", "human_response": "" }
+    "1": {
+      "title": "Mac power / network prep",
+      "status": "waiting_human",
+      "human_response": "",
+      "host": "mac"
+    },
+    "2": {
+      "title": "Mac: Tailscale",
+      "status": "pending",
+      "human_response": "",
+      "host": "mac"
+    },
+    "3": {
+      "title": "Mac: ai-workstation + Dev1",
+      "status": "pending",
+      "human_response": "",
+      "host": "mac"
+    },
+    "4": {
+      "title": "Mac: Telegram + Dispatcher",
+      "status": "pending",
+      "human_response": "",
+      "host": "mac"
+    },
+    "5": {
+      "title": "Mac: workstation-up",
+      "status": "pending",
+      "human_response": "",
+      "host": "mac"
+    },
+    "6": {
+      "title": "Mac: MCP + WebdriverIO",
+      "status": "pending",
+      "human_response": "",
+      "host": "mac"
+    },
+    "7": {
+      "title": "Mac: dry run",
+      "status": "pending",
+      "human_response": "",
+      "host": "mac"
+    },
+    "8": {
+      "title": "Ubuntu: OS + Cursor",
+      "status": "pending",
+      "human_response": "",
+      "host": "ubuntu"
+    },
+    "9": {
+      "title": "Ubuntu: Tailscale",
+      "status": "pending",
+      "human_response": "",
+      "host": "ubuntu"
+    },
+    "10": {
+      "title": "Ubuntu: join pool + agents",
+      "status": "pending",
+      "human_response": "",
+      "host": "ubuntu"
+    },
+    "11": {
+      "title": "Ubuntu: workstation-up",
+      "status": "pending",
+      "human_response": "",
+      "host": "ubuntu"
+    },
+    "12": {
+      "title": "Ubuntu: MCP + WDIO",
+      "status": "pending",
+      "human_response": "",
+      "host": "ubuntu"
+    },
+    "13": {
+      "title": "Both: priority + failover dry run",
+      "status": "pending",
+      "human_response": "",
+      "host": "both"
+    }
   }
 }
 </script>
 
 <script>
-  const STORAGE_KEY = 'ai_named_agent_pool_flow_v1';
-  const SIDEBAR_KEY = 'multi_agent_flow_sidebar_compact_v1';
+  const STORAGE_KEY = 'ai_named_agent_pool_flow_v2';
+  const SIDEBAR_KEY = 'multi_agent_flow_sidebar_compact_v2';
+  const TOTAL_STEPS = 13;
 
   function toggleCompact(force) {
     const next = force !== undefined ? force : !document.body.classList.contains('sidebar-compact');
@@ -475,6 +742,9 @@
     return JSON.parse(document.getElementById('agent-state-json').textContent);
   }
   let appState = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || getDefaultState();
+  if (!appState.steps || Object.keys(appState.steps).length < TOTAL_STEPS) {
+    appState = getDefaultState();
+  }
 
   function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
@@ -484,24 +754,30 @@
   }
 
   function updateProgressUI() {
-    const total = Object.keys(appState.steps).length;
     let completedCount = 0;
+    let macDone = 0;
+    let ubuDone = 0;
     const labels = {
       pending: 'Pending',
       in_progress: 'AI Working...',
       waiting_human: 'Waiting for Human',
       completed: 'Completed'
     };
-    for (let i = 1; i <= total; i++) {
+    for (let i = 1; i <= TOTAL_STEPS; i++) {
       const stepData = appState.steps[String(i)];
       const card = document.getElementById('step-' + i);
+      if (!card || !stepData) continue;
       const pill = document.getElementById('pill-' + i);
       const checkbox = card.querySelector('.step-checkbox');
       const input = document.getElementById('input-' + i);
       const logBox = document.getElementById('log-' + i);
       card.setAttribute('data-status', stepData.status);
       checkbox.checked = stepData.status === 'completed';
-      if (stepData.status === 'completed') completedCount++;
+      if (stepData.status === 'completed') {
+        completedCount++;
+        if (i <= 7) macDone++;
+        else ubuDone++;
+      }
       pill.className = 'status-pill pill-' + stepData.status;
       pill.textContent = labels[stepData.status] || stepData.status;
       if (input && stepData.human_response) input.value = stepData.human_response;
@@ -509,22 +785,27 @@
         logBox.textContent = 'Human Submitted: "' + stepData.human_response + '" | Status: ' + labels[stepData.status];
       }
     }
-    document.getElementById('progress-text').textContent = completedCount + ' / ' + total;
-    document.getElementById('progress-bar').style.width = Math.round((completedCount / total) * 100) + '%';
+    document.getElementById('progress-text').textContent = completedCount + ' / ' + TOTAL_STEPS;
+    document.getElementById('progress-bar').style.width = Math.round((completedCount / TOTAL_STEPS) * 100) + '%';
+    const hostEl = document.getElementById('progress-hosts');
+    if (hostEl) hostEl.textContent = 'Mac ' + macDone + '/7 · Ubuntu ' + ubuDone + '/6';
   }
 
   function advancePointer() {
-    for (let i = 1; i <= 7; i++) {
+    for (let i = 1; i <= TOTAL_STEPS; i++) {
       if (appState.steps[String(i)].status !== 'completed') {
         appState.current_active_step = i;
         if (appState.steps[String(i)].status === 'pending') {
           const owner = document.getElementById('step-' + i).getAttribute('data-owner');
           appState.steps[String(i)].status = owner === 'ai' ? 'in_progress' : 'waiting_human';
         }
+        const host = appState.steps[String(i)].host || (i <= 7 ? 'mac' : 'ubuntu');
+        appState.active_host_hint = host;
         return;
       }
     }
-    appState.current_active_step = 8;
+    appState.current_active_step = TOTAL_STEPS + 1;
+    appState.active_host_hint = 'done';
   }
 
   function toggleStepComplete(stepNum, isChecked) {
@@ -554,7 +835,7 @@
     if (overrideMsg) {
       appState.latest_human_message = overrideMsg;
     } else if (completedStep) {
-      appState.latest_human_message = 'Human completed Step ' + completedStep + ': "' + responseText + '". AI may execute Step ' + appState.current_active_step + '.';
+      appState.latest_human_message = 'Human completed Step ' + completedStep + ': "' + responseText + '". AI may execute Step ' + appState.current_active_step + ' on host hint: ' + (appState.active_host_hint || '') + '.';
     }
     saveState();
     if (webhookUrl) {
@@ -568,7 +849,7 @@
         });
         statusEl.style.color = res.ok ? '#22c55e' : '#f59e0b';
         statusEl.textContent = res.ok
-          ? 'Webhook OK. Continue Step ' + appState.current_active_step + '.'
+          ? 'Webhook OK. Continue Step ' + appState.current_active_step + ' (' + (appState.active_host_hint || '') + ').'
           : 'Webhook status ' + res.status + '. Copy JSON below.';
       } catch (err) {
         statusEl.style.color = '#f59e0b';
@@ -576,13 +857,13 @@
       }
     } else {
       statusEl.style.color = '#22c55e';
-      statusEl.textContent = 'State updated. Copy payload into Claude Code for Step ' + appState.current_active_step + '.';
+      statusEl.textContent = 'State updated. Copy payload for Step ' + appState.current_active_step + ' on ' + (appState.active_host_hint || 'host') + '.';
     }
   }
 
   function updatePayloadBox() {
     const payload = {
-      instruction_to_ai: 'Read this state. Execute current_active_step on Mac host-native. Use WebdriverIO not Playwright. Stop for waiting_human. Update this HTML/JSON when done.',
+      instruction_to_ai: 'Read this state. Execute current_active_step on the correct host (mac steps 1-7, ubuntu 8-12, both for 13). Host-native, WebdriverIO not Playwright. Stop for waiting_human.',
       docs_url: 'multi-agent-ai.html',
       ...appState
     };
@@ -599,7 +880,7 @@
   }
 
   function copyMasterPromptForAI() {
-    const promptText = 'Read multi-agent-ai-flow.html (named agent pool setup). Follow Section 0. Inspect #agent-state-json. Execute current_active_step on this Mac (host-native, no Docker required for v1). Use WebdriverIO not Playwright. When human input is required, set waiting_human and pause. Docs: multi-agent-ai.html.';
+    const promptText = 'Read multi-agent-ai-flow.html. Follow Section 0. Inspect #agent-state-json (13 steps). Mac = steps 1-7 (dispatcher). Ubuntu 24.04 = steps 8-13 (worker join + failover). Host-native, no Docker required for v1. WebdriverIO not Playwright. Stop on waiting_human. Docs: multi-agent-ai.html.';
     navigator.clipboard.writeText(promptText);
     const toast = document.getElementById('copy-toast');
     toast.style.display = 'inline';
@@ -616,10 +897,10 @@
   }
 
   function resetAllProgress() {
-    if (!confirm('Reset all setup progress?')) return;
+    if (!confirm('Reset all Mac + Ubuntu setup progress?')) return;
     localStorage.removeItem(STORAGE_KEY);
     appState = getDefaultState();
-    for (let i = 1; i <= 7; i++) {
+    for (let i = 1; i <= TOTAL_STEPS; i++) {
       const inp = document.getElementById('input-' + i);
       if (inp) inp.value = '';
     }
