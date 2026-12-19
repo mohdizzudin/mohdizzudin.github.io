@@ -1022,6 +1022,83 @@
       </svg>
     </div>
     <p class="diagram-caption">Mac is the only live host. Ubuntu, Review1, Tailscale, and the pod state file are the planned edges.</p>
+    <h3>4.9 How a pod is created, and how its logs are kept</h3>
+    <div class="callout info">
+      A pod is not a running process. It is a folder plus one state file. Agents start only when a step needs them, then stop.
+    </div>
+
+    <h3>Creation sequence</h3>
+    <ol>
+      <li>You send <code>start VET-1111 full-flow</code> in Telegram. The Telegram cloud stores it.</li>
+      <li>The Mac dispatcher long-polls the update, checks the allow-list, and parses the ticket key and mode.</li>
+      <li>The dispatcher creates the pod folder <code>~/ai-workstation/pods/VET-1111/</code> and writes <code>state.json</code> (mode, current step = intake, retry counts = 0, status = new, active role = none). If the folder already exists, it resumes that pod and does not create a second one.</li>
+      <li>The dispatcher resolves the Jira MAIN folder using the rules in section 3 and records the artifact paths in <code>state.json</code>. Analysis and PT files are written there, not in the pod folder.</li>
+      <li>The dispatcher picks the first role for the mode, using the table below. It then creates a job file under <code>pods/VET-1111/jobs/</code> and a lease in the registry, locked to that role and host for the lease minutes.</li>
+      <li>The pool client on the winning host claims the job and starts one short-lived subagent for that single subtask. The subagent appends its output to <code>pods/VET-1111/logs/&lt;role&gt;.log</code> (for example <code>senior1.log</code>). When it returns, the pool client writes the result to the job file and to <code>state.json</code>, releases the lease, and sets the role to idle.</li>
+      <li>The dispatcher reads <code>state.json</code>, moves to the next step in the mode, and repeats from step 5 until the compare link is sent or an escalation pauses the pod.</li>
+    </ol>
+
+    <h3>First role by mode</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Mode</th><th>First role</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>full-flow</code></td><td>Senior1 intake</td><td>Full pipeline from analysis to compare link.</td></tr>
+          <tr><td><code>analyze-only</code></td><td>Senior1</td><td>Stops after the analysis file is written.</td></tr>
+          <tr><td><code>dev-only</code></td><td>Dev1 implement</td><td>Needs an approved analysis file first.</td></tr>
+          <tr><td><code>test-only</code></td><td>Tester1</td><td>Runs tests on the current branch.</td></tr>
+          <tr><td><code>review-only</code></td><td>Senior1 final gate</td><td>Reviews an existing change.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Folder layout</h3>
+    <pre><code>~/ai-workstation/
+  logs/
+    dispatcher.log          shared: Telegram in and out, all pods
+    pool-client.log         shared: heartbeats and claims, all pods
+    pool-registry.json      shared: hosts, roles, leases
+  pods/
+    VET-1111/
+      state.json            one writer: the dispatcher
+      jobs/                 one job file per step
+      replies/              job-reply-*.json for this pod
+      logs/
+        senior1.log         one log per role
+        dev1.log
+        tester1.log
+        wdio1.log           only if +wdio
+  archive/
+    VET-1111/               moved here when the pod ends</code></pre>
+
+    <h3>Log rules</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Log</th><th>Written by</th><th>Scope</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>dispatcher.log</code></td><td>Dispatcher</td><td>All pods</td><td>Control plane: Telegram in and out, step decisions.</td></tr>
+          <tr><td><code>pool-client.log</code></td><td>Pool client</td><td>All pods</td><td>Heartbeats, claims, and lease releases.</td></tr>
+          <tr><td><code>pods/&lt;KEY&gt;/logs/&lt;role&gt;.log</code></td><td>The subagent for that role</td><td>One pod only</td><td>Shows what each role did for this ticket.</td></tr>
+          <tr><td><code>pods/&lt;KEY&gt;/state.json</code></td><td>Dispatcher only</td><td>One pod</td><td>Current pod state. One writer avoids races.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>One folder per pod, so parallel tickets never mix logs.</li>
+      <li>One log per agent, so you can see what each role did.</li>
+      <li><code>state.json</code> has a single writer to avoid races.</li>
+      <li>When a pod ends, the whole folder moves to <code>archive/</code> in one move.</li>
+    </ul>
+
+    <p>Earlier drafts called the per-ticket folder <code>/workspace/TICKET-123/</code>. The name is now <code>pods/TICKET-123/</code> under <code>~/ai-workstation</code>, so runtime state stays out of the Jira store.</p>
+
+    <div class="callout">
+      <strong>Live today:</strong> only the shared <code>logs/</code> folder and Dev1 exist. The <code>pods/</code> folder is the target design.
+    </div>
   </section>
 
   <section id="workflow">
