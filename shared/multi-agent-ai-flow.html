@@ -259,7 +259,7 @@
   </div>
   <div class="sidebar-link-cross">
     <a href="multi-agent-ai.html">Documentation</a>
-    <a href="multi-agent-workflow.html">Workflow diagram</a>
+    <a href="multi-agent-ai.html#interactive">Workflow diagram</a>
   </div>
   <p class="sidebar-hint">Compact = numbers only. Hover for title.</p>
 </nav>
@@ -269,10 +269,10 @@
     <span class="badge">Mac track 1-7</span>
     <span class="badge badge-ubuntu">Ubuntu track 8-13</span>
     <h1>Dynamic Pod Setup Progress Flow</h1>
-    <p>Interactive setup for the Dynamic Pod workflow. One Jira ticket opens one isolated pod. Named roles spawn short-lived subagents per task. Mac hosts the dispatcher first. Ubuntu joins later for Review1 and extra pods. Tick steps, submit human answers, copy the JSON handshake. Docs: <a href="multi-agent-ai.html">multi-agent-ai.html</a> · <a href="multi-agent-workflow.html">multi-agent-workflow.html</a>.</p>
+    <p>Interactive setup for the Dynamic Pod workflow. One Jira ticket opens one isolated pod. Named roles spawn short-lived subagents per task. Mac hosts the dispatcher first. Ubuntu joins later for Review1 and extra pods. Tick steps, submit human answers, copy the JSON handshake. Docs: <a href="multi-agent-ai.html">multi-agent-ai.html</a> · <a href="multi-agent-ai.html#interactive">multi-agent-ai.html#interactive</a>.</p>
     <div class="header-actions">
       <a class="btn btn-primary" href="multi-agent-ai.html">Open documentation</a>
-      <a class="btn btn-ghost" href="multi-agent-workflow.html">Open workflow page</a>
+      <a class="btn btn-ghost" href="multi-agent-ai.html#interactive">Open workflow page</a>
       <a class="btn btn-ghost" href="#steps-mac">Jump to Mac</a>
       <a class="btn btn-ghost" href="#steps-ubuntu">Jump to Ubuntu</a>
       <button class="btn-ghost" type="button" onclick="toggleCompact()">Toggle compact panel</button>
@@ -295,7 +295,7 @@
         <li style="margin-bottom:6px;">Human or hybrid steps: set <code>waiting_human</code> and <strong>stop</strong> until submit on this page. Do not invent the human confirmation text.</li>
         <li style="margin-bottom:6px;">Dispatcher stays on Mac. Ubuntu joins as a second host with heartbeats. After join, move <code>Review1</code> there, then later extra pods.</li>
         <li style="margin-bottom:6px;">If the human asks how Telegram, Tailscale, and the pod pool fit together: point them to <a href="multi-agent-ai.html#system-flow" target="_blank" rel="noopener">System flow</a>. Telegram Bot API reaches the Mac dispatcher. Tailscale is the Mac and Ubuntu mesh. Role JSON is the software map.</li>
-        <li style="margin-bottom:6px;">Docs sections to cite: <a href="multi-agent-ai.html#glossary">glossary</a>, <a href="multi-agent-ai.html#software">software</a>, <a href="multi-agent-ai.html#ai-workstation">ai-workstation</a>, <a href="multi-agent-ai.html#system-flow">system-flow</a>, <a href="multi-agent-ai.html#workflow">workflow</a>, <a href="multi-agent-ai.html#roles">roles</a>, <a href="multi-agent-ai.html#lifecycle">lifecycle</a>, <a href="multi-agent-ai.html#mac-install">mac-install</a>, <a href="multi-agent-ai.html#ubuntu-install">ubuntu-install</a>. Workflow diagrams also live on <a href="multi-agent-workflow.html">multi-agent-workflow.html</a>.</li>
+        <li style="margin-bottom:6px;">Docs sections to cite: <a href="multi-agent-ai.html#glossary">glossary</a>, <a href="multi-agent-ai.html#software">software</a>, <a href="multi-agent-ai.html#ai-workstation">ai-workstation</a>, <a href="multi-agent-ai.html#system-flow">system-flow</a>, <a href="multi-agent-ai.html#workflow">workflow</a>, <a href="multi-agent-ai.html#roles">roles</a>, <a href="multi-agent-ai.html#lifecycle">lifecycle</a>, <a href="multi-agent-ai.html#mac-install">mac-install</a>, <a href="multi-agent-ai.html#ubuntu-install">ubuntu-install</a>. Workflow diagrams also live on <a href="multi-agent-ai.html#interactive">multi-agent-ai.html#interactive</a>.</li>
       </ol>
     </div>
   </section>
@@ -412,7 +412,7 @@ Review1  role=review   host=macbook-air   # move to Ubuntu in step 10</pre>
           <div><span>What you will see</span><strong>Bot help lists VET-12345, analyze-only, and the other modes</strong></div>
           <div><span>Files created</span><strong>dispatcher command map / help text</strong></div>
         </div>
-        <p>Teach the Mac dispatcher these Telegram commands. AI updates the command map. Human sends one help or echo check. Mode details: <a href="multi-agent-workflow.html" target="_blank" rel="noopener">workflow page</a> and <a href="multi-agent-ai.html#workflow" target="_blank" rel="noopener">workflow docs</a>.</p>
+        <p>Teach the Mac dispatcher these Telegram commands. AI updates the command map. Human sends one help or echo check. Mode details: <a href="multi-agent-ai.html#interactive" target="_blank" rel="noopener">workflow page</a> and <a href="multi-agent-ai.html#workflow" target="_blank" rel="noopener">workflow docs</a>.</p>
         <pre>VET-12345                  # full-flow (default)
 VET-12345 analyze-only
 VET-12345 dev-only
@@ -782,7 +782,7 @@ mkdir -p ~/ai-workstation/{config/agents,bin,logs,jobs}
     </div>
     <div class="card">
       <p>A Telegram ticket id opens one pod. Named roles start short-lived subagents, write shared files, then exit. After Senior1 finishes analysis, the bot waits for <code>approve</code>. Full-flow ends with a compare link to you.</p>
-      <p style="margin-bottom:0;">More diagrams: <a href="multi-agent-workflow.html">workflow page</a> · <a href="multi-agent-ai.html#workflow">workflow docs</a> · <a href="multi-agent-ai.html#roles">roles</a> · <a href="multi-agent-ai.html#lifecycle">lifecycle</a> · <a href="multi-agent-ai.html#ubuntu-install">ubuntu-install</a></p>
+      <p style="margin-bottom:0;">More diagrams: <a href="multi-agent-ai.html#interactive">workflow page</a> · <a href="multi-agent-ai.html#workflow">workflow docs</a> · <a href="multi-agent-ai.html#roles">roles</a> · <a href="multi-agent-ai.html#lifecycle">lifecycle</a> · <a href="multi-agent-ai.html#ubuntu-install">ubuntu-install</a></p>
     </div>
   </section>
 
@@ -795,7 +795,7 @@ mkdir -p ~/ai-workstation/{config/agents,bin,logs,jobs}
           <tr><td>Mac</td><td>workstation-up, Telegram bot, Tailscale</td><td>Step 1</td><td><a href="multi-agent-ai.html#mac-install">mac-install</a></td></tr>
           <tr><td>Mac</td><td>Role JSON: Senior1, Dev1, Tester1, Wdio1 off, Sm1, Review1</td><td>Step 2</td><td><a href="multi-agent-ai.html#roles">roles</a></td></tr>
           <tr><td>Mac</td><td>Pod runner + jira/{MAIN} artifact path</td><td>Step 3</td><td><a href="multi-agent-ai.html#ai-workstation">ai-workstation</a></td></tr>
-          <tr><td>Mac</td><td>Dispatcher commands and Telegram dry runs</td><td>Steps 4-7</td><td><a href="multi-agent-workflow.html">workflow page</a></td></tr>
+          <tr><td>Mac</td><td>Dispatcher commands and Telegram dry runs</td><td>Steps 4-7</td><td><a href="multi-agent-ai.html#interactive">workflow page</a></td></tr>
           <tr><td>Ubuntu</td><td>24.04 Desktop + Cursor</td><td>Step 8</td><td><a href="https://ubuntu.com/tutorials/install-ubuntu-desktop" target="_blank" rel="noopener">Ubuntu</a></td></tr>
           <tr><td>Ubuntu</td><td>Tailscale + join + Review1 move + heartbeats</td><td>Steps 9-11</td><td><a href="multi-agent-ai.html#ubuntu-install">ubuntu-install</a></td></tr>
           <tr><td>Ubuntu</td><td>MCP + optional WDIO</td><td>Step 12</td><td><a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WDIO</a></td></tr>
@@ -821,7 +821,7 @@ mkdir -p ~/ai-workstation/{config/agents,bin,logs,jobs}
   "roles": ["Senior1", "Dev1", "Tester1", "Wdio1", "Sm1", "Review1"],
   "wdio_default": "off",
   "docs_url": "multi-agent-ai.html",
-  "workflow_url": "multi-agent-workflow.html",
+  "workflow_url": "multi-agent-ai.html#interactive",
   "last_agent_action": "",
   "steps": {
     "1": {
@@ -1060,7 +1060,7 @@ mkdir -p ~/ai-workstation/{config/agents,bin,logs,jobs}
     const payload = {
       instruction_to_ai: 'Read this state. Execute current_active_step on the correct host (Mac steps 1-7, Ubuntu 8-12, both for 13). Dynamic Pod: 1 ticket = 1 pod. Named roles start short-lived subagents per task. Write analysis and ticket files to /Users/vsdev/www/daysmartvet/jira/{MAIN}/. Keep Wdio1 off until +wdio. Stop when status is waiting_human.',
       docs_url: 'multi-agent-ai.html',
-      workflow_url: 'multi-agent-workflow.html',
+      workflow_url: 'multi-agent-ai.html#interactive',
       ...appState
     };
     document.getElementById('ai-payload-output').value = JSON.stringify(payload, null, 2);
@@ -1076,7 +1076,7 @@ mkdir -p ~/ai-workstation/{config/agents,bin,logs,jobs}
   }
 
   function copyMasterPromptForAI() {
-    const promptText = 'Read multi-agent-ai-flow.html. Follow Section 0. Inspect #agent-state-json (13 Dynamic Pod steps, storage ai_named_agent_pool_flow_v3). Mac = steps 1-7. Ubuntu 24.04 = steps 8-13. 1 ticket = 1 pod. Roles Senior1 Dev1 Tester1 Wdio1(off) Sm1 Review1 each spawn a short-lived subagent per task. Artifacts: /Users/vsdev/www/daysmartvet/jira/{MAIN}/. Commands: VET-12345, analyze-only, dev-only, test-only, review-only, +wdio, approve. Stop on waiting_human. Docs: multi-agent-ai.html and multi-agent-workflow.html.';
+    const promptText = 'Read multi-agent-ai-flow.html. Follow Section 0. Inspect #agent-state-json (13 Dynamic Pod steps, storage ai_named_agent_pool_flow_v3). Mac = steps 1-7. Ubuntu 24.04 = steps 8-13. 1 ticket = 1 pod. Roles Senior1 Dev1 Tester1 Wdio1(off) Sm1 Review1 each spawn a short-lived subagent per task. Artifacts: /Users/vsdev/www/daysmartvet/jira/{MAIN}/. Commands: VET-12345, analyze-only, dev-only, test-only, review-only, +wdio, approve. Stop on waiting_human. Docs: multi-agent-ai.html and multi-agent-ai.html#interactive.';
     navigator.clipboard.writeText(promptText);
     const toast = document.getElementById('copy-toast');
     toast.style.display = 'inline';
