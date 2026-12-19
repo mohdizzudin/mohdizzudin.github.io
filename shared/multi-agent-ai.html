@@ -711,11 +711,10 @@ flowchart TD
   <h2 class="section-title">8. Open items</h2>
   <div class="callout info">
     <ul>
-      <li>Headscale is optional. It is a self-hosted replacement for Tailscale's coordination server. The plan works with Tailscale as is.</li>
-      <li>Wake-on-LAN for Ubuntu is optional. Without it, Ubuntu must be powered on by hand.</li>
-      <li>Repo growth policy: set a size limit for attachments and decide how old tasks are archived.</li>
-      <li>Confirm that both GitHub repos are private.</li>
-      <li>Confirm company policy for ticket data before it is stored on Ubuntu and in GitHub.</li>
+      <li>Tailscale, Headscale later: Tailscale is used for the private network between the Mac, Ubuntu, and the owner's phone. Headscale, the self-hosted replacement for Tailscale's coordination server, is deferred. If it is needed later, it can be added without changing the rest of the plan.</li>
+      <li>Repo growth and archiving: No size limit is set on attachments. Tasks with no activity for two months move from the active folder to an archive folder inside the tasks repo. Nothing is deleted. Git keeps every version, so the repo still grows over time. Archiving keeps the active folder small; it does not reduce the repo size.</li>
+      <li>Repo visibility: Both repositories, workstation and tasks, will be created as private repositories in the DaySmart GitHub organization before phase 0 starts. Status: not created yet.</li>
+      <li>Data policy: Decided by the owner: ticket data may be stored on Ubuntu and in the private tasks repo. The GitHub organization is the DaySmart account.</li>
     </ul>
   </div>
 </section>
