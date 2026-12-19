@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Multi-Agent AI: Dynamic Pod Documentation and Workflow</title>
+<title>AIManage and Workstation Plan</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -18,8 +18,6 @@
     --danger: #ef4444;
     --purple: #a855f7;
     --code-bg: #0b1120;
-    --sidebar-width: 280px;
-    --sidebar-compact-width: 56px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -31,147 +29,7 @@
   }
   a { color: var(--accent); }
   a:hover { color: #7dd3fc; }
-
-  nav {
-    width: var(--sidebar-width);
-    background: #0b1120;
-    border-right: 1px solid var(--border);
-    padding: 20px 14px;
-    position: fixed;
-    top: 0; bottom: 0; left: 0;
-    overflow-y: auto;
-    z-index: 100;
-    transition: width 0.25s ease, padding 0.25s ease;
-  }
-  body.sidebar-compact nav {
-    width: var(--sidebar-compact-width);
-    padding: 16px 8px;
-  }
-  .sidebar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  nav h2 {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  body.sidebar-compact nav h2,
-  body.sidebar-compact .sidebar-link-cross,
-  body.sidebar-compact .nav-label,
-  body.sidebar-compact .sidebar-hint {
-    display: none;
-  }
-  .collapse-btn {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 5px 8px;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    cursor: pointer;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .collapse-btn:hover { border-color: var(--accent); }
-  nav ul { list-style: none; }
-  nav li { margin-bottom: 4px; position: relative; }
-  nav a.nav-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.88rem;
-    padding: 8px 10px;
-    border-radius: 8px;
-    transition: background 0.2s, color 0.2s;
-  }
-  nav a.nav-item:hover {
-    background: var(--surface);
-    color: var(--text);
-  }
-  .nav-num {
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  body.sidebar-compact nav a.nav-item {
-    justify-content: center;
-    padding: 8px 0;
-  }
-  body.sidebar-compact .nav-num { margin: 0 auto; }
-  body.sidebar-compact nav a.nav-item:hover .nav-num,
-  body.sidebar-compact nav a.nav-item:focus .nav-num {
-    border-color: var(--accent);
-    background: rgba(56,189,248,0.15);
-  }
-  body.sidebar-compact nav a.nav-item[data-label]:hover::after {
-    content: attr(data-label);
-    position: absolute;
-    left: calc(100% + 10px);
-    top: 50%;
-    transform: translateY(-50%);
-    background: #020617;
-    color: var(--text);
-    border: 1px solid var(--accent);
-    padding: 8px 12px;
-    border-radius: 8px;
-    white-space: nowrap;
-    font-size: 0.82rem;
-    font-weight: 600;
-    z-index: 200;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-    pointer-events: none;
-  }
-  .sidebar-link-cross {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
-  .sidebar-link-cross a {
-    display: block;
-    text-decoration: none;
-    background: rgba(56,189,248,0.12);
-    color: var(--accent);
-    border: 1px solid rgba(56,189,248,0.35);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .sidebar-hint {
-    margin-top: 10px;
-    font-size: 0.72rem;
-    color: var(--text-muted);
-  }
-
-  main {
-    margin-left: var(--sidebar-width);
-    width: calc(100% - var(--sidebar-width));
-    padding: 36px 40px 64px;
-    transition: margin-left 0.25s ease, width 0.25s ease;
-  }
-  body.sidebar-compact main {
-    margin-left: var(--sidebar-compact-width);
-    width: calc(100% - var(--sidebar-compact-width));
-  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 36px 24px 48px; }
 
   header {
     border-bottom: 1px solid var(--border);
@@ -189,13 +47,8 @@
     font-weight: 600;
     margin-bottom: 12px;
   }
-  header h1 {
-    font-size: 1.85rem;
-    font-weight: 700;
-    line-height: 1.25;
-    margin-bottom: 10px;
-  }
-  header p { color: var(--text-muted); max-width: 860px; }
+  header h1 { font-size: 1.85rem; font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
+  header p { color: var(--text-muted); max-width: 900px; }
   .header-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .btn {
     display: inline-flex; align-items: center; gap: 6px;
@@ -204,6 +57,7 @@
   }
   .btn-primary { background: var(--accent); color: #0f172a; }
   .btn-ghost { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
 
   section { margin-bottom: 44px; scroll-margin-top: 24px; }
   h2.section-title {
@@ -229,19 +83,20 @@
 
   .table-wrap { width: 100%; overflow-x: auto; margin: 12px 0 18px; }
   table {
-    width: 100%; border-collapse: collapse; background: var(--surface);
+    width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--surface);
     border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
   }
   th, td {
     padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border);
-    font-size: 0.9rem; vertical-align: top; word-break: break-word;
+    font-size: 0.9rem; vertical-align: top; word-break: normal; overflow-wrap: break-word;
   }
   th { background: var(--surface-alt); color: var(--accent); font-weight: 600; }
   tr:last-child td { border-bottom: none; }
+  td.nowrap, th.nowrap { white-space: nowrap; }
   code, .mono {
     font-family: "IBM Plex Mono", Consolas, monospace;
     background: rgba(15,23,42,0.85); padding: 2px 6px; border-radius: 4px;
-    font-size: 0.86em; color: #7dd3fc;
+    font-size: 0.86em; color: #7dd3fc; white-space: nowrap;
   }
   pre {
     background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
@@ -259,1555 +114,654 @@
     padding: 16px;
     margin: 14px 0 18px;
   }
-  .diagram-box svg {
-    display: block;
-    min-width: 720px;
-    width: 100%;
-    height: auto;
+  .diagram-box pre.mermaid {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    white-space: pre;
+    word-break: normal;
+    color: inherit;
+    min-width: 900px;
   }
+  .diagram-box pre.mermaid svg { max-width: none !important; }
   .diagram-caption {
     font-size: 0.82rem;
     color: var(--text-muted);
     margin: -8px 0 16px;
   }
-  .flow-box {
-    background: #0b1120; border: 1px dashed var(--border); border-radius: 12px;
-    padding: 16px; margin: 14px 0; font-size: 0.9rem; color: #cbd5e1;
-  }
-  .flow-box strong { color: var(--accent); }
   .tag {
     display: inline-block; padding: 2px 8px; border-radius: 999px;
     font-size: 0.75rem; font-weight: 700;
   }
-  .tag-yes { background: rgba(34,197,94,0.2); color: #86efac; }
-  .tag-no { background: rgba(148,163,184,0.2); color: #cbd5e1; }
-  .tag-opt { background: rgba(245,158,11,0.2); color: #fcd34d; }
   .tag-now { background: rgba(56,189,248,0.2); color: #7dd3fc; }
   .tag-plan { background: rgba(168,85,247,0.2); color: #d8b4fe; }
+  .tag-opt { background: rgba(245,158,11,0.2); color: #fcd34d; }
 
   footer.page-footer {
-    margin-left: var(--sidebar-width);
-    width: calc(100% - var(--sidebar-width));
-    padding: 20px 40px 36px;
+    padding: 20px 24px 36px;
     text-align: center;
     color: var(--text-muted);
     font-size: 0.82rem;
     border-top: 1px solid var(--border);
-    transition: margin-left 0.25s ease, width 0.25s ease;
-  }
-  body.sidebar-compact footer.page-footer {
-    margin-left: var(--sidebar-compact-width);
-    width: calc(100% - var(--sidebar-compact-width));
   }
 
-  @media (max-width: 900px) {
-    nav {
-      transform: translateX(-100%);
-      width: min(86vw, 300px) !important;
-    }
-    body.sidebar-mobile-open nav { transform: translateX(0); }
-    body.sidebar-compact nav { width: min(86vw, 300px) !important; }
-    body.sidebar-compact .nav-label,
-    body.sidebar-compact nav h2,
-    body.sidebar-compact .sidebar-link-cross { display: block; }
-    body.sidebar-compact nav a.nav-item { justify-content: flex-start; padding: 8px 10px; }
-    main, body.sidebar-compact main {
-      margin-left: 0; width: 100%; padding: 72px 18px 40px;
-    }
-    footer.page-footer, body.sidebar-compact footer.page-footer {
-      margin-left: 0; width: 100%; padding: 18px 18px 32px;
-    }
-    #mobile-menu-btn { display: inline-flex !important; }
+  @media (max-width: 700px) {
+    .wrap { padding: 24px 14px 36px; }
+    header h1 { font-size: 1.45rem; }
   }
-  #mobile-menu-btn {
-    display: none;
-    position: fixed; top: 14px; left: 14px; z-index: 120;
-  }
-  /* Diagrams: shared font */
-  svg text { font-family: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif; }
-
-  /* Interactive ticket flow (section 5.0). Pure CSS: works with JavaScript off. */
-  .ix-root { position: relative; }
-  .ix-state { position: absolute; opacity: 0; pointer-events: none; }
-  .ix-toolbar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;
-    margin-bottom: 1.1rem; padding: 0.8rem 1rem;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  }
-  .ix-lbl { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.25rem; }
-  .ix-mode {
-    background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
-    padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
-    cursor: pointer; user-select: none;
-  }
-  #ix-full:checked ~ .ix-toolbar label[for="ix-full"],
-  #ix-analyze:checked ~ .ix-toolbar label[for="ix-analyze"],
-  #ix-dev:checked ~ .ix-toolbar label[for="ix-dev"],
-  #ix-test:checked ~ .ix-toolbar label[for="ix-test"],
-  #ix-review:checked ~ .ix-toolbar label[for="ix-review"] {
-    border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.12);
-  }
-  .ix-wdio {
-    margin-left: auto; font-size: 0.82rem; font-weight: 600; color: #d8b4fe;
-    padding: 0.35rem 0.7rem; border: 1px dashed #a855f7; border-radius: 8px; cursor: pointer; user-select: none;
-  }
-  #ix-wdio:checked ~ .ix-toolbar .ix-wdio { background: rgba(168,85,247,0.15); }
-  .ix-grid { display: grid; grid-template-columns: 1fr 300px; gap: 1rem; align-items: start; }
-  @media (max-width: 960px) { .ix-grid { grid-template-columns: 1fr; } }
-  .ix-steps { display: flex; flex-direction: column; gap: 0.5rem; }
-  .ix-node {
-    background: var(--surface-alt); border: 1px solid var(--border); border-left: 4px solid var(--accent);
-    border-radius: 10px; padding: 0.8rem 1rem; transition: opacity 0.2s;
-  }
-  .ix-node.senior { border-left-color: #818cf8; }
-  .ix-node.dev { border-left-color: #22c55e; }
-  .ix-node.test { border-left-color: #f59e0b; }
-  .ix-node.human { border-left-color: #fb7185; }
-  .ix-node.wdio { border-left-color: #a855f7; border-style: dashed; opacity: 0.35; }
-  .ix-title { font-weight: 700; font-size: 0.92rem; display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; color: #f1f5f9; }
-  .ix-desc { font-size: 0.84rem; color: var(--text-muted); margin-top: 0.25rem; }
-  .ix-pill {
-    display: inline-block; font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.72rem;
-    background: var(--code-bg); border: 1px solid var(--border); padding: 0.14rem 0.42rem;
-    border-radius: 5px; color: #86efac; margin: 0.4rem 0.3rem 0 0;
-  }
-  .ix-arrow { text-align: center; color: var(--text-muted); font-size: 0.76rem; margin: -0.1rem 0; }
-  .ix-tag { font-size: 0.68rem; font-weight: 700; padding: 0.12rem 0.45rem; border-radius: 999px; text-transform: uppercase; background: rgba(255,255,255,0.08); }
-  .ix-tag.retry { color: #fcd34d; background: rgba(245,158,11,0.18); }
-  .ix-tag.tg { color: #fda4af; background: rgba(251,113,133,0.18); }
-  .ix-tag.opt { color: #d8b4fe; background: rgba(168,85,247,0.18); }
-  .ix-alert { margin-top: 1rem; background: rgba(251,113,133,0.08); border: 1px solid rgba(251,113,133,0.35); border-radius: 12px; padding: 0.9rem 1rem; }
-  .ix-alert h3 { margin: 0 0 0.5rem; font-size: 0.9rem; color: #fda4af; }
-  .ix-alert ul { margin: 0; padding-left: 1.1rem; }
-  .ix-alert li { font-size: 0.84rem; margin-bottom: 4px; }
-  .ix-side { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; position: sticky; top: 1rem; }
-  .ix-side h3 { margin: 0.2rem 0 0.4rem; font-size: 0.98rem; }
-  .ix-side h4 { margin: 0.9rem 0 0.35rem; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
-  .ix-side p, .ix-side li { font-size: 0.84rem; color: var(--text-muted); }
-  .ix-side ul { padding-left: 1.1rem; margin-bottom: 0; }
-
-  /* Mode dimming */
-  #ix-analyze:checked ~ .ix-grid .ix-node:not(.m-analyze),
-  #ix-dev:checked ~ .ix-grid .ix-node:not(.m-dev),
-  #ix-test:checked ~ .ix-grid .ix-node:not(.m-test),
-  #ix-review:checked ~ .ix-grid .ix-node:not(.m-review) { opacity: 0.25; }
-  #ix-wdio:checked ~ .ix-grid .ix-node.wdio { opacity: 1; }
-  #ix-wdio:checked ~ .ix-grid .ix-node.wdio .ix-status::after { content: "Enabled (+wdio)"; }
-  #ix-wdio:not(:checked) ~ .ix-grid .ix-node.wdio .ix-status::after { content: "Off by default"; }
-  #ix-analyze:checked ~ #ix-wdio:checked ~ .ix-grid .ix-node.wdio,
-  #ix-dev:checked ~ #ix-wdio:checked ~ .ix-grid .ix-node.wdio,
-  #ix-review:checked ~ #ix-wdio:checked ~ .ix-grid .ix-node.wdio { opacity: 0.25; }
-
-  /* Diagram captions and figure spacing */
-  .diagram-box + .diagram-caption { margin-top: 0; }
+  .zoom-bar { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; font-size: 0.82rem; color: var(--text-muted); }
+  .zoom-bar button { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-weight: 700; cursor: pointer; }
+  .zoom-bar button:hover { border-color: var(--accent); }
+  .zoom-bar .zoom-level { min-width: 52px; text-align: center; }
 </style>
 </head>
 <body>
-<button id="mobile-menu-btn" class="btn btn-ghost" type="button" onclick="document.body.classList.toggle('sidebar-mobile-open')">Menu</button>
+<div class="wrap">
 
-<nav id="sidebar" aria-label="Contents">
-  <div class="sidebar-header">
-    <h2>Contents</h2>
-    <button class="collapse-btn" type="button" onclick="toggleCompact()" title="Compact panel">«</button>
+<header>
+  <span class="badge">Plan</span>
+  <h1>AIManage and workstation plan</h1>
+  <p>AIManage is a system where you send a task from the web or Telegram, and a pod of AI roles (Senior1, Dev1, Tester1, and optional Wdio1) does the work. Ubuntu hosts everything: the database, the AIManage web app, the Telegram bot, the workers, and the repos. The Mac can create pods in phase 0 and uploads its records later. Every step is written as a numbered event, so the web page, Telegram, and the database always show the same state.</p>
+  <div class="header-actions">
+    <a class="btn btn-primary" href="multi-agent-ai-flow.html">Setup flow</a>
+    <a class="btn btn-ghost" href="index.html">Shared index</a>
   </div>
+</header>
+
+<section id="decisions">
+  <h2 class="section-title">1. Decisions already made</h2>
+  <div class="table-wrap">
+    <table>
+      <colgroup>
+        <col style="width: 30%;">
+        <col style="width: 70%;">
+      </colgroup>
+      <thead>
+        <tr><th class="nowrap">Decision</th><th>Choice</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="nowrap">Host for everything</td><td>Ubuntu runs the database, AIManage, the Telegram bot, workers, and repos. If Ubuntu is off, it stays off until you power it on manually.</td></tr>
+        <tr><td class="nowrap">Mac role</td><td>Create pods only (through Telegram in phase 0, AIManage later). The Mac keeps JSON and event logs in phase 0 and uploads them.</td></tr>
+        <tr><td class="nowrap">Database</td><td>JSON in phase 0, SQLite on Ubuntu from phase 1. SQLite is never opened over a network share.</td></tr>
+        <tr><td class="nowrap">Repos</td><td>Two private GitHub repos in the DaySmart organization: <code>workstation</code> (code, rules, config) and <code>tasks</code> (task records, event logs, attachments). Both machines pull before a task starts and push after it completes.</td></tr>
+        <tr><td class="nowrap">Task routing</td><td>Default to Ubuntu. A mention such as @mac sends to the Mac. Fall back to the Mac if Ubuntu is offline.</td></tr>
+        <tr><td class="nowrap">Notifications</td><td>Live page update plus Telegram message, kept in sync both ways.</td></tr>
+        <tr><td class="nowrap">Remote shutdown</td><td>From AIManage or Telegram. You type a confirmation phrase with a random code. It expires in 2 minutes. Every attempt is logged to the audit log.</td></tr>
+        <tr><td class="nowrap">Access</td><td>Tailscale for private access (phase 2). Cloudflare Tunnel with Cloudflare Access login for remote access (phase 3).</td></tr>
+        <tr><td class="nowrap">Upload from Mac</td><td>Events are numbered. The Mac sends events after its last uploaded number. AIManage skips duplicates by event ID.</td></tr>
+        <tr><td class="nowrap">Stack</td><td>Node.js, Fastify, better-sqlite3, Server-Sent Events (SSE), grammY for Telegram.</td></tr>
+        <tr><td class="nowrap">Privacy, phase 0</td><td>Both repositories are private in the DaySmart GitHub organization. The Telegram bot is private: only allow-listed numeric user IDs can send commands, and the bot token lives only in .env on the Mac. Nothing leaves the Mac except pushes to the private tasks repo.</td></tr>
+        <tr><td class="nowrap">Privacy, phase 1 onward</td><td>Mac and Ubuntu connect only over a private Tailscale network. No ports are opened on the router. Only devices you sign in with can reach AIManage.</td></tr>
+        <tr><td class="nowrap">Privacy, phase 3</td><td>Remote access through Cloudflare Access requires your own login before any page or the shutdown route loads.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="privacy">
+  <h2 class="section-title">Privacy and visibility</h2>
+  <p>This page is public documentation of the plan. Nothing secret is on it: no tokens, passwords, IP addresses, or ticket contents.</p>
   <ul>
-    <li><a class="nav-item" href="#overview" data-label="0. Overview"><span class="nav-num">0</span><span class="nav-label">Overview</span></a></li>
-    <li><a class="nav-item" href="#glossary" data-label="1. Glossary"><span class="nav-num">1</span><span class="nav-label">Glossary</span></a></li>
-    <li><a class="nav-item" href="#software" data-label="2. Software"><span class="nav-num">2</span><span class="nav-label">Software</span></a></li>
-    <li><a class="nav-item" href="#ai-workstation" data-label="3. Docker, n8n, ai-workstation"><span class="nav-num">3</span><span class="nav-label">Docker, n8n, files</span></a></li>
-    <li><a class="nav-item" href="#system-flow" data-label="4. System flow"><span class="nav-num">4</span><span class="nav-label">System flow</span></a></li>
-    <li><a class="nav-item" href="#workflow" data-label="5. Workflow"><span class="nav-num">5</span><span class="nav-label">Workflow</span></a></li>
-    <li><a class="nav-item" href="#roles" data-label="6. Roles and subagents"><span class="nav-num">6</span><span class="nav-label">Roles and subagents</span></a></li>
-    <li><a class="nav-item" href="#lifecycle" data-label="7. Lifecycle"><span class="nav-num">7</span><span class="nav-label">Lifecycle</span></a></li>
-    <li><a class="nav-item" href="#mac-install" data-label="8. Mac install"><span class="nav-num">8</span><span class="nav-label">Mac install</span></a></li>
-    <li><a class="nav-item" href="#ubuntu-install" data-label="9. Ubuntu install"><span class="nav-num">9</span><span class="nav-label">Ubuntu install</span></a></li>
+    <li>Phase 0: private repos (workstation, tasks), private Telegram bot with allow-list, Mac only.</li>
+    <li>Phase 1: add Ubuntu over Tailscale, still private, no open ports.</li>
+    <li>Phase 2: AIManage reachable only on Tailscale.</li>
+    <li>Phase 3: Cloudflare Tunnel plus Access login, for remote access from anywhere.</li>
   </ul>
-  <div class="sidebar-link-cross">
-    <a href="#interactive">Interactive ticket flow (5.0)</a>
-    <a href="multi-agent-ai-flow.html">Open setup flow (Mac + Ubuntu)</a>
-    <a href="index.html">Shared index</a>
+  <p>The two repositories, workstation and tasks, will be created as private repositories in the DaySmart GitHub organization. They are not created yet.</p>
+</section>
+
+<section id="use-cases">
+  <h2 class="section-title">2. Full flow (all phases, use cases)</h2>
+  <p>This chart shows who does what across all phases. Each actor is grouped by the machine or service they use.</p>
+  <div class="diagram-box">
+<pre class="mermaid">
+flowchart TD
+  subgraph YOU ["You"]
+    U1["Create task on web"]
+    U2["Create task on Telegram"]
+    U3["Mention a host with @mac or @ubuntu"]
+    U4["Ask status"]
+    U5["Answer an AI question"]
+    U6["Cancel or pause task"]
+    U7["Request shutdown and type phrase"]
+    U8["Mac creates pod phase 0"]
+    U9["Mac uploads events phase 1 onward"]
+  end
+  subgraph TG ["Telegram cloud"]
+    T1["Bot receives message"]
+    T2["Bot sends status or question"]
+  end
+  subgraph MAC ["Mac"]
+    M1["Dispatcher and JSON store phase 0"]
+    M2["Pod creation command"]
+    M3["Event upload client"]
+  end
+  subgraph UB ["Ubuntu"]
+    R1["Intake and router"]
+    R2["Pool manager and leases"]
+    R3["Pod state folder"]
+    R4["SQLite database and event log"]
+    R5["Compare link builder"]
+  end
+  subgraph AIW ["AIManage web"]
+    W1["Web task form"]
+    W2["Live task page over SSE"]
+    W3["Reply box and controls"]
+  end
+  subgraph WK ["Workers"]
+    K1["Senior1 analysis and review"]
+    K2["Dev1 implementation"]
+    K3["Tester1 tests and Chrome checks"]
+    K4["Wdio1 browser suite if plus wdio"]
+  end
+  subgraph GH ["GitHub private repos"]
+    G1["Tasks repo"]
+    G2["Workstation repo"]
+    G3["Task branch pushed by host"]
+  end
+
+  U1 -->|"submit"| W1
+  W1 --> R1
+  U2 -->|"message"| T1
+  T1 --> R1
+  U3 -->|"adds mention"| R1
+  U4 --> W2
+  U5 --> W3
+  W3 -->|"answer saved"| R2
+  U6 --> W3
+  W3 -->|"cancel or pause"| R2
+  U7 --> W3
+  W3 -->|"shutdown request"| R2
+  R1 --> R2
+  R2 --> R3
+  R2 -->|"lease granted"| K1
+  K1 --> K2
+  K2 --> K3
+  K3 -->|"if plus wdio"| K4
+  G2 -.->|"rules and config pulled"| R2
+  R3 -->|"push"| G1
+  G1 -->|"pull"| R3
+  K3 --> G3
+  G3 --> R5
+  R5 -->|"compare link"| T2
+  R5 -->|"compare link"| W2
+  R2 -->|"status events"| T2
+  R2 -->|"live updates"| W2
+  U8 --> M2
+  M2 --> M1
+  M1 -->|"push tasks repo"| G1
+  U9 --> M3
+  M3 -->|"numbered events"| R4
+  R1 -.->|"stores task"| R4
+  R2 -->|"writes events"| R4
+</pre>
   </div>
-  <p class="sidebar-hint">Compact mode shows numbers only. Hover a number to read the title.</p>
-</nav>
+  <p class="diagram-caption">Use cases on the left, system responses on the right. Solid arrows are the main path. Dotted arrows are reads or background syncs.</p>
+</section>
 
-<main>
-  <header>
-    <span class="badge">Documentation · Dynamic Pod · 1 ticket = 1 isolated pod</span>
-    <h1>Dynamic Pod multi-agent workflow</h1>
-    <p>This page explains how one Jira ticket becomes one isolated AI pod. You can run 4 to 5 or more tickets at the same time. Each AI role starts a short-lived subagent for its own task, then that worker stops. Inactive roles use zero tokens. The Mac dispatcher, Telegram bot, and <code>~/ai-workstation</code> folder stay the control plane. Ticket analysis, PT, and notes belong in <code>/Users/vsdev/www/daysmartvet/jira</code>.</p>
-    <div class="header-actions">
-      <a class="btn btn-primary" href="#workflow">Read the workflow</a>
-      <a class="btn btn-ghost" href="#interactive">Interactive ticket flow</a>
-      <a class="btn btn-ghost" href="multi-agent-ai-flow.html">Setup flow (Mac + Ubuntu)</a>
-      <a class="btn btn-ghost" href="index.html">Shared index</a>
-      <button class="btn btn-ghost" type="button" onclick="toggleCompact()">Toggle compact panel</button>
-    </div>
-  </header>
+<section id="detailed">
+  <h2 class="section-title">3. Full detailed flowchart</h2>
+  <p>This is the whole system with every decision point. Each step appends one numbered event to the event log. A task holds a lease on one host and one role while it runs.</p>
+  <div class="diagram-box">
+<pre class="mermaid">
+flowchart TD
+  subgraph ENTRY ["Entry points"]
+    E1["Telegram message"]
+    E2["Web form"]
+    E3["Mac command"]
+  end
+  IN["Single intake"]
+  E1 --> IN
+  E2 --> IN
+  E3 --> IN
+  IN --> AUTH{"Sender allowed by numeric user ID or web login"}
+  AUTH -->|"no"| REJ["Reject and log unknown sender"]
+  AUTH -->|"yes"| PARSE["Parse ticket key, mode (full-flow, analyze-only, dev-only, test-only, review-only), optional plus wdio, optional mention"]
+  PARSE --> MENT{"Mention present"}
+  MENT -->|"yes, @mac"| TGTM["Target host is Mac"]
+  MENT -->|"yes, @ubuntu"| TGTU["Target host is Ubuntu"]
+  MENT -->|"no"| UBP["Target Ubuntu preferred"]
+  TGTM --> ONL{"Target host online by fresh heartbeat"}
+  TGTU --> ONL
+  UBP --> ONL
+  ONL -->|"yes"| LEASE["Acquire lease for task and host role"]
+  ONL -->|"no"| FB{"Fallback to Mac allowed, no explicit @ubuntu"}
+  FB -->|"yes and Mac online"| LEASE
+  FB -->|"no"| PEND["Status pending host offline and notify"]
+  PEND --> NTF["Notify Telegram and web"]
+  LEASE --> EV1["Append event created"]
+  EV1 --> PULL["Pull tasks repo"]
+  PULL --> POD["Create pods KEY folder with state, or resume if it exists"]
+  POD --> MODE{"Mode is full-flow or analyze-only"}
+  MODE -->|"no, dev-only"| IMPL
+  MODE -->|"no, test-only"| TEST
+  MODE -->|"no, review-only"| FG
+  MODE -->|"yes"| SEN1["Senior1 intake writes analysis"]
+  SEN1 --> CONF{"Confidence gate: is ticket complete"}
+  CONF -->|"no"| WH["Status waiting_human and notify Telegram and web"]
+  WH --> ANS["Wait for human answer"]
+  ANS -->|"answer received"| SEN1
+  CONF -->|"yes"| APPR{"Telegram approval of analysis"}
+  APPR -->|"rejected"| WH
+  APPR -->|"approved"| ALN["Alignment loop: Dev1 and Tester1 with Senior1"]
+  ALN --> ALNQ{"Aligned"}
+  ALNQ -->|"no, retry below 3"| ALNR["Retry count plus 1"]
+  ALNR --> ALN
+  ALNQ -->|"no, retry 3"| ESC["Escalate to human"]
+  ESC --> WH
+  ALNQ -->|"yes"| IMPL["Implement loop: Dev1 writes code"]
+  IMPL --> RVW{"Senior1 code review passes"}
+  RVW -->|"no, retry below 3"| IMPR["Retry count plus 1"]
+  IMPR --> IMPL
+  RVW -->|"no, retry 3"| ESC
+  RVW -->|"yes"| TEST["Tester1 unit tests with dummy data and Chrome checks"]
+  TEST --> TP{"Tests pass"}
+  TP -->|"no, retry below 3"| TPR["Back to Dev1, retry count plus 1"]
+  TPR --> IMPL
+  TP -->|"no, retry 3"| ESC
+  TP -->|"yes"| WD{"Plus wdio flag set"}
+  WD -->|"yes"| WDIO["Wdio1 runs browser suite"]
+  WD -->|"no"| FG["Final gate: Senior1 review"]
+  WDIO --> WDP{"Wdio passes"}
+  WDP -->|"no"| TPR
+  WDP -->|"yes"| FG
+  FG --> FGQ{"Final gate result"}
+  FGQ -->|"code gap"| IMPL
+  FGQ -->|"test gap"| TEST
+  FGQ -->|"pass"| PUSHB["Host pushes task branch and tasks repo"]
+  PUSHB --> CMP["Build GitHub compare URL"]
+  CMP --> NT2["Send compare link to Telegram and web"]
+  NT2 --> HUM["Human opens PR"]
+  HUM --> DONE(["Status completed"])
 
-  <section id="overview">
-    <h2 class="section-title">0. Overview</h2>
-    <div class="card">
-      <p>The system has two layers that stay separate on purpose.</p>
-      <ul>
-        <li><strong>Control plane:</strong> You send a message in Telegram. Telegram cloud holds the update. The Mac dispatcher pulls it over normal internet. The pool registry decides which host and named role should work. Tailscale is only the private mesh between Mac and Ubuntu. It is not how Telegram arrives, and it is not the pool registry.</li>
-        <li><strong>Ticket work:</strong> One ticket opens one isolated pod. Inside that pod, Senior1, Dev1, Tester1, optional Wdio1, and later Review1 each spawn a short-lived subagent for one task. They pass shared files. They do not keep a long chat open. Sm1 stays outside the coding pipeline.</li>
-      </ul>
-    </div>
-    <div class="callout info">
-      <strong>Locked model:</strong> 1 ticket = 1 isolated pod. Scale to 4 to 5 or more tickets at once. Each AI role uses a short-lived subagent or worker for each task. Inactive roles consume zero tokens. Human still opens the pull request.
-    </div>
-    <h3>Current live state versus target setup</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Piece</th><th>Current live state</th><th>Target setup</th></tr></thead>
-        <tbody>
-          <tr><td>Mac dispatcher</td><td><span class="tag tag-yes">Exists</span> Node + grammY bot on <code>macbook-air</code>. Long-poll Bot API. Named and unnamed routing.</td><td>Same dispatcher, plus pod start, mode parse, and Telegram escalations.</td></tr>
-          <tr><td>Mac pool client</td><td><span class="tag tag-yes">Exists</span> Heartbeats, job claim, Cursor Agent runner.</td><td>Same pool client, plus per-role spawn for Senior1, Dev1, Tester1, and optional roles.</td></tr>
-          <tr><td>Named agents</td><td><span class="tag tag-now">Only Dev1.json</span> Role is <code>coding</code>. Host is <code>macbook-air</code>.</td><td>Senior1, Dev1 (role <code>dev</code>), Tester1, optional Wdio1, Sm1, Review1.</td></tr>
-          <tr><td>Ubuntu</td><td><span class="tag tag-no">Not joined</span> Registry notes <code>ubuntu-mini</code> as not joined. Heartbeat is empty.</td><td>Second host with pool client, Tailscale, and assigned roles.</td></tr>
-          <tr><td>Ticket artifacts</td><td>Live pool jobs still write runtime files under <code>~/ai-workstation/jobs</code> and <code>logs</code>.</td><td>Analysis, PT, notes, and reviews go to <code>/Users/vsdev/www/daysmartvet/jira/{MAIN}/</code>. Pool runtime can stay in <code>~/ai-workstation</code>.</td></tr>
-          <tr><td>QA default</td><td>Current Dev1 runner is Cursor Agent. No Tester1 yet.</td><td>Tester1 runs unit tests with dummy data plus Chrome checks. WebdriverIO only if you add <code>+wdio</code>.</td></tr>
-          <tr><td>Docker and n8n</td><td>Not used.</td><td>Still optional. Not required for v1.</td></tr>
-          <tr><td>Human PR</td><td><code>allow_commit</code> and <code>allow_pr_to_qa</code> are false in live settings.</td><td>Pod ends with a <code>compare/development...branch</code> Telegram link. You open the PR.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Question</th><th>Answer</th></tr></thead>
-        <tbody>
-          <tr><td>Where does a Telegram message go?</td><td>To your bot in Telegram cloud. The Mac dispatcher pulls it with the Bot API. Laptops do not need the Telegram app.</td></tr>
-          <tr><td>What is Tailscale for?</td><td>Private Mac to Ubuntu traffic for heartbeats, leases, and job handoff. Telegram still uses public internet into the Mac.</td></tr>
-          <tr><td>Is Tailscale the pool?</td><td>No. Tailscale is the network. The pool registry is software state: hosts, named roles, heartbeats, leases.</td></tr>
-          <tr><td>Who picks the worker?</td><td>The dispatcher. Named role wins. Unnamed work uses <code>priority_hosts</code> among alive hosts. Agents do not ping each other to elect a winner.</td></tr>
-          <tr><td>Why Docker?</td><td>Optional later for Redis or n8n isolation. Keep host-native Cursor, git, Chrome, and WebdriverIO.</td></tr>
-          <tr><td>What is n8n?</td><td>Optional visual workflow tool. The spine is dispatcher + pool + pod roles + short-lived subagents.</td></tr>
-          <tr><td>What is <code>ai-workstation</code>?</td><td>Local runtime home for config, start scripts, dispatcher, pool client, jobs, and logs. Ticket analysis files live in the Jira artifact store.</td></tr>
-          <tr><td>Second laptop OS?</td><td>Ubuntu 24.04 LTS Desktop, preferred over Windows, for always-on work plus Cursor.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  RUN["Any running stage"]
+  RUN -->|"cancel"| CX["Status cancelled, stop subagents, release lease"]
+  RUN -->|"pause"| PS["Save state, status paused, resume later"]
+  RUN -->|"shutdown request"| SD["Shutdown request"]
+  RUN -->|"subagent error"| FE["Subagent error"]
+  SD --> SDQ{"Typed phrase matches random code within 2 minutes"}
+  SDQ -->|"wrong"| SDW["Reject and log wrong phrase"]
+  SDQ -->|"expired"| SDX["Reject and log expired request"]
+  SDQ -->|"correct"| SDP["Pause running tasks and save state"]
+  SDP --> OFF(["Power off Ubuntu"])
+  FE --> FER{"Retry count at max"}
+  FER -->|"no"| FER2["Retry count plus 1 and rerun stage"]
+  FER -->|"yes"| FAIL["Status failed and notify"]
 
-  <section id="glossary">
-    <h2 class="section-title">1. Glossary</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Term</th><th>Plain meaning</th><th>Why it matters</th></tr></thead>
-        <tbody>
-          <tr><td>Ticket pod</td><td>One isolated workspace and runtime state for one Jira ticket.</td><td>Work on VET-1111 cannot mix with VET-2222. You can run several pods at once.</td></tr>
-          <tr><td>Named role</td><td>A portable identity such as Senior1 or Dev1.</td><td>You can move a role to another host later without changing the ticket flow.</td></tr>
-          <tr><td>Subagent / worker</td><td>A short-lived Cursor or Claude run for one <code>subtask:*</code>.</td><td>It reads only the files it needs, does one job, then stops. Idle roles spend no tokens.</td></tr>
-          <tr><td>Mode</td><td><code>full-flow</code>, <code>analyze-only</code>, <code>dev-only</code>, <code>test-only</code>, <code>review-only</code>, plus optional <code>+wdio</code>.</td><td>You can run the whole ticket or only the slice you need.</td></tr>
-          <tr><td>Telegram entry</td><td>You message a bot. Telegram cloud stores updates.</td><td>One place to start a ticket, approve analysis, and receive escalations.</td></tr>
-          <tr><td>Dispatcher</td><td>Mac process that pulls Bot API updates, parses the message, assigns work, and sends replies.</td><td>Single decision maker for the pool.</td></tr>
-          <tr><td>Pool / registry</td><td>Software map of machines, named roles, heartbeats, and leases.</td><td>Knows who is alive and who may take work.</td></tr>
-          <tr><td>Pool client</td><td>Host process that heartbeats, claims jobs, and starts the runner.</td><td>Today it starts Dev1. Later it starts the role named by the pod.</td></tr>
-          <tr><td>Heartbeat</td><td>Periodic “I am alive” write into the registry.</td><td>Offline hosts are skipped.</td></tr>
-          <tr><td>Lease</td><td>A job locked to one role and host for a set number of minutes.</td><td>Two hosts cannot fix the same ticket at the same time.</td></tr>
-          <tr><td>Tailscale</td><td>Private mesh VPN between your machines.</td><td>Lets Mac reach Ubuntu without opening home-router ports.</td></tr>
-          <tr><td>MCP</td><td>Model Context Protocol tools for Jira, git, and browser.</td><td>Same style as Cursor chat, runnable without you watching every click.</td></tr>
-          <tr><td>PT</td><td>Product test scenarios written from the ticket and code change.</td><td>Tester1 uses these cases for unit dummy data and Chrome checks.</td></tr>
-          <tr><td>analysis file</td><td>Ticket write-up named like <code>{SOURCE}-analysis.md</code>.</td><td>Lives in the Jira artifact store, not in repo <code>local/</code>.</td></tr>
-          <tr><td>MAIN folder</td><td>The Jira store folder for a ticket family.</td><td>Current ticket if there is no parent, or parent is Epic, Bucket, or Init. Otherwise the parent key. Child files stay in MAIN with the child key in the filename.</td></tr>
-          <tr><td><code>~/ai-workstation</code></td><td>Runtime folder on each laptop.</td><td>Dispatcher, pool, jobs, logs, and role JSON live here.</td></tr>
-          <tr><td><code>workstation-up</code></td><td>One command after boot.</td><td>Checks Tailscale, starts dispatcher on Mac, starts pool client, prints status.</td></tr>
-          <tr><td>Compare link</td><td>GitHub <code>compare/development...branch</code> URL sent to you.</td><td>You review the diff and open the PR yourself.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  EVL["Event log: every step appends one numbered event"]
+  EV1 -.-> EVL
+  LEASE -.-> EVL
+  SEN1 -.-> EVL
+  TEST -.-> EVL
+  FG -.-> EVL
+  PUSHB -.-> EVL
+  CX -.-> EVL
+  SDP -.-> EVL
+</pre>
+  </div>
+  <p class="diagram-caption">Read top to bottom. Loops stop at 3 retries. Cancel, pause, shutdown, and failure branches apply to any running stage.</p>
+</section>
 
-  <section id="software">
-    <h2 class="section-title">2. Software and libraries</h2>
-    <p>v1 stays on the host OS. Cursor Agent, git, Chrome, and later WebdriverIO run as normal local tools. Docker is not required to start.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Name</th><th>Role in this system</th><th>Required for v1?</th><th>Reference</th></tr></thead>
-        <tbody>
-          <tr><td>Telegram Bot API + grammY</td><td>Receive ticket commands, approvals, and send replies or escalations.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://core.telegram.org/bots/api/" target="_blank" rel="noopener">Bot API</a> · <a href="https://grammy.dev/guide/getting-started" target="_blank" rel="noopener">grammY</a></td></tr>
-          <tr><td>Node.js + npm</td><td>Dispatcher, pool client, later WebdriverIO.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://nodejs.org/en/download" target="_blank" rel="noopener">Node</a></td></tr>
-          <tr><td>Cursor Agent CLI</td><td>Live Dev1 runner today. Target runner for each short-lived role worker.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://cursor.com/docs" target="_blank" rel="noopener">Cursor docs</a></td></tr>
-          <tr><td>MCP tools</td><td>Jira, git, and later browser tools for analysis, code, and test.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP intro</a> · <a href="https://cursor.com/docs/mcp" target="_blank" rel="noopener">Cursor MCP</a></td></tr>
-          <tr><td>Git + GitHub CLI</td><td>Feature branch, diff versus master, compare link. Human opens the PR.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://git-scm.com/doc" target="_blank" rel="noopener">Git</a> · <a href="https://cli.github.com/manual/" target="_blank" rel="noopener">gh</a></td></tr>
-          <tr><td>Unit tests + Chrome</td><td>Default QA for Tester1. Dummy data, then visible Chrome checks.</td><td><span class="tag tag-yes">Yes for QA</span></td><td>This page, workflow section</td></tr>
-          <tr><td>WebdriverIO</td><td>Optional extra QA. Spawns only with <code>+wdio</code>.</td><td><span class="tag tag-opt">Optional +wdio</span></td><td><a href="https://webdriver.io/docs/gettingstarted/" target="_blank" rel="noopener">WDIO</a></td></tr>
-          <tr><td>Tailscale</td><td>Private mesh when Ubuntu joins. Mac-only Telegram still works without it.</td><td><span class="tag tag-yes">Yes for multi-host</span></td><td><a href="https://tailscale.com/docs/install/mac" target="_blank" rel="noopener">macOS</a> · <a href="https://tailscale.com/docs/install/linux" target="_blank" rel="noopener">Linux</a></td></tr>
-          <tr><td>JSON registry</td><td>Live file <code>logs/pool-registry.json</code> holds hosts, agents, and leases.</td><td><span class="tag tag-yes">Yes</span></td><td>This page, files section</td></tr>
-          <tr><td>Homebrew / apt</td><td>Package installs on Mac and Ubuntu.</td><td><span class="tag tag-yes">Yes</span></td><td><a href="https://docs.brew.sh/" target="_blank" rel="noopener">Homebrew</a></td></tr>
-          <tr><td>Docker</td><td>Optional containers later.</td><td><span class="tag tag-no">Not v1</span></td><td><a href="https://docs.docker.com/" target="_blank" rel="noopener">Docker</a></td></tr>
-          <tr><td>Redis</td><td>Stronger shared queue later.</td><td><span class="tag tag-opt">Optional</span></td><td><a href="https://redis.io/docs/" target="_blank" rel="noopener">Redis</a></td></tr>
-          <tr><td>n8n</td><td>Optional GUI orchestrator.</td><td><span class="tag tag-no">Not default</span></td><td><a href="https://docs.n8n.io/" target="_blank" rel="noopener">n8n</a></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="ai-workstation">
-    <span id="docker-n8n"></span>
-    <h2 class="section-title">3. Docker, n8n, and ai-workstation</h2>
-    <div class="callout info">
-      <strong>v1 choice:</strong> host-native. Keep the current Mac environment. Add Tailscale later for Ubuntu, keep the pool and agents on the OS. Do not put Cursor, Chrome, or WebdriverIO inside Docker.
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Approach</th><th>Meaning</th><th>When to use</th></tr></thead>
-        <tbody>
-          <tr><td>Host-native (chosen)</td><td>Dispatcher, pool client, Cursor Agent, git, Chrome on the laptop OS.</td><td>Default. Matches the live Mac files.</td></tr>
-          <tr><td>Docker beside host</td><td>Only Redis or n8n in containers.</td><td>Later, if multi-host leases need a shared store.</td></tr>
-          <tr><td>Everything in Docker</td><td>Cursor GUI and local MCP tools fight container walls.</td><td>Do not use this for v1.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p><strong>n8n</strong> is a self-hosted visual engine, similar to Zapier. It can draw Slack or Jira graphs. This system already has a dispatcher, named roles, and short-lived subagents, so n8n stays optional. Docs: <a href="https://docs.n8n.io/" target="_blank" rel="noopener">docs.n8n.io</a>.</p>
-
-    <h3>Two storage places</h3>
-    <div class="card">
-      <ul>
-        <li><strong>Runtime:</strong> <code>~/ai-workstation</code> keeps dispatcher, pool client, role JSON, jobs, leases, and logs.</li>
-        <li><strong>Ticket artifacts:</strong> analysis, PT, notes, and reviews go to <code>/Users/vsdev/www/daysmartvet/jira</code>. Do not write analysis under repo <code>local/</code>.</li>
-      </ul>
-    </div>
-
-    <h3>Jira artifact folder rules</h3>
-    <p>When a role writes analysis or PT, it follows the central store rules.</p>
-    <ol>
-      <li>Fetch the ticket and its parent.</li>
-      <li>If there is no parent, or the parent type is Epic, Bucket, or Init (also Initiative), MAIN is the current ticket key.</li>
-      <li>If the parent is any other type, MAIN is the parent ticket key.</li>
-      <li>Child files stay in the MAIN folder. Put the child key in the filename, for example <code>VET-23490-analysis.md</code> inside <code>VET-23484/</code>.</li>
-      <li>If there is no Jira ticket, use a short topic slug such as <code>webdriverio</code> or <code>session</code>. Do not invent a fake <code>VET-</code> key. Do not use <code>CUSTOM-N</code>.</li>
-      <li>Analysis filename looks like <code>{SOURCE}-analysis.md</code>.</li>
-      <li>PT files also live in the same MAIN folder.</li>
-      <li>After a write, update <code>catalog.js</code> only. Do not create or update <code>catalog.json</code>.</li>
-    </ol>
-    <pre>/Users/vsdev/www/daysmartvet/jira/
-  catalog.js
-  VET-23484/                      MAIN folder
-    VET-23484-analysis.md         analysis for the main ticket
-    VET-23490-analysis.md         child artifact, child key in filename
-    VET-23484 PT Description.md   PT lives here too</pre>
-
-    <h3>Current live layout</h3>
-    <p>These files exist today under <code>/Users/vsdev/ai-workstation/</code>. Only <code>config/agents/Dev1.json</code> is present in the agents folder. Ubuntu is not joined.</p>
-    <pre>~/ai-workstation/
-  config/settings.json
-  config/agents/Dev1.json          role: coding
-  bin/workstation-up
-  bin/workstation-down
-  dispatcher/.env.example
-  dispatcher/.env                  live token, never commit, never paste on this page
-  dispatcher/package.json
-  dispatcher/src/index.js
-  dispatcher/src/pool.js
-  pool-client/package.json
-  pool-client/src/index.js
-  pool-client/src/run-cursor-agent.js
-  jobs/*.json
-  logs/pool-registry.json
-  logs/dispatcher.log
-  logs/pool-client.log
-  logs/job-reply-*.json</pre>
-
-    <h3>Each current file and its purpose</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>File</th><th>Purpose today</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><code>config/settings.json</code></td>
-            <td>Control-plane settings for this Mac. Live values: <code>host_id</code> is <code>macbook-air</code>, <code>role</code> is <code>control_plane</code>, <code>priority_hosts</code> is Ubuntu first then Mac, lease is 30 minutes, queue when offline is true, commit and PR-to-QA are false, dispatcher is enabled and bound to Mac. Tailscale is marked required only for multi-host. Telegram still uses Bot API over internet.</td>
-          </tr>
-          <tr>
-            <td><code>config/agents/Dev1.json</code></td>
-            <td>The only named agent file today. Name Dev1, role <code>coding</code>, host <code>macbook-air</code>, runner Cursor Agent, model <code>auto</code>, workspace <code>/Users/vsdev/www</code>, tools jira / git / gh, timeout 15 minutes. Target plan changes this role from <code>coding</code> to <code>dev</code> when the pod roles exist.</td>
-          </tr>
-          <tr>
-            <td><code>bin/workstation-up</code></td>
-            <td>Start script after boot. Creates logs, checks Tailscale IPv4, starts the dispatcher if it is not already running, starts the pool client with <code>POOL_HOST_ID=macbook-air</code>, then prints Dev1 heartbeat and Mac alive status. Optional dashboard log mirroring can be turned on with <code>AI_WORKSTATION_DASHBOARD_LOG</code>.</td>
-          </tr>
-          <tr>
-            <td><code>bin/workstation-down</code></td>
-            <td>Stop script. Stops dashboard tail helpers, pool client, and dispatcher, including leftover processes if a pid file is stale.</td>
-          </tr>
-          <tr>
-            <td><code>dispatcher/.env.example</code></td>
-            <td>Safe template for the bot token and optional allowed Telegram user ids. Copy to <code>.env</code> and fill the real token there. Never commit <code>.env</code>. Never paste the token into this public page.</td>
-          </tr>
-          <tr>
-            <td><code>dispatcher/src/index.js</code></td>
-            <td>Telegram front door. Loads the token, marks Mac alive, answers <code>/start</code> and <code>/status</code>, rejects unauthorized senders when allow-list is set, parses text, creates a job, tells you the job was accepted, then every 2 seconds flushes unsent <code>job-reply-*.json</code> files back to your chat. Long-polls Bot API. Does not use Tailscale for Telegram.</td>
-          </tr>
-          <tr>
-            <td><code>dispatcher/src/pool.js</code></td>
-            <td>Pool brain on disk. Loads settings, agent JSON files, and the registry. Parses <code>Dev1, do thing</code> versus unnamed text. Named route looks up the agent host. Unnamed route walks <code>priority_hosts</code> and currently looks for a role of <code>coding</code>. Writes a leased job file and records the lease in the registry. Job notes still mention older setup-step stubs. Target plan must teach this router about pod modes and the new role names.</td>
-          </tr>
-          <tr>
-            <td><code>pool-client/src/index.js</code></td>
-            <td>Host worker. Heartbeats every 15 seconds. Writes Mac alive, stamps Ubuntu as not joined if missing, and updates Dev1 status. Polls jobs every 3 seconds. Claims a leased job for this host, marks the agent running, starts Cursor Agent, writes the result onto the job file, writes a reply file, releases the lease, and sets the agent idle.</td>
-          </tr>
-          <tr>
-            <td><code>pool-client/src/run-cursor-agent.js</code></td>
-            <td>Starts the Cursor Agent binary headlessly for one instruction. Uses model, workspace, timeout, and print flags from the agent JSON. Detects login failure and timeout. Truncates long output for Telegram. Needs <code>agent login</code> once on the host.</td>
-          </tr>
-          <tr>
-            <td><code>jobs/*.json</code></td>
-            <td>One file per Telegram job. Holds id, chat id, named or priority route, agent, host, instruction, lease minutes, status, and result. Older files still contain stub notes from early setup. Newer successful jobs show Cursor Agent output. These are runtime records, not Jira analysis files.</td>
-          </tr>
-          <tr>
-            <td><code>logs/pool-registry.json</code></td>
-            <td>Live pool map. Today it shows Mac alive, Ubuntu not joined, empty leases, and Dev1 idle on Mac with role <code>coding</code>. Dispatcher and pool client both read and write this file.</td>
-          </tr>
-          <tr>
-            <td><code>logs/*.log</code></td>
-            <td><code>dispatcher.log</code> records bot start, incoming messages, and Telegram replies. <code>pool-client.log</code> records heartbeats, claimed jobs, and run results. These are operator logs.</td>
-          </tr>
-          <tr>
-            <td><code>logs/job-reply-*.json</code></td>
-            <td>One reply payload per finished job. Pool client writes it with <code>sent: false</code>. Dispatcher later sends the text to Telegram, then marks <code>sent: true</code>.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Supporting live files</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>File</th><th>Purpose</th></tr></thead>
-        <tbody>
-          <tr><td><code>dispatcher/package.json</code></td><td>Declares the dispatcher app, Node 20+, grammY, and dotenv.</td></tr>
-          <tr><td><code>pool-client/package.json</code></td><td>Declares the pool client app. It has no extra npm packages today. It uses Node built-ins and the local Cursor Agent binary.</td></tr>
-          <tr><td><code>dispatcher/.env</code></td><td>Live secrets. Present on the Mac. Do not copy it into docs or git.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Planned files for the Dynamic Pod model</h3>
-    <p>These files are not on disk yet. They are the target setup.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Planned file</th><th>Purpose</th></tr></thead>
-        <tbody>
-          <tr><td><code>config/agents/Senior1.json</code></td><td>Senior role. Intake, analysis, code review versus master, final gate. Isolated to analysis and review work.</td></tr>
-          <tr><td><code>config/agents/Dev1.json</code> role change</td><td>Keep the Dev1 name. Change role from <code>coding</code> to <code>dev</code> so unnamed routing and pod steps look for the Dev role.</td></tr>
-          <tr><td><code>config/agents/Tester1.json</code></td><td>Default QA role. Unit tests with dummy data and Chrome checks against PT cases.</td></tr>
-          <tr><td><code>config/agents/Wdio1.json</code></td><td>Optional WebdriverIO role. Off unless the ticket request includes <code>+wdio</code>.</td></tr>
-          <tr><td><code>config/agents/Sm1.json</code></td><td>Scrum Master role. Daily health check, retro trigger, on-demand summaries. Isolated from the coding pipeline.</td></tr>
-          <tr><td><code>config/agents/Review1.json</code></td><td>PR review role. GitHub assignment or Slack mention starts a review. Posts analysis on the PR page.</td></tr>
-          <tr><td>Pod runtime state</td><td>One state record per ticket pod: mode, current step, retry counts, artifact paths, and which role is active. This can live under <code>~/ai-workstation</code> next to jobs and logs.</td></tr>
-          <tr><td>Jira analysis and PT files</td><td>Written under <code>/Users/vsdev/www/daysmartvet/jira/{MAIN}/</code> with the naming rules above. These are the human-readable ticket artifacts.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="callout">
-      <strong>Honest gap:</strong> live code still routes unnamed jobs to a <code>coding</code> agent, replies as Dev1, and has no pod state, no Senior1, no Tester1, and no Ubuntu host. The workflow on this page is the target. The files above are what actually runs today.
-    </div>
-  </section>
-
-  <section id="system-flow">
-    <h2 class="section-title">4. System flow</h2>
-    <p>System flow on this page is the ticket pipeline from the interactive workflow page, plus the two networks that carry a message into that pipeline. Read the pipeline first. Then read how Telegram, Tailscale, and the pool fit around it.</p>
-    <div class="callout info">
-      <strong>Short path:</strong> You ask the Telegram bot to start a ticket. The Mac dispatcher pulls that message from Telegram cloud over normal internet. The pool decides the host. A pod starts for that ticket only. Roles take turns with short-lived subagents. When the pod is ready, you get a compare link and open the PR yourself.
-    </div>
-
-    <h3>4.1 Ticket pipeline in one picture</h3>
-    <div class="diagram-box" aria-label="Ticket pipeline diagram">
-      <svg viewBox="0 0 980 620" xmlns="http://www.w3.org/2000/svg" role="img">
-        <defs>
-          <marker id="pipe-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
-        </defs>
-        <rect width="980" height="620" fill="#0b1120"/>
-        <text x="24" y="28" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">1 TICKET = 1 POD · FULL-FLOW NORMAL PATH</text>
-
-        <rect x="24" y="48" width="150" height="70" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <text x="40" y="78" fill="#e2e8f0" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Telegram</text>
-        <text x="40" y="98" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">start ticket + mode</text>
-
-        <line x1="174" y1="83" x2="214" y2="83" stroke="#38bdf8" stroke-width="2" marker-end="url(#pipe-arr)"/>
-
-        <rect x="216" y="48" width="170" height="70" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
-        <text x="232" y="78" fill="#d8b4fe" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Dispatcher</text>
-        <text x="232" y="98" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">open isolated pod</text>
-
-        <line x1="386" y1="83" x2="426" y2="83" stroke="#38bdf8" stroke-width="2" marker-end="url(#pipe-arr)"/>
-
-        <rect x="428" y="48" width="250" height="70" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
-        <text x="444" y="78" fill="#c7d2fe" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">1. Senior1 intake</text>
-        <text x="444" y="98" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">analysis + TG approval</text>
-
-        <line x1="678" y1="83" x2="718" y2="83" stroke="#38bdf8" stroke-width="2" marker-end="url(#pipe-arr)"/>
-
-        <rect x="720" y="48" width="236" height="70" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-        <text x="736" y="78" fill="#86efac" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">2. Alignment loop</text>
-        <text x="736" y="98" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">Dev1 + Tester1, max 3</text>
-
-        <line x1="838" y1="118" x2="838" y2="158" stroke="#38bdf8" stroke-width="2" marker-end="url(#pipe-arr)"/>
-
-        <rect x="720" y="160" width="236" height="70" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-        <text x="736" y="190" fill="#86efac" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">3. Dev1 implement</text>
-        <text x="736" y="210" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">Senior review vs master, max 3</text>
-
-        <line x1="720" y1="195" x2="680" y2="195" stroke="#38bdf8" stroke-width="2" marker-end="url(#pipe-arr)"/>
-
-        <rect x="428" y="160" width="250" height="70" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
-        <text x="444" y="190" fill="#fde68a" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">4. PT + Tester1</text>
-        <text x="444" y="210" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">unit dummy + Chrome, max 3</text>
-
-        <rect x="428" y="248" width="250" height="58" rx="10" fill="#1e293b" stroke="#c084fc" stroke-width="2" stroke-dasharray="5 4"/>
-        <text x="444" y="272" fill="#d8b4fe" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">4b. Wdio1 optional</text>
-        <text x="444" y="290" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">off unless +wdio</text>
-
-        <line x1="428" y1="195" x2="388" y2="195" stroke="#38bdf8" stroke-width="2" marker-end="url(#pipe-arr)"/>
-
-        <rect x="136" y="160" width="250" height="70" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
-        <text x="152" y="190" fill="#c7d2fe" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">5. Senior1 final gate</text>
-        <text x="152" y="210" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">code, PT, analysis, tests</text>
-
-        <line x1="261" y1="230" x2="261" y2="270" stroke="#38bdf8" stroke-width="2" marker-end="url(#pipe-arr)"/>
-
-        <rect x="80" y="272" width="360" height="70" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
-        <text x="96" y="302" fill="#fda4af" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">6. Compare link to human</text>
-        <text x="96" y="322" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">compare/development...branch · you open PR</text>
-
-        <rect x="24" y="370" width="932" height="220" rx="12" fill="#111827" stroke="#334155"/>
-        <text x="44" y="400" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">PARALLEL PODS · SAME HOSTS, SEPARATE TICKETS</text>
-        <rect x="44" y="420" width="210" height="140" rx="10" fill="#1e293b" stroke="#38bdf8"/>
-        <text x="60" y="450" fill="#7dd3fc" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Pod VET-1111</text>
-        <text x="60" y="474" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">full-flow</text>
-        <text x="60" y="496" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">artifacts in jira store</text>
-        <text x="60" y="518" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">idle roles use 0 tokens</text>
-        <rect x="270" y="420" width="210" height="140" rx="10" fill="#1e293b" stroke="#34d399"/>
-        <text x="286" y="450" fill="#86efac" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Pod VET-2222</text>
-        <text x="286" y="474" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">dev-only</text>
-        <text x="286" y="496" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">Senior1 + Dev1 only</text>
-        <text x="286" y="518" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">Tester1 stays idle</text>
-        <rect x="496" y="420" width="210" height="140" rx="10" fill="#1e293b" stroke="#fbbf24"/>
-        <text x="512" y="450" fill="#fde68a" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Pod VET-3333</text>
-        <text x="512" y="474" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">test-only +wdio</text>
-        <text x="512" y="496" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">Wdio1 may spawn</text>
-        <text x="512" y="518" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">Dev1 waits for bugs</text>
-        <rect x="722" y="420" width="210" height="140" rx="10" fill="#1e293b" stroke="#c084fc"/>
-        <text x="738" y="450" fill="#d8b4fe" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Pods 4 and 5+</text>
-        <text x="738" y="474" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">same isolation</text>
-        <text x="738" y="496" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">own branch + files</text>
-        <text x="738" y="518" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">own Telegram thread</text>
-      </svg>
-    </div>
-    <p class="diagram-caption">Full-flow moves left to right, then down. Optional Wdio1 stays dashed until you add +wdio. Several tickets can run as separate pods at the same time.</p>
-
-    <h3>4.2 Two networks around the pipeline</h3>
-    <div class="callout info">
-      You message a Telegram bot. The Mac dispatcher pulls that update over the internet. Tailscale is not how Telegram arrives. Tailscale is the private mesh so Mac and Ubuntu can share heartbeats, leases, and job handoff. The pool registry is software state, not the VPN.
-    </div>
-    <div class="diagram-box" aria-label="Telegram versus Tailscale diagram">
-      <svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg" role="img">
-        <defs>
-          <marker id="net-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
-          <marker id="net-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#22c55e"/></marker>
-        </defs>
-        <rect width="980" height="420" fill="#0b1120"/>
-        <text x="24" y="28" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">NETWORK A · TELEGRAM PUBLIC INTERNET · NETWORK B · TAILSCALE PRIVATE MESH</text>
-        <rect x="24" y="48" width="932" height="160" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
-        <text x="40" y="76" fill="#38bdf8" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">A · How a Telegram message reaches the Mac dispatcher</text>
-        <rect x="48" y="96" width="160" height="84" rx="10" fill="#1e293b" stroke="#38bdf8"/>
-        <text x="68" y="132" fill="#e2e8f0" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">You (phone)</text>
-        <text x="68" y="154" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">Telegram app</text>
-        <line x1="208" y1="138" x2="248" y2="138" stroke="#38bdf8" stroke-width="2" marker-end="url(#net-a)"/>
-        <rect x="250" y="96" width="220" height="84" rx="10" fill="#1e293b" stroke="#a855f7"/>
-        <text x="270" y="128" fill="#d8b4fe" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Telegram cloud</text>
-        <text x="270" y="150" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">Bot API stores updates</text>
-        <text x="270" y="168" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">hosted by Telegram</text>
-        <line x1="470" y1="138" x2="510" y2="138" stroke="#38bdf8" stroke-width="2" marker-end="url(#net-a)"/>
-        <rect x="512" y="96" width="420" height="84" rx="10" fill="#1e293b" stroke="#22c55e"/>
-        <text x="532" y="128" fill="#86efac" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Mac · Pool Dispatcher</text>
-        <text x="532" y="150" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">long-poll api.telegram.org</text>
-        <text x="532" y="168" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">needs internet, not Tailscale</text>
-
-        <rect x="24" y="226" width="932" height="168" rx="12" fill="#111827" stroke="#22c55e" stroke-width="2"/>
-        <text x="40" y="254" fill="#86efac" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">B · What Tailscale is for after the message is already on Mac</text>
-        <rect x="48" y="276" width="280" height="90" rx="10" fill="#1e293b" stroke="#38bdf8"/>
-        <text x="68" y="312" fill="#7dd3fc" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Mac · dispatcher + pool</text>
-        <text x="68" y="334" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">heartbeats, leases, pod start</text>
-        <line x1="328" y1="321" x2="400" y2="321" stroke="#22c55e" stroke-width="2" marker-end="url(#net-b)"/>
-        <text x="348" y="308" fill="#86efac" font-size="11" font-family="IBM Plex Sans, sans-serif">mesh</text>
-        <rect x="402" y="276" width="280" height="90" rx="10" fill="#1e293b" stroke="#f97316"/>
-        <text x="422" y="312" fill="#fdba74" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">Ubuntu · pool client</text>
-        <text x="422" y="334" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">target join, not live yet</text>
-        <rect x="706" y="276" width="226" height="90" rx="10" fill="#1e293b" stroke="#64748b"/>
-        <text x="726" y="312" fill="#94a3b8" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">Optional later</text>
-        <text x="726" y="334" fill="#64748b" font-size="11" font-family="IBM Plex Sans, sans-serif">phone on Tailscale</text>
-      </svg>
-    </div>
-    <p class="diagram-caption">Telegram uses public internet into the Mac dispatcher. Tailscale connects machines for pool traffic. Live registry still shows Ubuntu as not joined.</p>
-
-    <h3>4.3 Common mix-ups</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Guess</th><th>Actual design</th></tr></thead>
-        <tbody>
-          <tr><td>Both laptops open the Telegram app and catch the chat.</td><td>Only you use Telegram, usually on your phone, to talk to the bot. Laptops run dispatcher and pool client processes.</td></tr>
-          <tr><td>A laptop receives a cloud Telegram message through Tailscale.</td><td>The Mac dispatcher calls Telegram over normal internet with long-poll. Tailscale is not required for that hop.</td></tr>
-          <tr><td>Agents ping each other until a winner takes the job.</td><td>Each host writes heartbeats. The dispatcher reads the registry plus <code>priority_hosts</code> and assigns one job.</td></tr>
-          <tr><td>Installing Tailscale creates the pool registry.</td><td>Tailscale gives stable private IPs. The registry is the JSON map of hosts, roles, heartbeats, and leases.</td></tr>
-          <tr><td>One long AI chat should keep the whole ticket in memory.</td><td>Each step starts a short-lived subagent that reads shared files, then stops. Inactive roles stay silent.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>4.4 Where each piece lives</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Piece</th><th>Where it runs</th><th>Job</th></tr></thead>
-        <tbody>
-          <tr><td>Telegram chat</td><td>Your phone</td><td>Start a ticket, approve analysis, answer escalations, open the PR from the compare link.</td></tr>
-          <tr><td>Telegram Bot API</td><td>Telegram servers</td><td>Hold the bot, store updates, deliver replies.</td></tr>
-          <tr><td>Pool Dispatcher</td><td>Mac only in v1</td><td>Pull updates, parse ticket and mode, talk to the pool, send Telegram replies and escalations.</td></tr>
-          <tr><td>Pool registry</td><td><code>~/ai-workstation/logs/pool-registry.json</code> today</td><td>Hosts, named roles, heartbeats, leases.</td></tr>
-          <tr><td>Pool client</td><td>Every worker laptop</td><td>Heartbeat, claim job, start the current role runner.</td></tr>
-          <tr><td>Ticket pod</td><td>Runtime state in ai-workstation, artifacts in the Jira store</td><td>Keep one ticket isolated while roles take turns.</td></tr>
-          <tr><td>Named role</td><td>One live host at a time</td><td>Spawn a short-lived subagent for its current task.</td></tr>
-          <tr><td>Tailscale</td><td>Hosts that join the mesh</td><td>Private reachability after Ubuntu joins. Mac-only Telegram works without Ubuntu.</td></tr>
-          <tr><td>Jira artifact store</td><td><code>/Users/vsdev/www/daysmartvet/jira/{MAIN}/</code></td><td>Analysis, PT, notes, reviews.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>4.5 Step by step: one message becomes one pod</h3>
-    <ol>
-      <li>You send Telegram text to the bot. Example: start ticket <code>VET-1111</code> in <code>full-flow</code>, or a shorter mode.</li>
-      <li>Telegram cloud stores the update. The Mac needs internet for this step.</li>
-      <li>The dispatcher receives the update, checks the allow-list if one is set, and parses ticket key and mode.</li>
-      <li>The dispatcher consults the pool. A named role goes to the host that owns that role. Unnamed work walks <code>priority_hosts</code>. Live code still treats Dev1 as <code>coding</code>. Target code will start a pod and the first needed role.</li>
-      <li>A job and lease are created so two hosts cannot take the same ticket step.</li>
-      <li>The winning host pool client starts the role runner. Today that runner is Cursor Agent for Dev1. Target work starts the matching short-lived subagent.</li>
-      <li>Senior1 writes analysis into the Jira store and pings you for approval before Dev starts.</li>
-      <li>After your approval, the pipeline in section 5 runs until a compare link returns, or an escalation stops for you.</li>
-      <li>The dispatcher sends Telegram replies. The lease is released. Idle roles stay idle.</li>
-    </ol>
-
-    <h3>4.6 Named route, unnamed route, and live failover</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Message shape</th><th>Who decides</th><th>Live result today</th><th>Target result</th></tr></thead>
-        <tbody>
-          <tr><td>Named <code>Dev1, …</code></td><td>Registry host for Dev1</td><td>Mac runs Dev1. Name wins over priority.</td><td>Same idea for Senior1, Tester1, and other roles.</td></tr>
-          <tr><td>Unnamed task</td><td><code>priority_hosts</code> among alive hosts</td><td>Ubuntu is first in settings, but Ubuntu is offline, so Mac takes the job if a <code>coding</code> agent exists.</td><td>Pod dispatcher picks the host that owns the needed role, still skipping dead heartbeats.</td></tr>
-          <tr><td>Preferred host offline</td><td>Skip stale heartbeats</td><td>Mac failover for unnamed jobs.</td><td>Same skip rule, then escalate if no host can run the role.</td></tr>
-          <tr><td>Both hosts offline</td><td>Dispatcher</td><td>Mac dispatcher must be up to hear Telegram. If Mac is fully off, updates wait.</td><td>Queue or reply offline. Do not invent a result.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Agents do not race for unnamed jobs. They only report alive or free. The dispatcher picks once and issues one lease.</p>
-
-    <h3>4.7 What must be running</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Need</th><th>Required?</th><th>Notes</th></tr></thead>
-        <tbody>
-          <tr><td>Your Telegram app</td><td>To send and read</td><td>Human side only.</td></tr>
-          <tr><td>Telegram app on Mac or Ubuntu</td><td><span class="tag tag-no">No</span></td><td>Bot API replaces that.</td></tr>
-          <tr><td>Mac online plus dispatcher</td><td><span class="tag tag-yes">Yes for v1</span></td><td>Control plane. If the Mac is fully off, bot updates wait.</td></tr>
-          <tr><td>Mac pool client</td><td><span class="tag tag-yes">Yes</span></td><td>Live Dev1 jobs need this process.</td></tr>
-          <tr><td>Tailscale on Mac</td><td>Needed for multi-host</td><td>Mac-only Telegram can still work. Confirm Tailscale in setup Step 1. Ubuntu Tailscale is Step 9.</td></tr>
-          <tr><td>Ubuntu plus Tailscale plus pool client</td><td>For Ubuntu workers</td><td>Not joined yet. Registry note is still “not joined yet”.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>4.8 Layered view: channels, middleware, and back-end resources</h3>
-    <p>Same system, drawn as layers. Read it left to right: people start work through a channel, the entry point receives the message, the middleware decides who works, and the back-end resources hold the files and code. Solid lines are live today. Red dashed lines are planned targets.</p>
-    <div class="diagram-box" aria-label="Layered architecture diagram">
-      <svg viewBox="0 0 980 620" xmlns="http://www.w3.org/2000/svg" role="img">
-        <defs>
-          <marker id="la-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
-          <marker id="la-plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#fb7185"/></marker>
-        </defs>
-        <rect width="980" height="620" fill="#0b1120"/>
-        <text x="24" y="26" fill="#94a3b8" font-size="13" font-weight="700">LAYERED VIEW · CHANNELS → ENTRY → MIDDLEWARE → BACK-END RESOURCES</text>
-
-        <rect x="12" y="40" width="227" height="500" rx="12" fill="#111827" stroke="#334155"/>
-        <rect x="255" y="40" width="227" height="500" rx="12" fill="#111827" stroke="#334155"/>
-        <rect x="498" y="40" width="227" height="500" rx="12" fill="#111827" stroke="#334155"/>
-        <rect x="741" y="40" width="227" height="500" rx="12" fill="#111827" stroke="#334155"/>
-        <text x="26" y="62" fill="#38bdf8" font-size="13" font-weight="700">CHANNELS</text>
-        <text x="26" y="80" fill="#64748b" font-size="11">who starts work</text>
-        <text x="269" y="62" fill="#38bdf8" font-size="13" font-weight="700">ENTRY POINTS</text>
-        <text x="269" y="80" fill="#64748b" font-size="11">where messages land</text>
-        <text x="512" y="62" fill="#38bdf8" font-size="13" font-weight="700">MIDDLEWARE</text>
-        <text x="512" y="80" fill="#64748b" font-size="11">Mac today, pool logic</text>
-        <text x="755" y="62" fill="#38bdf8" font-size="13" font-weight="700">BACK-END RESOURCES</text>
-        <text x="755" y="80" fill="#64748b" font-size="11">where files and code live</text>
-
-        <!-- Channels -->
-        <rect x="26" y="100" width="199" height="58" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <text x="38" y="124" fill="#e2e8f0" font-size="13" font-weight="700">Phone · you</text>
-        <text x="38" y="143" fill="#94a3b8" font-size="11">Telegram app: ticket + mode</text>
-        <rect x="26" y="190" width="199" height="58" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="38" y="214" fill="#e2e8f0" font-size="13" font-weight="700">GitHub / Slack</text>
-        <text x="38" y="233" fill="#94a3b8" font-size="11">PR assign or mention · planned</text>
-        <rect x="26" y="280" width="199" height="58" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="38" y="304" fill="#e2e8f0" font-size="13" font-weight="700">Ubuntu laptop</text>
-        <text x="38" y="323" fill="#94a3b8" font-size="11">pool client · not joined yet</text>
-        <rect x="26" y="370" width="199" height="58" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <text x="38" y="394" fill="#e2e8f0" font-size="13" font-weight="700">Mac laptop</text>
-        <text x="38" y="413" fill="#94a3b8" font-size="11">dispatcher + pool host · live</text>
-
-        <!-- Entry points -->
-        <rect x="269" y="100" width="199" height="58" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
-        <text x="281" y="124" fill="#e2e8f0" font-size="13" font-weight="700">Telegram Bot API</text>
-        <text x="281" y="143" fill="#94a3b8" font-size="11">cloud stores updates</text>
-        <rect x="269" y="190" width="199" height="58" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="281" y="214" fill="#e2e8f0" font-size="13" font-weight="700">Review webhook</text>
-        <text x="281" y="233" fill="#94a3b8" font-size="11">planned Review1 intake</text>
-        <rect x="269" y="370" width="199" height="58" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="281" y="394" fill="#e2e8f0" font-size="13" font-weight="700">Tailscale mesh</text>
-        <text x="281" y="413" fill="#94a3b8" font-size="11">private Mac ↔ Ubuntu · planned</text>
-
-        <!-- Middleware -->
-        <rect x="512" y="100" width="199" height="58" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
-        <text x="524" y="124" fill="#e2e8f0" font-size="13" font-weight="700">Dispatcher</text>
-        <text x="524" y="143" fill="#94a3b8" font-size="11">grammY long-poll · routing</text>
-        <rect x="512" y="190" width="199" height="58" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-        <text x="524" y="214" fill="#e2e8f0" font-size="13" font-weight="700">Pool registry</text>
-        <text x="524" y="233" fill="#94a3b8" font-size="11">hosts, roles, heartbeats</text>
-        <rect x="512" y="280" width="199" height="58" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-        <text x="524" y="304" fill="#e2e8f0" font-size="13" font-weight="700">Pool client</text>
-        <text x="524" y="323" fill="#94a3b8" font-size="11">heartbeat 15s · claims jobs</text>
-        <rect x="512" y="370" width="199" height="58" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="524" y="394" fill="#e2e8f0" font-size="13" font-weight="700">Pod state (target)</text>
-        <text x="524" y="413" fill="#94a3b8" font-size="11">mode, step, retry counts</text>
-        <rect x="512" y="460" width="199" height="58" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
-        <text x="524" y="484" fill="#e2e8f0" font-size="13" font-weight="700">Retry + escalation</text>
-        <text x="524" y="503" fill="#94a3b8" font-size="11">3 max, then Telegram ping</text>
-
-        <!-- Back-end -->
-        <rect x="755" y="100" width="199" height="58" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
-        <text x="767" y="124" fill="#e2e8f0" font-size="13" font-weight="700">Jira artifact store</text>
-        <text x="767" y="143" fill="#94a3b8" font-size="11">/daysmartvet/jira/{MAIN}/</text>
-        <rect x="755" y="190" width="199" height="58" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
-        <text x="767" y="214" fill="#e2e8f0" font-size="13" font-weight="700">Git + GitHub compare</text>
-        <text x="767" y="233" fill="#94a3b8" font-size="11">feature branch vs master</text>
-        <rect x="755" y="280" width="199" height="58" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
-        <text x="767" y="304" fill="#e2e8f0" font-size="13" font-weight="700">Cursor Agent CLI</text>
-        <text x="767" y="323" fill="#94a3b8" font-size="11">live runner for Dev1</text>
-        <rect x="755" y="370" width="199" height="58" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="767" y="394" fill="#e2e8f0" font-size="13" font-weight="700">Chrome + WebdriverIO</text>
-        <text x="767" y="413" fill="#94a3b8" font-size="11">Tester1 checks · wdio optional</text>
-        <rect x="755" y="460" width="199" height="58" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-        <text x="767" y="484" fill="#e2e8f0" font-size="13" font-weight="700">Runtime logs</text>
-        <text x="767" y="503" fill="#94a3b8" font-size="11">~/ai-workstation/logs + jobs</text>
-
-        <!-- Live flow (solid) -->
-        <line x1="225" y1="129" x2="269" y2="129" stroke="#38bdf8" stroke-width="2" marker-end="url(#la-arr)"/>
-        <line x1="468" y1="129" x2="512" y2="129" stroke="#38bdf8" stroke-width="2" marker-end="url(#la-arr)"/>
-        <line x1="611" y1="158" x2="611" y2="190" stroke="#38bdf8" stroke-width="2" marker-end="url(#la-arr)"/>
-        <line x1="611" y1="248" x2="611" y2="280" stroke="#38bdf8" stroke-width="2" marker-end="url(#la-arr)"/>
-        <line x1="611" y1="338" x2="611" y2="370" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#la-arr)"/>
-        <line x1="611" y1="428" x2="611" y2="460" stroke="#38bdf8" stroke-width="2" marker-end="url(#la-arr)"/>
-        <line x1="711" y1="309" x2="755" y2="309" stroke="#38bdf8" stroke-width="2" marker-end="url(#la-arr)"/>
-        <line x1="711" y1="399" x2="755" y2="399" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#la-arr)"/>
-
-        <!-- Planned flow (red dashed) -->
-        <line x1="225" y1="219" x2="269" y2="219" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#la-plan)"/>
-        <line x1="468" y1="219" x2="512" y2="219" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#la-plan)"/>
-        <line x1="225" y1="309" x2="512" y2="309" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#la-plan)"/>
-        <text x="300" y="300" fill="#fda4af" font-size="11">Tailscale mesh (planned)</text>
-
-        <!-- Legend -->
-        <line x1="26" y1="586" x2="60" y2="586" stroke="#38bdf8" stroke-width="2" marker-end="url(#la-arr)"/>
-        <text x="68" y="590" fill="#94a3b8" font-size="12">live or current flow</text>
-        <line x1="230" y1="586" x2="264" y2="586" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#la-plan)"/>
-        <text x="272" y="590" fill="#94a3b8" font-size="12">planned target, not on disk yet</text>
-        <text x="26" y="610" fill="#64748b" font-size="11">Telegram uses public internet into the Mac. Tailscale only links machines for pool traffic.</text>
-      </svg>
-    </div>
-    <p class="diagram-caption">Mac is the only live host. Ubuntu, Review1, Tailscale, and the pod state file are the planned edges.</p>
-    <h3>4.9 How a pod is created, and how its logs are kept</h3>
-    <div class="callout info">
-      A pod is not a running process. It is a folder plus one state file. Agents start only when a step needs them, then stop.
-    </div>
-
-    <h3>Creation sequence</h3>
-    <ol>
-      <li>You send <code>start VET-1111 full-flow</code> in Telegram. The Telegram cloud stores it.</li>
-      <li>The Mac dispatcher long-polls the update, checks the allow-list, and parses the ticket key and mode.</li>
-      <li>The dispatcher creates the pod folder <code>~/ai-workstation/pods/VET-1111/</code> and writes <code>state.json</code> (mode, current step = intake, retry counts = 0, status = new, active role = none). If the folder already exists, it resumes that pod and does not create a second one.</li>
-      <li>The dispatcher resolves the Jira MAIN folder using the rules in section 3 and records the artifact paths in <code>state.json</code>. Analysis and PT files are written there, not in the pod folder.</li>
-      <li>The dispatcher picks the first role for the mode, using the table below. It then creates a job file under <code>pods/VET-1111/jobs/</code> and a lease in the registry, locked to that role and host for the lease minutes.</li>
-      <li>The pool client on the winning host claims the job and starts one short-lived subagent for that single subtask. The subagent appends its output to <code>pods/VET-1111/logs/&lt;role&gt;.log</code> (for example <code>senior1.log</code>). When it returns, the pool client writes the result to the job file and to <code>state.json</code>, releases the lease, and sets the role to idle.</li>
-      <li>The dispatcher reads <code>state.json</code>, moves to the next step in the mode, and repeats from step 5 until the compare link is sent or an escalation pauses the pod.</li>
-    </ol>
-
-    <h3>First role by mode</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Mode</th><th>First role</th><th>Notes</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>full-flow</code></td><td>Senior1 intake</td><td>Full pipeline from analysis to compare link.</td></tr>
-          <tr><td><code>analyze-only</code></td><td>Senior1</td><td>Stops after the analysis file is written.</td></tr>
-          <tr><td><code>dev-only</code></td><td>Dev1 implement</td><td>Needs an approved analysis file first.</td></tr>
-          <tr><td><code>test-only</code></td><td>Tester1</td><td>Runs tests on the current branch.</td></tr>
-          <tr><td><code>review-only</code></td><td>Senior1 final gate</td><td>Reviews an existing change.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Folder layout</h3>
-    <pre><code>~/ai-workstation/
-  logs/
-    dispatcher.log          shared: Telegram in and out, all pods
-    pool-client.log         shared: heartbeats and claims, all pods
-    pool-registry.json      shared: hosts, roles, leases
-  pods/
-    VET-1111/
-      state.json            one writer: the dispatcher
-      jobs/                 one job file per step
-      replies/              job-reply-*.json for this pod
-      logs/
-        senior1.log         one log per role
-        dev1.log
-        tester1.log
-        wdio1.log           only if +wdio
-  archive/
-    VET-1111/               moved here when the pod ends</code></pre>
-
-    <h3>Log rules</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Log</th><th>Written by</th><th>Scope</th><th>Why</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>dispatcher.log</code></td><td>Dispatcher</td><td>All pods</td><td>Control plane: Telegram in and out, step decisions.</td></tr>
-          <tr><td><code>pool-client.log</code></td><td>Pool client</td><td>All pods</td><td>Heartbeats, claims, and lease releases.</td></tr>
-          <tr><td><code>pods/&lt;KEY&gt;/logs/&lt;role&gt;.log</code></td><td>The subagent for that role</td><td>One pod only</td><td>Shows what each role did for this ticket.</td></tr>
-          <tr><td><code>pods/&lt;KEY&gt;/state.json</code></td><td>Dispatcher only</td><td>One pod</td><td>Current pod state. One writer avoids races.</td></tr>
-        </tbody>
-      </table>
-    </div>
+<section id="phase0">
+  <h2 class="section-title">4. Phase 0: Mac only <span class="tag tag-now">Now</span></h2>
+  <p>In phase 0 the Mac runs the dispatcher and the pool. Telegram creates the pod. Data stays in JSON files and append-only event logs on the Mac.</p>
+  <div class="card">
+    <h4>Scope</h4>
     <ul>
-      <li>One folder per pod, so parallel tickets never mix logs.</li>
-      <li>One log per agent, so you can see what each role did.</li>
-      <li><code>state.json</code> has a single writer to avoid races.</li>
-      <li>When a pod ends, the whole folder moves to <code>archive/</code> in one move.</li>
+      <li>Privacy first: repositories and the Telegram bot are private before anything else starts.</li>
+      <li>Mac runs the dispatcher and the pool.</li>
+      <li>Telegram creates a pod. Roles defined: Senior1, Dev1, and Tester1 at least.</li>
+      <li>Records are JSON files. Event logs are append-only on the Mac.</li>
+      <li>Pull the tasks repo before a task. Push it after the task completes.</li>
+      <li>Upload to AIManage is deferred because AIManage is not built yet.</li>
     </ul>
+  </div>
+  <div class="diagram-box">
+<pre class="mermaid">
+flowchart TD
+  P1["You send task on Telegram"]
+  P2["Mac dispatcher checks allow-list"]
+  P3{"Sender allowed by numeric user ID"}
+  P4["Reject and log sender"]
+  P5["Parse key, mode and flags"]
+  P6["Create pods KEY folder with state"]
+  P7["Pull tasks repo"]
+  P8["Pull workstation repo for rules and config"]
+  P9{"Pull succeeded"}
+  P10["Telegram alert: pull failed, task stopped"]
+  P11["Run roles in order: Senior1, Dev1, Tester1"]
+  P12{"Role result is ok"}
+  P13["Retry count plus 1, below 3"]
+  P14["Status failed and Telegram alert"]
+  P15["Append events to JSON event log"]
+  P16{"All roles done"}
+  P17["Push tasks repo"]
+  P18{"Push succeeded"}
+  P19["Pull with rebase, then push again"]
+  P20["Telegram reply with status and branch name"]
+  P21["JSON and event logs kept on Mac for later upload"]
+  P22(["Status completed"])
 
-    <p>Earlier drafts called the per-ticket folder <code>/workspace/TICKET-123/</code>. The name is now <code>pods/TICKET-123/</code> under <code>~/ai-workstation</code>, so runtime state stays out of the Jira store.</p>
+  P1 --> P2
+  P2 --> P3
+  P3 -->|"no"| P4
+  P3 -->|"yes"| P5
+  P5 --> P6
+  P6 --> P7
+  P7 --> P8
+  P8 --> P9
+  P9 -->|"no"| P10
+  P9 -->|"yes"| P11
+  P11 --> P12
+  P12 -->|"no, retry below 3"| P13
+  P13 --> P11
+  P12 -->|"no, retry 3"| P14
+  P12 -->|"yes"| P15
+  P15 --> P16
+  P16 -->|"no"| P11
+  P16 -->|"yes"| P17
+  P17 --> P18
+  P18 -->|"no"| P19
+  P19 --> P17
+  P18 -->|"yes"| P20
+  P20 --> P21
+  P21 --> P22
+</pre>
+  </div>
+  <h3>Exit criteria</h3>
+  <ul>
+    <li>A Telegram message creates a pod folder with state, and roles run in order.</li>
+    <li>Each step appends one numbered event to the JSON event log.</li>
+    <li>The tasks repo is pulled before and pushed after every task.</li>
+    <li>Failures retry up to 3 times, then the status becomes failed and Telegram gets an alert.</li>
+    <li>Upload to AIManage is not tested yet (deferred until AIManage exists).</li>
+  </ul>
+</section>
 
-    <div class="callout">
-      <strong>Live today:</strong> only the shared <code>logs/</code> folder and Dev1 exist. The <code>pods/</code> folder is the target design.
-    </div>
-  </section>
-
-  <section id="workflow">
-    <h2 class="section-title">5. Workflow</h2>
-    <p>Workflow on this page is the same system flow as section 4. This section combines the pipeline diagram with the table explanation so you can follow one ticket from intake to human PR. Mode switches are in 5.0 below. The 8-stage workflow and the human-in-the-loop gate are in 5.8 and 5.9.</p>
-    <div class="callout info">
-      Default mode is <code>full-flow</code>. Default QA is unit tests with dummy data plus Chrome checks. WebdriverIO stays off unless you add <code>+wdio</code>. Human still opens the PR.
-    </div>
-
-    <h3>5.0 Interactive ticket flow</h3>
-    <p>Pick a mode, then toggle <code>+wdio</code>. Steps outside the chosen mode fade out. This is pure CSS, so it works even with JavaScript off. It replaces the old separate workflow page.</p>
-    <div class="ix-root" id="interactive">
-      <input class="ix-state" type="radio" name="ix-modes" id="ix-full" checked />
-      <input class="ix-state" type="radio" name="ix-modes" id="ix-analyze" />
-      <input class="ix-state" type="radio" name="ix-modes" id="ix-dev" />
-      <input class="ix-state" type="radio" name="ix-modes" id="ix-test" />
-      <input class="ix-state" type="radio" name="ix-modes" id="ix-review" />
-      <input class="ix-state" type="checkbox" id="ix-wdio" />
-
-      <div class="ix-toolbar">
-        <span class="ix-lbl">Mode:</span>
-        <label class="ix-mode" for="ix-full">full-flow (default)</label>
-        <label class="ix-mode" for="ix-analyze">analyze-only</label>
-        <label class="ix-mode" for="ix-dev">dev-only</label>
-        <label class="ix-mode" for="ix-test">test-only</label>
-        <label class="ix-mode" for="ix-review">review-only</label>
-        <label class="ix-wdio" for="ix-wdio">+wdio optional agent</label>
-      </div>
-
-      <div class="ix-grid">
-        <div>
-          <div class="ix-steps">
-            <div class="ix-node senior m-analyze">
-              <div class="ix-title"><span>1. Senior1 · Ticket intake and analysis</span><span class="ix-tag tg">TG approval</span></div>
-              <div class="ix-desc">Reads the Jira ticket and writes <code>analysis.md</code>. Missing info or a finished analysis pings you on Telegram before Dev starts.</div>
-              <div><span class="ix-pill">subtask:analyze</span><span class="ix-pill">subtask:clarify-gaps</span></div>
-            </div>
-            <div class="ix-arrow">↓ analysis.md passed for alignment</div>
-
-            <div class="ix-node dev">
-              <div class="ix-title"><span>2. Alignment loop · Senior1 ⇄ Dev1 + Tester1</span><span class="ix-tag retry">max 3 retries</span></div>
-              <div class="ix-desc">Dev1 and Tester1 confirm they understand the requirements and send feedback to Senior1 before any code is written.</div>
-              <div><span class="ix-pill">subtask:dev-feedback</span><span class="ix-pill">subtask:test-feedback</span></div>
-            </div>
-            <div class="ix-arrow">↓ scope confirmed</div>
-
-            <div class="ix-node dev m-dev">
-              <div class="ix-title"><span>3. Dev1 · Implement and code review loop</span><span class="ix-tag retry">max 3 retries</span></div>
-              <div class="ix-desc">Codes on a feature branch. Senior1 reviews the diff against <code>master</code> for regressions. Loops until approved.</div>
-              <div><span class="ix-pill">subtask:implement</span><span class="ix-pill">subtask:code-review</span></div>
-            </div>
-            <div class="ix-arrow">↓ code approved by Senior1</div>
-
-            <div class="ix-node test m-test">
-              <div class="ix-title"><span>4. Dev1 → Tester1 · PT and default testing</span><span class="ix-tag retry">max 3 retries</span></div>
-              <div class="ix-desc">Dev1 writes PT scenarios. Tester1 runs <strong>unit tests with dummy data</strong> and <strong>Chrome checks</strong>. Bugs loop back to Dev1, then Senior1, then Tester1.</div>
-              <div><span class="ix-pill">subtask:generate-pt</span><span class="ix-pill">subtask:run-unit-tests</span><span class="ix-pill">subtask:chrome-check</span></div>
-            </div>
-
-            <div class="ix-node wdio m-test">
-              <div class="ix-title"><span>4b. Wdio1 · WebdriverIO agent (optional)</span><span class="ix-tag opt ix-status"></span></div>
-              <div class="ix-desc">Spawns only when <code>+wdio</code> is on. Generates WebdriverIO <code>.spec</code> scripts from the PT scenarios.</div>
-              <div><span class="ix-pill">subtask:gen-wdio-spec</span></div>
-            </div>
-            <div class="ix-arrow">↓ testing passed</div>
-
-            <div class="ix-node senior m-review">
-              <div class="ix-title"><span>5. Senior1 · Final gatekeeper</span><span class="ix-tag">final check</span></div>
-              <div class="ix-desc">Checks code, PT, <code>analysis.md</code>, and test results. Code gap goes to Dev1. Test gap goes to Tester1.</div>
-              <div><span class="ix-pill">subtask:final-gate</span></div>
-            </div>
-            <div class="ix-arrow">↓ ready to hand off</div>
-
-            <div class="ix-node human m-review">
-              <div class="ix-title"><span>6. Compare link → you</span><span class="ix-tag tg">Telegram ping</span></div>
-              <div class="ix-desc">Sends the <code>compare/development...branch</code> link to Telegram. You review the diff and open the PR yourself.</div>
-              <div><span class="ix-pill">notify:telegram-link</span></div>
-            </div>
-          </div>
-
-          <div class="ix-alert">
-            <h3>Telegram escalation triggers (all 6)</h3>
-            <ul>
-              <li>1. Blocker on Dev1</li>
-              <li>2. Testing needs human intervention</li>
-              <li>3. Unable to test (env or data issue)</li>
-              <li>4. Any loop hits max 3 retries</li>
-              <li>5. Requirement ticket incomplete or missing info</li>
-              <li>6. <code>analysis.md</code> ready, needs your approval</li>
-            </ul>
-          </div>
-        </div>
-
-        <aside class="ix-side">
-          <h3>Dynamic pod rules</h3>
-          <p>1 ticket = 1 isolated pod. Run 4 to 5 or more pods in parallel. Each role starts a short-lived subagent per subtask, then stops.</p>
-          <h4>Loop circuit breakers</h4>
-          <ul>
-            <li>Alignment, Dev ⇄ Senior1, and testing loops cap at 3 retries.</li>
-            <li>Round 3 failure pings you on Telegram.</li>
-          </ul>
-          <h4>Token saving</h4>
-          <ul>
-            <li>Each subtask reads only shared files: <code>analysis.md</code>, PT cases, and <code>git diff</code>.</li>
-            <li><code>+wdio</code> stays off unless you toggle it.</li>
-          </ul>
-        </aside>
-      </div>
-    </div>
-
-    <h3>5.1 Combined pipeline diagram</h3>
-    <div class="diagram-box" aria-label="Combined workflow diagram">
-      <svg viewBox="0 0 980 760" xmlns="http://www.w3.org/2000/svg" role="img">
-        <defs>
-          <marker id="wf-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
-          <marker id="wf-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#f59e0b"/></marker>
-        </defs>
-        <rect width="980" height="760" fill="#0b1120"/>
-        <text x="24" y="28" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">WORKFLOW · DIAGRAM PLUS THE SAME STEPS AS THE TABLE BELOW</text>
-
-        <rect x="340" y="48" width="300" height="64" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
-        <text x="360" y="76" fill="#c7d2fe" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">1. Senior1 intake and analysis</text>
-        <text x="360" y="96" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">writes analysis · Telegram approval</text>
-        <line x1="490" y1="112" x2="490" y2="142" stroke="#38bdf8" stroke-width="2" marker-end="url(#wf-arr)"/>
-
-        <rect x="300" y="144" width="380" height="64" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-        <text x="320" y="172" fill="#86efac" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">2. Alignment loop, max 3</text>
-        <text x="320" y="192" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">Dev1 and Tester1 confirm scope with Senior1</text>
-        <path d="M680 176 L760 176 L760 128 L660 128" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#wf-back)"/>
-        <text x="768" y="160" fill="#fcd34d" font-size="11" font-family="IBM Plex Sans, sans-serif">retry</text>
-        <line x1="490" y1="208" x2="490" y2="238" stroke="#38bdf8" stroke-width="2" marker-end="url(#wf-arr)"/>
-
-        <rect x="300" y="240" width="380" height="64" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-        <text x="320" y="268" fill="#86efac" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">3. Dev1 implement + Senior review</text>
-        <text x="320" y="288" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">diff versus master, max 3</text>
-        <path d="M300 272 L220 272 L220 200 L300 200" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#wf-back)"/>
-        <line x1="490" y1="304" x2="490" y2="334" stroke="#38bdf8" stroke-width="2" marker-end="url(#wf-arr)"/>
-
-        <rect x="280" y="336" width="420" height="64" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
-        <text x="300" y="364" fill="#fde68a" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">4. Dev1 PT + Tester1 default QA</text>
-        <text x="300" y="384" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">unit dummy + Chrome, bug loop max 3</text>
-        <line x1="490" y1="400" x2="490" y2="430" stroke="#c084fc" stroke-width="2" marker-end="url(#wf-arr)"/>
-
-        <rect x="300" y="432" width="380" height="58" rx="10" fill="#1e293b" stroke="#c084fc" stroke-width="2" stroke-dasharray="5 4"/>
-        <text x="320" y="456" fill="#d8b4fe" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">4b. Wdio1 only if +wdio</text>
-        <text x="320" y="476" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">spec generation from PT, off by default</text>
-        <line x1="490" y1="490" x2="490" y2="520" stroke="#38bdf8" stroke-width="2" marker-end="url(#wf-arr)"/>
-
-        <rect x="300" y="522" width="380" height="64" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
-        <text x="320" y="550" fill="#c7d2fe" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">5. Senior1 final gate</text>
-        <text x="320" y="570" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">code gap to Dev1 · test gap to Tester1</text>
-        <line x1="490" y1="586" x2="490" y2="616" stroke="#38bdf8" stroke-width="2" marker-end="url(#wf-arr)"/>
-
-        <rect x="260" y="618" width="460" height="64" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
-        <text x="280" y="646" fill="#fda4af" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">6. Telegram compare link to you</text>
-        <text x="280" y="666" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">compare/development...branch · human opens PR</text>
-
-        <rect x="24" y="700" width="932" height="40" rx="8" fill="#111827" stroke="#334155"/>
-        <text x="40" y="726" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">Any loop at retry 3, missing ticket info, Dev blocker, or untestable env pings Telegram and waits for you.</text>
-      </svg>
-    </div>
-    <p class="diagram-caption">Amber arrows are the retry loops. Each loop stops at 3 and escalates to Telegram. Wdio1 stays optional.</p>
-
-    <h3>5.2 Combined table explanation</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Step</th><th>Who runs</th><th>What happens</th><th>Shared files</th><th>Loop / stop</th></tr></thead>
-        <tbody>
-          <tr>
-            <td>1. Intake and analysis</td>
-            <td>Senior1, short-lived <code>subtask:analyze</code> and <code>subtask:clarify-gaps</code></td>
-            <td>Reads the Jira ticket. Writes analysis. If required info is missing, or analysis is ready, pings you on Telegram. Dev does not start until you approve.</td>
-            <td><code>{SOURCE}-analysis.md</code> in the Jira MAIN folder</td>
-            <td>Escalation 5 if the ticket is incomplete. Escalation 6 when analysis needs your approval.</td>
-          </tr>
-          <tr>
-            <td>2. Alignment</td>
-            <td>Dev1 <code>subtask:dev-feedback</code> and Tester1 <code>subtask:test-feedback</code>, then Senior1</td>
-            <td>Dev and Tester confirm they understand the requirements and send feedback to Senior before any code is written.</td>
-            <td>The approved analysis file</td>
-            <td>Max 3 retries. Round 3 failure is escalation 4.</td>
-          </tr>
-          <tr>
-            <td>3. Implement and code review</td>
-            <td>Dev1 <code>subtask:implement</code>, Senior1 <code>subtask:code-review</code></td>
-            <td>Dev codes on a feature branch. Senior reviews the diff versus <code>master</code> for regressions and issues. The loop repeats until Senior approves.</td>
-            <td>Git diff, analysis file, branch name</td>
-            <td>Max 3 retries. Dev blocker is escalation 1.</td>
-          </tr>
-          <tr>
-            <td>4. PT and default testing</td>
-            <td>Dev1 <code>subtask:generate-pt</code>, Tester1 <code>subtask:run-unit-tests</code> and <code>subtask:chrome-check</code></td>
-            <td>Dev writes PT scenarios into the Jira store. Tester runs unit tests with dummy data, then Chrome checks. Bugs go back to Dev, then Senior review, then Tester.</td>
-            <td>PT file, analysis file, test notes</td>
-            <td>Max 3 retries. Testing that needs you is escalation 2. Env or data block is escalation 3.</td>
-          </tr>
-          <tr>
-            <td>4b. WebdriverIO</td>
-            <td>Wdio1 <code>subtask:gen-wdio-spec</code></td>
-            <td>Spawns only when the request includes <code>+wdio</code>. Generates automated WebdriverIO spec scripts from the PT scenarios.</td>
-            <td>PT file and generated spec</td>
-            <td>Off by default so it spends no tokens.</td>
-          </tr>
-          <tr>
-            <td>5. Final gate</td>
-            <td>Senior1 <code>subtask:final-gate</code></td>
-            <td>Checks code, PT, analysis, and test results together. A code gap returns to Dev1. A test gap returns to Tester1.</td>
-            <td>All pod artifacts for this ticket</td>
-            <td>Stops for you if a required human check remains.</td>
-          </tr>
-          <tr>
-            <td>6. Human handoff</td>
-            <td>Dispatcher Telegram notify</td>
-            <td>Sends a <code>compare/development...branch</code> link. You review the diff and open the PR manually.</td>
-            <td>Branch name and compare URL</td>
-            <td>Pod ends after the link is delivered. Roles terminate.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>5.3 Modes</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Mode</th><th>What runs</th><th>What stays idle</th></tr></thead>
-        <tbody>
-          <tr><td><code>full-flow</code></td><td>Intake, alignment, implement, default QA, final gate, compare link. Wdio1 only with <code>+wdio</code>.</td><td>Sm1 and Review1 stay out of this ticket pipeline unless you start those jobs separately.</td></tr>
-          <tr><td><code>analyze-only</code></td><td>Senior1 intake and analysis, then Telegram approval.</td><td>Dev1, Tester1, and Wdio1 stay idle.</td></tr>
-          <tr><td><code>dev-only</code></td><td>Implement and Senior code review versus master.</td><td>Tester1 and Wdio1 stay idle.</td></tr>
-          <tr><td><code>test-only</code></td><td>PT if needed, unit dummy tests, Chrome checks. Wdio1 if <code>+wdio</code> is also set.</td><td>Full implement loop stays idle unless a bug returns work to Dev1.</td></tr>
-          <tr><td><code>review-only</code></td><td>Senior1 final gate and the compare-link handoff, or Review1 for a PR webhook job.</td><td>Implement and default QA stay idle unless the gate finds a gap.</td></tr>
-          <tr><td><code>+wdio</code></td><td>Adds Wdio1 after default QA. Can combine with <code>full-flow</code> or <code>test-only</code>.</td><td>Without this flag, Wdio1 never starts.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>5.4 Six Telegram escalations</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>#</th><th>Trigger</th><th>What you should see</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Blocker on Dev agent</td><td>Telegram ping. Pod waits. Dev1 does not keep looping alone.</td></tr>
-          <tr><td>2</td><td>Testing needs human intervention</td><td>Tester1 stops and asks you. Example: a visual check only a person can confirm.</td></tr>
-          <tr><td>3</td><td>Unable to test because of env or data</td><td>Telegram ping with the missing environment or data. No fake pass.</td></tr>
-          <tr><td>4</td><td>Any loop hits max 3 retries</td><td>Alignment, Dev versus Senior, or testing loop stops after round 3 and pings you.</td></tr>
-          <tr><td>5</td><td>Requirement ticket incomplete or missing info</td><td>Senior1 stops before Dev starts and lists the gaps.</td></tr>
-          <tr><td>6</td><td>Analysis file ready and needs your approval</td><td>Telegram ping with the analysis location. Dev1 waits.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>5.5 Scrum Master role</h3>
-    <p>Sm1 is a separate role. It does not write product code and it does not join the Dev and Test loops.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Sm1 job</th><th>When it runs</th><th>What it produces</th></tr></thead>
-        <tbody>
-          <tr><td>Daily team health check</td><td>Scheduled every day for the real human team</td><td>Scans the board for blocker tickets per person, collects open impediments, and sends a short digest before standup.</td></tr>
-          <tr><td>Sprint retrospective trigger</td><td>Every Friday of week 2 of the sprint calendar</td><td>Turns retro board items into a structured page grouped as What is okay, What is not okay, and What we will do, with action items and owners.</td></tr>
-          <tr><td>On-demand SM request</td><td>When you ask Sm1 directly</td><td>Sprint task summary, carry-over list, retro draft, or stakeholder status update.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Sm1 uses its own short-lived worker when a scheduled or on-demand job starts. When Sm1 is idle, it uses zero tokens. Coding pods do not wait on Sm1.</p>
-
-    <h3>5.6 PR review webhooks</h3>
-    <p>Review1 handles pull request review. This is separate from a ticket pod, although <code>review-only</code> can also mean Senior1 final gate on a ticket.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Trigger</th><th>What starts Review1</th><th>What Review1 does</th></tr></thead>
-        <tbody>
-          <tr><td>GitHub assignment</td><td>A developer assigns the PR to you. Webhook or notification reaches the review agent. The workflow page names Ubuntu as the planned review host. Live Ubuntu is not joined yet, so Mac is the current host until Ubuntu joins.</td><td>Pulls the branch diff versus the target branch, writes MR analysis, and posts a review comment on the PR page.</td></tr>
-          <tr><td>Slack mention</td><td>A developer mentions you in Slack with a PR link, even if GitHub did not assign you.</td><td>Runs the same diff and regression review. Posts the MR analysis on the PR page and can reply in Slack.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Each PR review uses a short-lived isolated folder and a short-lived Review1 worker. Inactive review work uses zero tokens. The worker stops after the review comment or compare note is delivered. Review notes for a ticket still belong in the Jira MAIN folder when the work is tied to a ticket.</p>
-
-    <h3>5.7 Isolation and token saving</h3>
+<section id="phase1">
+  <h2 class="section-title">5. Phase 1: Ubuntu goes live <span class="tag tag-plan">Plan</span></h2>
+  <p>Ubuntu takes over the bot, pool client, workers, and repos. The JSON data is migrated to SQLite. The Mac uploads its events through the API.</p>
+  <div class="card">
+    <h4>Scope</h4>
     <ul>
-      <li>Each ticket gets its own pod, branch, artifact folder, and retry counters.</li>
-      <li>A role starts only when its step is current. After the subagent returns, that worker ends.</li>
-      <li>Shared files carry the ticket. The next role reads the analysis, PT, and git diff. It does not replay the whole previous chat.</li>
-      <li>Wdio1, Sm1, and Review1 stay off until their trigger or flag is present.</li>
-      <li>Four to five or more pods can run together because they do not share one chat history.</li>
+      <li>Ubuntu hosts the bot, pool client, workers, and repos.</li>
+      <li>Ubuntu clones both repos from GitHub with an SSH key.</li>
+      <li>JSON data is migrated to SQLite.</li>
+      <li>The Mac uploads events via API. Routing: default Ubuntu, @mac override, fallback to Mac when Ubuntu is off.</li>
+      <li>Failover test: turn Ubuntu off, the task goes to the Mac, turn Ubuntu on, and the pod state is preserved.</li>
     </ul>
-    <h3>5.8 AI workflow, 8 stages</h3>
-    <p>The generic eight-stage AI automation shape, mapped onto one ticket pod. Each stage shows what it means here and a concrete example.</p>
-    <div class="diagram-box" aria-label="Eight stage AI workflow diagram">
-      <svg viewBox="0 0 980 730" xmlns="http://www.w3.org/2000/svg" role="img">
-        <defs>
-          <marker id="ws-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#475569"/></marker>
-        </defs>
-        <rect width="980" height="730" fill="#0b1120"/>
-        <text x="24" y="26" fill="#94a3b8" font-size="13" font-weight="700">8-STAGE AI WORKFLOW · HOW THE TICKET POD MAPS TO THE GENERIC FLOW</text>
+  </div>
+  <div class="diagram-box">
+<pre class="mermaid">
+flowchart TD
+  subgraph MIG ["Migration steps"]
+    M1["Clone workstation and tasks repos on Ubuntu with SSH key"]
+    M2["Export JSON records and event logs from Mac"]
+    M3["Import into SQLite, event ID as unique key"]
+    M4["Compare row counts and checksums with JSON"]
+    M5{"Counts and checksums match"}
+    M6["Re-import affected files"]
+    M7["Switch dispatcher to SQLite"]
+    M8["Mac uploads events after last uploaded number"]
+    M9["Server skips duplicate event IDs"]
+    M10["Freeze JSON folder as read-only backup"]
+  end
 
-        <!-- Stage 1 -->
-        <rect x="70" y="50" width="560" height="62" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
-        <circle cx="40" cy="81" r="20" fill="#a855f7"/>
-        <text x="40" y="87" text-anchor="middle" fill="#0b1120" font-size="16" font-weight="700">1</text>
-        <text x="88" y="77" fill="#f1f5f9" font-size="14" font-weight="700">Business goal</text>
-        <text x="88" y="98" fill="#94a3b8" font-size="12">Each Jira ticket becomes a reviewed PR with less manual back-and-forth.</text>
-        <rect x="660" y="50" width="300" height="62" rx="10" fill="#0b1120" stroke="#334155" stroke-dasharray="4 3"/>
-        <text x="676" y="72" fill="#64748b" font-size="10" font-weight="700">EXAMPLE</text>
-        <text x="676" y="93" fill="#cbd5e1" font-size="12">Compare link in, PR out, you review</text>
-        <line x1="350" y1="112" x2="350" y2="134" stroke="#475569" stroke-width="2" marker-end="url(#ws-arr)"/>
+  M1 --> M2
+  M2 --> M3
+  M3 --> M4
+  M4 --> M5
+  M5 -->|"no"| M6
+  M6 --> M3
+  M5 -->|"yes"| M7
+  M7 --> M10
+  M10 --> M8
+  M8 --> M9
 
-        <!-- Stage 2 -->
-        <rect x="70" y="134" width="560" height="62" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <circle cx="40" cy="165" r="20" fill="#38bdf8"/>
-        <text x="40" y="171" text-anchor="middle" fill="#0b1120" font-size="16" font-weight="700">2</text>
-        <text x="88" y="161" fill="#f1f5f9" font-size="14" font-weight="700">Trigger</text>
-        <text x="88" y="182" fill="#94a3b8" font-size="12">A Telegram message starts one isolated pod with a ticket key and a mode.</text>
-        <rect x="660" y="134" width="300" height="62" rx="10" fill="#0b1120" stroke="#334155" stroke-dasharray="4 3"/>
-        <text x="676" y="156" fill="#64748b" font-size="10" font-weight="700">EXAMPLE</text>
-        <text x="676" y="177" fill="#cbd5e1" font-size="12">start VET-1111 full-flow</text>
-        <line x1="350" y1="196" x2="350" y2="218" stroke="#475569" stroke-width="2" marker-end="url(#ws-arr)"/>
+  subgraph RT ["Routing decision tree"]
+    RT1["Task arrives at router"]
+    RT2{"Explicit mention"}
+    RT3{"Ubuntu online by fresh heartbeat"}
+    RT4{"Mac online by fresh heartbeat"}
+    RT5["Run on Ubuntu with lease"]
+    RT6["Run on Mac with lease"]
+    RT7{"Explicit @ubuntu mention"}
+    RT8["Status pending host offline and notify"]
+  end
 
-        <!-- Stage 3 -->
-        <rect x="70" y="218" width="560" height="62" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-        <circle cx="40" cy="249" r="20" fill="#22c55e"/>
-        <text x="40" y="255" text-anchor="middle" fill="#0b1120" font-size="16" font-weight="700">3</text>
-        <text x="88" y="245" fill="#f1f5f9" font-size="14" font-weight="700">Collect data</text>
-        <text x="88" y="266" fill="#94a3b8" font-size="12">Dispatcher reads the ticket, its parent, the allow-list, and the folder rule.</text>
-        <rect x="660" y="218" width="300" height="62" rx="10" fill="#0b1120" stroke="#334155" stroke-dasharray="4 3"/>
-        <text x="676" y="240" fill="#64748b" font-size="10" font-weight="700">EXAMPLE</text>
-        <text x="676" y="261" fill="#cbd5e1" font-size="12">Parent Epic → MAIN = VET-1111</text>
-        <line x1="350" y1="280" x2="350" y2="302" stroke="#475569" stroke-width="2" marker-end="url(#ws-arr)"/>
+  RT1 --> RT2
+  RT2 -->|"@mac"| RT4
+  RT2 -->|"@ubuntu or no mention"| RT3
+  RT3 -->|"yes"| RT5
+  RT3 -->|"no"| RT7
+  RT7 -->|"yes"| RT8
+  RT7 -->|"no"| RT4
+  RT4 -->|"yes"| RT6
+  RT4 -->|"no"| RT8
 
-        <!-- Stage 4 -->
-        <rect x="70" y="302" width="560" height="62" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
-        <circle cx="40" cy="333" r="20" fill="#818cf8"/>
-        <text x="40" y="339" text-anchor="middle" fill="#0b1120" font-size="16" font-weight="700">4</text>
-        <text x="88" y="329" fill="#f1f5f9" font-size="14" font-weight="700">AI analysis</text>
-        <text x="88" y="350" fill="#94a3b8" font-size="12">Senior1 writes analysis.md, the PT outline, and a list of missing info.</text>
-        <rect x="660" y="302" width="300" height="62" rx="10" fill="#0b1120" stroke="#334155" stroke-dasharray="4 3"/>
-        <text x="676" y="324" fill="#64748b" font-size="10" font-weight="700">EXAMPLE</text>
-        <text x="676" y="345" fill="#cbd5e1" font-size="12">VET-1111-analysis.md in Jira store</text>
-        <line x1="350" y1="364" x2="350" y2="386" stroke="#475569" stroke-width="2" marker-end="url(#ws-arr)"/>
+  subgraph FO ["Failover test"]
+    F1["Turn Ubuntu off"]
+    F2["Send test task from Telegram"]
+    F3{"Task routed to Mac"}
+    F4["Task completes on Mac and pushes tasks repo"]
+    F5["Turn Ubuntu on"]
+    F6{"Pod state on Ubuntu matches Mac"}
+    F7["Failover test passed"]
+    F8["Failover test failed, fix and retest"]
+  end
 
-        <!-- Stage 5 -->
-        <rect x="70" y="386" width="560" height="62" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-        <circle cx="40" cy="417" r="20" fill="#f59e0b"/>
-        <text x="40" y="423" text-anchor="middle" fill="#0b1120" font-size="16" font-weight="700">5</text>
-        <text x="88" y="413" fill="#f1f5f9" font-size="14" font-weight="700">Decision</text>
-        <text x="88" y="434" fill="#94a3b8" font-size="12">Confidence gate: is the ticket complete, and do all six escalation checks pass?</text>
-        <rect x="660" y="386" width="300" height="62" rx="10" fill="#0b1120" stroke="#334155" stroke-dasharray="4 3"/>
-        <text x="676" y="408" fill="#64748b" font-size="10" font-weight="700">EXAMPLE</text>
-        <text x="676" y="429" fill="#cbd5e1" font-size="12">Gap → Telegram ping · complete → Dev1</text>
-        <line x1="350" y1="448" x2="350" y2="470" stroke="#475569" stroke-width="2" marker-end="url(#ws-arr)"/>
+  F1 --> F2
+  F2 --> F3
+  F3 -->|"yes"| F4
+  F3 -->|"no"| F8
+  F4 --> F5
+  F5 --> F6
+  F6 -->|"yes"| F7
+  F6 -->|"no"| F8
+  M9 -.-> RT1
+</pre>
+  </div>
+  <h3>Exit criteria</h3>
+  <ul>
+    <li>Ubuntu runs the bot, pool client, and workers, and clones both repos over SSH.</li>
+    <li>JSON data is migrated to SQLite with matching row counts and checksums.</li>
+    <li>Routing is tested: default Ubuntu, @mac override, and fallback to Mac when Ubuntu is off.</li>
+    <li>The failover test passes and pod state is preserved after Ubuntu comes back.</li>
+    <li>Mac event upload skips duplicate event IDs.</li>
+  </ul>
+</section>
 
-        <!-- Stage 6 -->
-        <rect x="70" y="470" width="560" height="62" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-        <circle cx="40" cy="501" r="20" fill="#34d399"/>
-        <text x="40" y="507" text-anchor="middle" fill="#0b1120" font-size="16" font-weight="700">6</text>
-        <text x="88" y="497" fill="#f1f5f9" font-size="14" font-weight="700">Automation</text>
-        <text x="88" y="518" fill="#94a3b8" font-size="12">Dev1 codes on a feature branch. Tester1 runs dummy unit tests and Chrome checks.</text>
-        <rect x="660" y="470" width="300" height="62" rx="10" fill="#0b1120" stroke="#334155" stroke-dasharray="4 3"/>
-        <text x="676" y="492" fill="#64748b" font-size="10" font-weight="700">EXAMPLE</text>
-        <text x="676" y="513" fill="#cbd5e1" font-size="12">Max 3 retries per loop</text>
-        <line x1="350" y1="532" x2="350" y2="554" stroke="#475569" stroke-width="2" marker-end="url(#ws-arr)"/>
-
-        <!-- Stage 7 -->
-        <rect x="70" y="554" width="560" height="62" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
-        <circle cx="40" cy="585" r="20" fill="#fb7185"/>
-        <text x="40" y="591" text-anchor="middle" fill="#0b1120" font-size="16" font-weight="700">7</text>
-        <text x="88" y="581" fill="#f1f5f9" font-size="14" font-weight="700">Notification</text>
-        <text x="88" y="602" fill="#94a3b8" font-size="12">Telegram sends the compare/development...branch link. You open the PR yourself.</text>
-        <rect x="660" y="554" width="300" height="62" rx="10" fill="#0b1120" stroke="#334155" stroke-dasharray="4 3"/>
-        <text x="676" y="576" fill="#64748b" font-size="10" font-weight="700">EXAMPLE</text>
-        <text x="676" y="597" fill="#cbd5e1" font-size="12">Compare link sent to Telegram</text>
-        <line x1="350" y1="616" x2="350" y2="638" stroke="#475569" stroke-width="2" marker-end="url(#ws-arr)"/>
-
-        <!-- Stage 8 -->
-        <rect x="70" y="638" width="560" height="62" rx="10" fill="#1e293b" stroke="#c084fc" stroke-width="2"/>
-        <circle cx="40" cy="669" r="20" fill="#c084fc"/>
-        <text x="40" y="675" text-anchor="middle" fill="#0b1120" font-size="16" font-weight="700">8</text>
-        <text x="88" y="665" fill="#f1f5f9" font-size="14" font-weight="700">Optimization</text>
-        <text x="88" y="686" fill="#94a3b8" font-size="12">Log retries, escalations, and tokens per subtask. Tune prompts and thresholds.</text>
-        <rect x="660" y="638" width="300" height="62" rx="10" fill="#0b1120" stroke="#334155" stroke-dasharray="4 3"/>
-        <text x="676" y="660" fill="#64748b" font-size="10" font-weight="700">EXAMPLE</text>
-        <text x="676" y="681" fill="#cbd5e1" font-size="12">Round-3 failures → refine PT template</text>
-      </svg>
-    </div>
-    <p class="diagram-caption">Stages 1 to 3 gather context, 4 and 5 decide, 6 and 7 act and report, and 8 feeds results back into the next ticket.</p>
-
-    <h3>5.9 Human-in-the-loop confidence gate</h3>
-    <p>The AI does the work, but a gate decides whether it may act alone. In this system, "confidence at or above threshold" means the ticket is complete and the analysis is clear. Anything below the threshold goes to you on Telegram, and your reply feeds back into the next attempt.</p>
-    <div class="diagram-box" aria-label="Human in the loop gate diagram">
-      <svg viewBox="0 0 980 480" xmlns="http://www.w3.org/2000/svg" role="img">
-        <defs>
-          <marker id="hitl-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
-          <marker id="hitl-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#f59e0b"/></marker>
-        </defs>
-        <rect width="980" height="480" fill="#0b1120"/>
-        <text x="24" y="26" fill="#94a3b8" font-size="13" font-weight="700">HUMAN-IN-THE-LOOP · CONFIDENCE GATE WITH FEEDBACK LOOP</text>
-
-        <!-- Top row -->
-        <rect x="40" y="62" width="150" height="56" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-        <text x="56" y="86" fill="#e2e8f0" font-size="13" font-weight="700">Trigger event</text>
-        <text x="56" y="104" fill="#94a3b8" font-size="11">Telegram ticket start</text>
-        <rect x="230" y="62" width="170" height="56" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
-        <text x="246" y="86" fill="#c7d2fe" font-size="13" font-weight="700">AI task</text>
-        <text x="246" y="104" fill="#94a3b8" font-size="11">Senior1 analysis</text>
-        <polygon points="520,50 600,90 520,130 440,90" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-        <text x="520" y="86" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">Confidence</text>
-        <text x="520" y="104" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">≥ threshold?</text>
-        <rect x="640" y="62" width="190" height="56" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-        <text x="656" y="86" fill="#86efac" font-size="13" font-weight="700">Automated action</text>
-        <text x="656" y="104" fill="#94a3b8" font-size="11">Dev1 and Tester1 subagents</text>
-
-        <!-- Bottom row -->
-        <rect x="460" y="200" width="160" height="56" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="2"/>
-        <text x="476" y="224" fill="#fda4af" font-size="13" font-weight="700">Human review</text>
-        <text x="476" y="242" fill="#94a3b8" font-size="11">Telegram approval</text>
-        <rect x="660" y="200" width="170" height="56" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <text x="676" y="224" fill="#7dd3fc" font-size="13" font-weight="700">Record update</text>
-        <text x="676" y="242" fill="#94a3b8" font-size="11">Jira store + pod state</text>
-
-        <!-- Forward arrows -->
-        <line x1="190" y1="90" x2="230" y2="90" stroke="#38bdf8" stroke-width="2" marker-end="url(#hitl-arr)"/>
-        <line x1="400" y1="90" x2="440" y2="90" stroke="#38bdf8" stroke-width="2" marker-end="url(#hitl-arr)"/>
-        <line x1="600" y1="90" x2="640" y2="90" stroke="#38bdf8" stroke-width="2" marker-end="url(#hitl-arr)"/>
-        <text x="610" y="82" fill="#86efac" font-size="11" font-weight="700">Yes</text>
-        <line x1="520" y1="130" x2="520" y2="200" stroke="#38bdf8" stroke-width="2" marker-end="url(#hitl-arr)"/>
-        <text x="528" y="170" fill="#fda4af" font-size="11" font-weight="700">No</text>
-        <line x1="735" y1="118" x2="735" y2="200" stroke="#38bdf8" stroke-width="2" marker-end="url(#hitl-arr)"/>
-        <line x1="620" y1="228" x2="660" y2="228" stroke="#38bdf8" stroke-width="2" marker-end="url(#hitl-arr)"/>
-
-        <!-- Feedback loop back to the AI task -->
-        <path d="M745 256 V320 H315 V118" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#hitl-loop)"/>
-        <text x="330" y="340" fill="#fcd34d" font-size="11" font-weight="700">Feedback loop: retry up to 3, then escalate</text>
-
-        <!-- Notes -->
-        <rect x="40" y="372" width="280" height="86" rx="10" fill="#111827" stroke="#34d399"/>
-        <text x="56" y="396" fill="#86efac" font-size="13" font-weight="700">Threshold</text>
-        <text x="56" y="418" fill="#94a3b8" font-size="11">Ticket complete and analysis clear.</text>
-        <text x="56" y="436" fill="#94a3b8" font-size="11">Gate passes when all 6 escalation checks clear.</text>
-        <rect x="350" y="372" width="280" height="86" rx="10" fill="#111827" stroke="#38bdf8"/>
-        <text x="366" y="396" fill="#7dd3fc" font-size="13" font-weight="700">Automated action</text>
-        <text x="366" y="418" fill="#94a3b8" font-size="11">Dev1 implements, Tester1 tests.</text>
-        <text x="366" y="436" fill="#94a3b8" font-size="11">Runs only when the gate says yes.</text>
-        <rect x="660" y="372" width="280" height="86" rx="10" fill="#111827" stroke="#fb7185"/>
-        <text x="676" y="396" fill="#fda4af" font-size="13" font-weight="700">Human review</text>
-        <text x="676" y="418" fill="#94a3b8" font-size="11">You approve the analysis or send missing info.</text>
-        <text x="676" y="436" fill="#94a3b8" font-size="11">The pod waits here until you reply.</text>
-      </svg>
-    </div>
-    <p class="diagram-caption">Yes goes straight to automation. No goes to you. Every path ends in a recorded update, and the feedback loop returns to the AI task, capped at 3 retries.</p>
-  </section>
-
-  <section id="roles">
-    <h2 class="section-title">6. Roles and subagents</h2>
-    <p>A role is a named identity in the pool. A subagent is the short-lived worker that role starts for one task. Live disk has only Dev1. The other role files are planned.</p>
-    <div class="diagram-box" aria-label="Role and subagent spawn diagram">
-      <svg viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg" role="img">
-        <defs>
-          <marker id="role-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
-        </defs>
-        <rect width="980" height="520" fill="#0b1120"/>
-        <text x="24" y="28" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">ONE POD · ROLE SPAWNS A SHORT-LIVED WORKER · THEN STOPS</text>
-        <rect x="24" y="52" width="200" height="80" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <text x="44" y="86" fill="#7dd3fc" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Pod VET-1111</text>
-        <text x="44" y="108" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">current step only</text>
-        <line x1="224" y1="92" x2="274" y2="92" stroke="#38bdf8" stroke-width="2" marker-end="url(#role-arr)"/>
-        <rect x="276" y="52" width="200" height="80" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
-        <text x="296" y="86" fill="#c7d2fe" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Active role</text>
-        <text x="296" y="108" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">example: Senior1</text>
-        <line x1="476" y1="92" x2="526" y2="92" stroke="#38bdf8" stroke-width="2" marker-end="url(#role-arr)"/>
-        <rect x="528" y="52" width="200" height="80" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-        <text x="548" y="86" fill="#86efac" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Subagent worker</text>
-        <text x="548" y="108" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">one subtask, then exit</text>
-        <line x1="728" y1="92" x2="778" y2="92" stroke="#38bdf8" stroke-width="2" marker-end="url(#role-arr)"/>
-        <rect x="780" y="52" width="176" height="80" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-        <text x="800" y="86" fill="#cbd5e1" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Worker gone</text>
-        <text x="800" y="108" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">0 tokens while idle</text>
-
-        <rect x="24" y="170" width="300" height="150" rx="12" fill="#111827" stroke="#818cf8" stroke-width="2"/>
-        <text x="44" y="200" fill="#c7d2fe" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Senior1</text>
-        <text x="44" y="226" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">analyze, clarify, code-review</text>
-        <text x="44" y="248" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">final-gate</text>
-        <text x="44" y="278" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">planned role file</text>
-        <text x="44" y="300" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">not on live disk yet</text>
-
-        <rect x="340" y="170" width="300" height="150" rx="12" fill="#111827" stroke="#34d399" stroke-width="2"/>
-        <text x="360" y="200" fill="#86efac" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Dev1</text>
-        <text x="360" y="226" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">implement, generate-pt</text>
-        <text x="360" y="248" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">live role is still coding</text>
-        <text x="360" y="278" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">only live agent JSON today</text>
-        <text x="360" y="300" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">target role name: dev</text>
-
-        <rect x="656" y="170" width="300" height="150" rx="12" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
-        <text x="676" y="200" fill="#fde68a" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Tester1</text>
-        <text x="676" y="226" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">unit dummy + Chrome</text>
-        <text x="676" y="248" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">test-feedback</text>
-        <text x="676" y="278" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">planned role file</text>
-        <text x="676" y="300" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">default QA, no WDIO</text>
-
-        <rect x="24" y="340" width="300" height="150" rx="12" fill="#111827" stroke="#c084fc" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="44" y="370" fill="#d8b4fe" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Wdio1 optional</text>
-        <text x="44" y="396" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">off unless +wdio</text>
-        <text x="44" y="418" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">gen-wdio-spec</text>
-        <text x="44" y="448" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">planned, idle by default</text>
-
-        <rect x="340" y="340" width="300" height="150" rx="12" fill="#111827" stroke="#fb7185" stroke-width="2"/>
-        <text x="360" y="370" fill="#fda4af" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Sm1</text>
-        <text x="360" y="396" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">health, retro, summaries</text>
-        <text x="360" y="418" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">isolated from coding</text>
-        <text x="360" y="448" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">planned role file</text>
-
-        <rect x="656" y="340" width="300" height="150" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
-        <text x="676" y="370" fill="#7dd3fc" font-size="14" font-weight="700" font-family="IBM Plex Sans, sans-serif">Review1</text>
-        <text x="676" y="396" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">PR webhook review</text>
-        <text x="676" y="418" fill="#cbd5e1" font-size="12" font-family="IBM Plex Sans, sans-serif">GitHub assign or Slack</text>
-        <text x="676" y="448" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">planned role file</text>
-      </svg>
-    </div>
-    <p class="diagram-caption">The top row is the spawn rule. The lower cards are the six roles. Only Dev1 exists in live config today.</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Role</th><th>Live today?</th><th>Main tasks</th><th>Must stay isolated from</th></tr></thead>
-        <tbody>
-          <tr><td>Senior1</td><td><span class="tag tag-plan">Planned</span></td><td>Ticket intake, analysis, alignment owner, code review versus master, final gate.</td><td>Does not implement product code in the normal flow.</td></tr>
-          <tr><td>Dev1</td><td><span class="tag tag-now">Live as coding</span></td><td>Implement on a feature branch, write PT, fix bugs returned by Tester1 or Senior1.</td><td>Does not approve its own final gate.</td></tr>
-          <tr><td>Tester1</td><td><span class="tag tag-plan">Planned</span></td><td>Alignment feedback, unit tests with dummy data, Chrome checks, bug reports.</td><td>Does not rewrite product code.</td></tr>
-          <tr><td>Wdio1</td><td><span class="tag tag-plan">Planned, off</span></td><td>Generate WebdriverIO specs from PT when <code>+wdio</code> is set.</td><td>Stays off in the default QA path.</td></tr>
-          <tr><td>Sm1</td><td><span class="tag tag-plan">Planned</span></td><td>Daily blockers, retro draft, sprint summaries.</td><td>Coding and test pipeline.</td></tr>
-          <tr><td>Review1</td><td><span class="tag tag-plan">Planned</span></td><td>PR diff review from GitHub assignment or Slack mention.</td><td>Ticket implement loop, unless a review finding is handed back as a new ticket job.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>Why short-lived workers matter</h3>
+<section id="phase2">
+  <h2 class="section-title">6. Phase 2: AIManage over Tailscale <span class="tag tag-plan">Plan</span></h2>
+  <p>The AIManage web app runs on Ubuntu and is reachable only through Tailscale. It shows live updates, and every control is also available in Telegram.</p>
+  <div class="card">
+    <h4>Scope</h4>
     <ul>
-      <li>A long chat for every role would keep paying tokens even when that role is waiting.</li>
-      <li>A short worker reads the current shared files, finishes one subtask, writes the result, and exits.</li>
-      <li>The next role starts only when the pod step changes.</li>
-      <li>If a role is inactive, it consumes zero tokens.</li>
+      <li>AIManage web app on Ubuntu, reachable only through Tailscale.</li>
+      <li>Login, task list with status filters, create task form, and task detail timeline.</li>
+      <li>Reply box for AI questions. Live updates via Server-Sent Events.</li>
+      <li>Telegram and web notifications synced both ways.</li>
+      <li>Pause and cancel in both channels. Shutdown with a typed confirmation phrase in both channels.</li>
+      <li>Audit log for every control action.</li>
     </ul>
-  </section>
+  </div>
+  <div class="diagram-box">
+<pre class="mermaid">
+flowchart TD
+  PH["Phone or laptop on Tailscale"]
+  AM["AIManage web app on Ubuntu"]
+  LOG{"Login succeeds"}
+  LR["Deny and write audit log"]
+  LIST["Task list with status filters"]
+  ACT{"Action chosen"}
+  CRT["Create task form submitted to API"]
+  DET["Task detail timeline"]
+  ANS["Reply box: answer AI question"]
+  CTL["Pause or cancel request to dispatcher"]
+  SHT["Show shutdown phrase and random code"]
+  API["API writes to SQLite"]
+  DB[("SQLite database on Ubuntu")]
+  EVT["New numbered event"]
+  SSE["Server-Sent Events push to open pages"]
+  TGN["Telegram notification"]
+  TGI["Telegram command from you"]
+  SQ{"Phrase matches code within 2 minutes"}
+  SQW["Reject and write audit log"]
+  SPA["Pause running tasks and save state"]
+  OFF(["Power off Ubuntu"])
+  AUD["Audit log entry"]
 
-  <section id="lifecycle">
-    <h2 class="section-title">7. Lifecycle</h2>
-    <p>This section follows one system from empty laptop to finished PR. Ticket pipeline steps are in section 5. Here the clock is setup and daily use.</p>
-    <div class="diagram-box" aria-label="Lifecycle timeline diagram">
-      <svg viewBox="0 0 980 280" xmlns="http://www.w3.org/2000/svg" role="img">
-        <defs>
-          <marker id="life-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#38bdf8"/></marker>
-        </defs>
-        <rect width="980" height="280" fill="#0b1120"/>
-        <text x="24" y="28" fill="#94a3b8" font-size="13" font-weight="700" font-family="IBM Plex Sans, sans-serif">LIFECYCLE · BEFORE SETUP TO OUTCOME</text>
-        <rect x="20" y="70" width="140" height="90" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-        <text x="36" y="108" fill="#cbd5e1" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">1. Before setup</text>
-        <text x="36" y="130" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">tools on disk</text>
-        <line x1="160" y1="115" x2="178" y2="115" stroke="#38bdf8" stroke-width="2" marker-end="url(#life-arr)"/>
-        <rect x="180" y="70" width="140" height="90" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-        <text x="196" y="108" fill="#fcd34d" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">2. During setup</text>
-        <text x="196" y="130" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">Mac then Ubuntu</text>
-        <line x1="320" y1="115" x2="338" y2="115" stroke="#38bdf8" stroke-width="2" marker-end="url(#life-arr)"/>
-        <rect x="340" y="70" width="140" height="90" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <text x="356" y="108" fill="#7dd3fc" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">3. After setup</text>
-        <text x="356" y="130" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">pool heartbeat</text>
-        <line x1="480" y1="115" x2="498" y2="115" stroke="#38bdf8" stroke-width="2" marker-end="url(#life-arr)"/>
-        <rect x="500" y="70" width="140" height="90" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
-        <text x="516" y="108" fill="#d8b4fe" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">4. When using</text>
-        <text x="516" y="130" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">Telegram ticket</text>
-        <line x1="640" y1="115" x2="658" y2="115" stroke="#38bdf8" stroke-width="2" marker-end="url(#life-arr)"/>
-        <rect x="660" y="70" width="140" height="90" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
-        <text x="676" y="108" fill="#86efac" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">5. AI work</text>
-        <text x="676" y="130" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">pod + subagents</text>
-        <line x1="800" y1="115" x2="818" y2="115" stroke="#38bdf8" stroke-width="2" marker-end="url(#life-arr)"/>
-        <rect x="820" y="70" width="140" height="90" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
-        <text x="836" y="108" fill="#86efac" font-size="12" font-weight="700" font-family="IBM Plex Sans, sans-serif">6. Outcome</text>
-        <text x="836" y="130" fill="#94a3b8" font-size="11" font-family="IBM Plex Sans, sans-serif">compare + your PR</text>
-        <text x="24" y="200" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">Live today: Mac dispatcher and pool client exist. Only Dev1 is registered. Ubuntu setup has not finished.</text>
-        <text x="24" y="226" fill="#94a3b8" font-size="12" font-family="IBM Plex Sans, sans-serif">Target: same timeline, then ticket pods with Senior1, Dev1, Tester1, and optional roles.</text>
-        <text x="24" y="252" fill="#64748b" font-size="12" font-family="IBM Plex Sans, sans-serif">Setup checklist: multi-agent-ai-flow.html. Interactive ticket switches: section 5.0 on this page.</text>
-      </svg>
-    </div>
+  PH --> AM
+  AM --> LOG
+  LOG -->|"no"| LR
+  LOG -->|"yes"| LIST
+  LIST --> ACT
+  ACT -->|"create task"| CRT
+  ACT -->|"open task"| DET
+  ACT -->|"pause or cancel"| CTL
+  ACT -->|"shutdown"| SHT
+  DET --> ANS
+  CRT --> API
+  ANS --> API
+  CTL --> API
+  API --> DB
+  DB --> EVT
+  EVT --> SSE
+  EVT --> TGN
+  TGI --> API
+  SHT --> SQ
+  SQ -->|"no or expired"| SQW
+  SQ -->|"yes"| SPA
+  SPA --> OFF
+  LR --> AUD
+  SQW --> AUD
+  SPA --> AUD
+  API --> AUD
+</pre>
+  </div>
+  <h3>Exit criteria</h3>
+  <ul>
+    <li>A device outside Tailscale cannot reach AIManage.</li>
+    <li>Login works, and the task list filters by status.</li>
+    <li>A task created on the web appears in Telegram, and a Telegram command shows up on the web page.</li>
+    <li>Answering an AI question from the reply box resumes the task.</li>
+    <li>Shutdown with a wrong or expired phrase is rejected and logged in both channels.</li>
+  </ul>
+</section>
 
-    <h3>7.1 Before setup</h3>
-    <div class="card">
-      <p>The Mac already had Node, git, GitHub CLI, and Cursor. The earlier scan also noted Homebrew and Claude Code. Missing pieces at that time were Tailscale, the workstation folder, pool processes, and a Telegram bot. Ubuntu was a later second host.</p>
-      <p>You decide ticket artifact rules before any AI writes analysis: Jira store path, MAIN folder rules, and “human opens PR”. Docker and n8n stay out of the first install.</p>
-    </div>
+<section id="phase3">
+  <h2 class="section-title">7. Phase 3: remote access with Cloudflare <span class="tag tag-opt">Optional</span></h2>
+  <p>Cloudflare Tunnel lets you reach AIManage from anywhere without opening a port on your router. Cloudflare Access puts a login in front of every route.</p>
+  <div class="card">
+    <h4>Scope</h4>
+    <ul>
+      <li>Cloudflare Tunnel runs from Ubuntu to AIManage (outbound connection only).</li>
+      <li>Cloudflare Access login (email code or SSO) in front of every route, including shutdown.</li>
+      <li>Needs a domain managed by Cloudflare. The domain has a yearly cost. Tunnel and basic Access are on the Zero Trust free plan. Check current limits before setup.</li>
+      <li>Tailscale stays as the admin fallback.</li>
+    </ul>
+  </div>
+  <div class="diagram-box">
+<pre class="mermaid">
+flowchart TD
+  PHN["Phone anywhere"]
+  DOM["Domain managed by Cloudflare"]
+  CFE["Cloudflare edge"]
+  CAQ{"Cloudflare Access login by email code or SSO"}
+  CDN["Blocked and logged"]
+  TUN{"Tunnel connected from Ubuntu"}
+  TERR["Show error and use Tailscale fallback"]
+  AMU["AIManage on Ubuntu"]
+  RTE{"Route is shutdown"}
+  SCHK["Access policy checked again and phrase required"]
+  APP["Normal app routes: tasks, timeline, reply box"]
+  ADM["Admin fallback over Tailscale"]
+  OUT(["Power off only after phrase check"])
+  AUDL["Access and tunnel events written to audit log"]
 
-    <h3>7.2 During setup</h3>
-    <div class="card">
-      <p>Follow <a href="multi-agent-ai-flow.html">multi-agent-ai-flow.html</a>. Mac steps 1 to 7 confirm the pool is up, create the six role files, add the pod runner and Jira artifact path, teach ticket commands, then dry run analyze-only, full-flow, and optional <code>+wdio</code>. Ubuntu steps 8 to 13 join the second host. Human steps wait for your confirmation, such as pool health, command help, and dry-run results.</p>
-      <p>Live progress: Mac dispatcher and pool client now exist. Dry-run jobs have completed with Cursor Agent. Ubuntu has not joined. Role files beyond Dev1 are still planned. The old first-install steps for Tailscale, workstation folder, bot, and dispatcher are already done on this Mac.</p>
-    </div>
+  DOM --> CFE
+  PHN --> CFE
+  CFE --> CAQ
+  CAQ -->|"deny"| CDN
+  CAQ -->|"pass"| TUN
+  TUN -->|"no"| TERR
+  TUN -->|"yes"| AMU
+  AMU --> RTE
+  RTE -->|"yes"| SCHK
+  RTE -->|"no"| APP
+  SCHK --> OUT
+  ADM --> AMU
+  CDN --> AUDL
+  TERR --> AUDL
+  APP --> AUDL
+  SCHK --> AUDL
+</pre>
+  </div>
+  <h3>Exit criteria</h3>
+  <ul>
+    <li>The tunnel connects from Ubuntu and no inbound port is open on the router.</li>
+    <li>Cloudflare Access covers every route, including the shutdown route.</li>
+    <li>A login from an email that is not on the allow-list is denied and logged.</li>
+    <li>Tailscale still reaches AIManage as the admin fallback.</li>
+  </ul>
+</section>
 
-    <h3>7.3 After setup</h3>
-    <div class="card">
-      <p>After boot you run <code>workstation-up</code>. The script checks Tailscale, starts the dispatcher if needed, starts the pool client, and prints Dev1 heartbeat. <code>/status</code> in Telegram should list agents, hosts, and priority. Registry should show Mac alive. Ubuntu stays marked down until that laptop joins.</p>
-      <p>Target after-setup also loads Senior1, Tester1, and the other role files, and keeps pod state ready for the next ticket.</p>
-    </div>
+<section id="open-items">
+  <h2 class="section-title">8. Open items</h2>
+  <div class="callout info">
+    <ul>
+      <li>Headscale is optional. It is a self-hosted replacement for Tailscale's coordination server. The plan works with Tailscale as is.</li>
+      <li>Wake-on-LAN for Ubuntu is optional. Without it, Ubuntu must be powered on by hand.</li>
+      <li>Repo growth policy: set a size limit for attachments and decide how old tasks are archived.</li>
+      <li>Confirm that both GitHub repos are private.</li>
+      <li>Confirm company policy for ticket data before it is stored on Ubuntu and in GitHub.</li>
+    </ul>
+  </div>
+</section>
 
-    <h3>7.4 When using</h3>
-    <div class="card">
-      <p>You send a Telegram message with a ticket key and a mode. You approve analysis when Senior1 pings. You answer escalations. You open the PR from the compare link. You do not need to keep Cursor chat open for every role if the pool is running.</p>
-      <p>Live today you can still send <code>Dev1, …</code> or an unnamed coding task. That is the current pool, not the full pod pipeline.</p>
-    </div>
-
-    <h3>7.5 During AI work</h3>
-    <div class="card">
-      <p>The pod starts one role at a time. That role spawns a short-lived worker. The worker reads the Jira ticket or shared files, writes analysis, code, PT, or test notes, then stops. Retry counters live on the pod. After 3 failed loops, Telegram asks you. Wdio1, Sm1, and Review1 start only for their own triggers.</p>
-      <p>Runtime job files stay in <code>~/ai-workstation</code>. Analysis and PT go to the Jira store. This split keeps dispatcher logs separate from ticket write-ups.</p>
-    </div>
-
-    <h3>7.6 Outcome</h3>
-    <div class="card">
-      <p>A normal full-flow outcome is: analysis approved, code reviewed versus master, default QA passed, Senior final gate passed, Telegram compare link delivered, you open the PR. A blocked outcome is one of the six escalations, with the pod waiting. Idle roles stop. The next ticket can open a new isolated pod.</p>
-    </div>
-  </section>
-
-  <section id="mac-install">
-    <h2 class="section-title">8. Mac install</h2>
-    <div class="callout ok">
-      <strong>Strategy:</strong> keep the current Mac environment. Do not move Cursor into Docker. Install missing pool pieces only. Interactive checklist: <a href="multi-agent-ai-flow.html">setup flow</a>.
-    </div>
-    <div class="card">
-      <p><strong>Live Mac snapshot:</strong> dispatcher and pool client exist under <code>~/ai-workstation</code>. Dev1 is registered on <code>macbook-air</code> with role <code>coding</code>. Cursor Agent is the runner. Ubuntu is not joined. Tailscale is warned as optional for Mac-only work and needed later for multi-host.</p>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Step</th><th>Action</th><th>Live status</th><th>Docker?</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Keep Mac on AC for long runs. Note sleep policy. Optional <code>caffeinate</code> later.</td><td>Human prep</td><td>No</td></tr>
-          <tr><td>2</td><td>Install Tailscale and note the private IP. This is mesh prep, not Telegram, and not the registry.</td><td>Needed before Ubuntu join</td><td>No</td></tr>
-          <tr><td>3</td><td>Create <code>~/ai-workstation</code>, settings, and Dev1 JSON.</td><td><span class="tag tag-yes">Done</span> Dev1 role still <code>coding</code></td><td>No</td></tr>
-          <tr><td>4</td><td>Create the Telegram bot. Copy <code>.env.example</code> to <code>.env</code>. Start the dispatcher.</td><td><span class="tag tag-yes">Done</span></td><td>No</td></tr>
-          <tr><td>5</td><td>Start pool client with <code>workstation-up</code>.</td><td><span class="tag tag-yes">Done</span></td><td>No</td></tr>
-          <tr><td>6</td><td>Confirm Cursor Agent login and MCP for Jira and git. Add Chrome for later Tester1 checks.</td><td>Dev1 Cursor Agent has completed live jobs</td><td>No</td></tr>
-          <tr><td>7</td><td>Dry run Telegram to Dev1, then restart with <code>workstation-up</code>.</td><td>Jobs and replies exist in logs</td><td>No</td></tr>
-          <tr><td>8</td><td>Follow the new setup flow: confirm pool, add role JSON, pod runner, ticket commands, analyze-only, full-flow, optional <code>+wdio</code>. Store analysis in the Jira artifact folder.</td><td><span class="tag tag-plan">Planned next</span></td><td>No</td></tr>
-          <tr><td>9</td><td>Optional later: Docker and Redis for a shared multi-host queue.</td><td>Not installed for v1</td><td>Optional</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p><code>workstation-up</code> today: Tailscale check, start dispatcher, start pool client, print Dev1 heartbeat and Mac alive. <code>workstation-down</code> stops those processes.</p>
-    <pre>~/ai-workstation/bin/workstation-up
-~/ai-workstation/bin/workstation-down</pre>
-  </section>
-
-  <section id="ubuntu-install">
-    <h2 class="section-title">9. Ubuntu install</h2>
-    <div class="callout">
-      <strong>Honest live state:</strong> Ubuntu has not joined. Registry host <code>ubuntu-mini</code> is marked not alive, with a null heartbeat and the note “not joined yet”. Until it joins, named Dev1 jobs and unnamed jobs both land on the Mac.
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>OS</th><th>Pros</th><th>Cons</th><th>Verdict</th></tr></thead>
-        <tbody>
-          <tr><td>Ubuntu 24.04 LTS Desktop</td><td>Lighter always-on host, apt, Tailscale, later NAS mounts, Cursor on Linux</td><td>Some Linux practice needed</td><td><strong>Preferred</strong></td></tr>
-          <tr><td>Windows 10/11 + WSL2</td><td>Familiar desktop</td><td>Heavier sleep and update cycle, extra WSL layer</td><td>Only if you must</td></tr>
-          <tr><td>Ubuntu Server only</td><td>Lightest</td><td>Harder Cursor GUI debug</td><td>Skip for this laptop</td></tr>
-          <tr><td>TrueNAS as AI host</td><td>Good NAS</td><td>Wrong OS for Cursor agents</td><td>Keep NAS separate later</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Ubuntu keeps later SMB or NFS client install simple. Do not turn the AI laptop into the NAS appliance.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Software</th><th>Purpose</th><th>Required</th></tr></thead>
-        <tbody>
-          <tr><td>Ubuntu 24.04 LTS Desktop</td><td>Host OS</td><td>Yes</td></tr>
-          <tr><td>Cursor</td><td>Manual check and agent runner</td><td>Yes</td></tr>
-          <tr><td>Tailscale</td><td>Join the private mesh with the Mac</td><td>Yes for join</td></tr>
-          <tr><td>Node.js 20+ and npm</td><td>Pool client</td><td>Yes</td></tr>
-          <tr><td>Git and gh</td><td>Same as Mac</td><td>Yes</td></tr>
-          <tr><td>Chrome</td><td>Tester1 default UI checks</td><td>Yes for QA host</td></tr>
-          <tr><td>WebdriverIO</td><td>Optional <code>+wdio</code> role</td><td>Only if this host runs Wdio1</td></tr>
-          <tr><td><code>~/ai-workstation</code></td><td>Same runtime layout as Mac, without moving the dispatcher unless you later choose to</td><td>Yes</td></tr>
-          <tr><td>Docker</td><td>Optional Redis later</td><td>No for v1</td></tr>
-          <tr><td>n8n</td><td>Optional GUI</td><td>No</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>Join flow after the Mac dispatcher exists</h3>
-    <ol>
-      <li>Install Ubuntu Desktop, Cursor, Tailscale, Node, git, gh, and Chrome.</li>
-      <li>Copy or create <code>~/ai-workstation</code>. Set host id <code>ubuntu-mini</code>.</li>
-      <li>Register the roles this host will own. Do not run a second dispatcher unless you later move the control plane.</li>
-      <li>Run <code>workstation-up</code> so heartbeats appear in the Mac registry.</li>
-      <li>Confirm unnamed priority can prefer Ubuntu when that host is alive.</li>
-      <li>Power off Ubuntu and confirm Mac failover for work that Mac can still run.</li>
-    </ol>
-    <p>Setup details for steps 8 to 13 are on <a href="multi-agent-ai-flow.html">multi-agent-ai-flow.html</a>. The interactive ticket modes are in section 5.0 on this page. The share list is on <a href="index.html">shared index</a>.</p>
-  </section>
-</main>
+</div>
 
 <footer class="page-footer">mohdizzudin@2026</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 <script>
-  const SIDEBAR_KEY = 'multi_agent_docs_sidebar_compact_v1';
-  function toggleCompact(force) {
-    const next = force !== undefined ? force : !document.body.classList.contains('sidebar-compact');
-    document.body.classList.toggle('sidebar-compact', next);
-    localStorage.setItem(SIDEBAR_KEY, next ? '1' : '0');
-    const btn = document.querySelector('.collapse-btn');
-    if (btn) btn.textContent = next ? '»' : '«';
-  }
-  if (localStorage.getItem(SIDEBAR_KEY) === '1' && window.innerWidth > 900) {
-    toggleCompact(true);
-  }
-  document.querySelectorAll('nav a.nav-item').forEach(a => {
-    a.addEventListener('click', () => document.body.classList.remove('sidebar-mobile-open'));
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "dark",
+    flowchart: { useMaxWidth: false, htmlLabels: true }
   });
+</script>
+<script>
+  // Zoom controls for each diagram. Runs only in this browser; nothing is sent anywhere.
+  (function () {
+    var STEP = 0.1, MIN = 0.3, MAX = 2.0;
+    document.querySelectorAll('.diagram-box').forEach(function (box, index) {
+      var diagram = box.querySelector('pre.mermaid');
+      if (!diagram) return;
+      var level = 1;
+      var bar = document.createElement('div');
+      bar.className = 'zoom-bar';
+      bar.innerHTML = '<button type="button" data-act="out" aria-label="Zoom out">−</button>' +
+        '<span class="zoom-level">100%</span>' +
+        '<button type="button" data-act="in" aria-label="Zoom in">+</button>' +
+        '<button type="button" data-act="reset">Reset</button>';
+      box.parentNode.insertBefore(bar, box);
+      var label = bar.querySelector('.zoom-level');
+      function apply() {
+        diagram.style.zoom = level;
+        label.textContent = Math.round(level * 100) + '%';
+      }
+      bar.addEventListener('click', function (event) {
+        var act = event.target.getAttribute('data-act');
+        if (act === 'in') level = Math.min(MAX, +(level + STEP).toFixed(2));
+        if (act === 'out') level = Math.max(MIN, +(level - STEP).toFixed(2));
+        if (act === 'reset') level = 1;
+        if (act) apply();
+      });
+      apply();
+    });
+  })();
 </script>
 </body>
 </html>
