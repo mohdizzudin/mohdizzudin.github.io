@@ -403,78 +403,185 @@ flowchart TD
   <p class="diagram-caption">Read top to bottom. Loops stop at 3 retries. Cancel, pause, shutdown, and failure branches apply to any running stage.</p>
 </section>
 
+<section id="chat-first">
+  <h2 class="section-title">Alternative: chat-first pods (Cursor Remote or Claude Code)</h2>
+  <p>A chat-first pod is driven from the Cursor or Claude mobile app, using a skill or rule file in the workstation repo. It needs no Fastify web app, no SSE, no SQLite, and no Cloudflare Tunnel to start. It is the quickest way to begin. It migrates into the automated plan later with no rework, because the workstation rules and the tasks repo layout stay the same.</p>
+
+  <h3>Workstation CLI / AIManage vs chat-first</h3>
+  <div class="table-wrap">
+    <table>
+      <colgroup>
+        <col style="width: 22%;">
+        <col style="width: 39%;">
+        <col style="width: 39%;">
+      </colgroup>
+      <thead>
+        <tr><th>Topic</th><th>Workstation CLI and AIManage</th><th>Chat-first (Cursor Remote or Claude Code)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Who drives each step</td><td>Dispatcher code</td><td>The user, in the app</td></tr>
+        <tr><td>State and data</td><td>SQLite and numbered events</td><td>Files in the tasks repo</td></tr>
+        <tr><td>3-retry cap</td><td>Enforced by code</td><td>Followed by the prompt, so less strict</td></tr>
+        <tr><td>Pause, cancel, and state machine</td><td>In code</td><td>Manual</td></tr>
+        <tr><td>@mac fallback and leases</td><td>Automatic</td><td>Not available</td></tr>
+        <tr><td>Guarded shutdown with confirmation phrase and audit log</td><td>In code</td><td>Not available</td></tr>
+        <tr><td>Token use</td><td>Fresh context per role, low</td><td>Fresh context per role, low, if each role is its own chat or subagent</td></tr>
+        <tr><td>Starting the next role</td><td>Automatic</td><td>User opens the next chat, or the skill starts a subagent</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Recommended pattern: file-based handoff, one fresh chat per role</h3>
+  <p>Do not run a whole pod in one chat. If Senior1, Dev1, Tester1, and Wdio1 share one conversation, earlier history (code reads, diffs, logs) is re-sent on every turn, so tokens burn fast. Give each role its own fresh chat, and pass the work between them through files in the tasks repo.</p>
+  <ol>
+    <li>Chat 1, Senior1: reads the ticket and the repo, writes <code>tasks/AREA/KEY/analysis.md</code>, then stops and waits for the human's approval. Close the chat.</li>
+    <li>Chat 2, Dev1 (fresh context): reads <code>analysis.md</code>, writes the code and <code>tasks/AREA/KEY/dev-notes.md</code>. Close the chat.</li>
+    <li>Chat 3, Tester1 (fresh context): reads <code>analysis.md</code> and the git diff, runs unit tests with dummy data and Chrome checks, and writes <code>tasks/AREA/KEY/test-notes.md</code>. Close the chat.</li>
+    <li>Optional chat 4, Wdio1 (fresh context), only if +wdio was set.</li>
+  </ol>
+  <p>AREA is <code>personal</code> or <code>daysmart/jira</code>, as set by the chat-pods skill. Task folders live in the tasks repo, and the same rule applies to every chat. Do not use <code>pods/KEY/</code> for these files.</p>
+
+  <h3>Token efficiency</h3>
+  <p>Both the workstation CLI and the file-based chat handoff keep each role's context small, because each role reads only the files it needs from its task folder. The only difference is who starts the next role: the user (chat-first), or the dispatcher (automated).</p>
+
+  <h3>Option to reduce manual steps: a Phase 0 skill (proposal)</h3>
+  <p>These are two proposed variants. Neither is built yet.</p>
+  <h4>Variant A: one chat with subagents (proposal)</h4>
+  <p>A skill file (for Claude Code, <code>.claude/skills/phase0/SKILL.md</code>) tells the main chat to run each role as a subagent, in fresh context, and to pass only file paths between them. The main chat stays small, and each role's work stays out of it. It is still one chat, so no new chats are needed.</p>
+  <h4>Variant B: automatic next chat (proposal)</h4>
+  <p>This is not possible from inside a chat alone. Creating a new chat in the mobile app is a user action, so a skill cannot open the next chat by itself. A headless script can start each role as a separate Claude Code or Cursor CLI run, one after another. That is the automated path.</p>
+  <h4>What the skill would contain</h4>
+  <ul>
+    <li>Role order: Senior1, then Dev1, then Tester1, then optional Wdio1, then the final review by Senior1.</li>
+    <li>File paths: everything lives under <code>tasks/AREA/KEY/</code> in the tasks repo.</li>
+    <li>Stop-for-approval rule: Senior1 stops after <code>analysis.md</code> and waits for the human.</li>
+    <li>Retry limit as a rule: at most 3 retries, then stop and tell the human.</li>
+    <li>File names: <code>analysis.md</code>, <code>dev-notes.md</code>, <code>test-notes.md</code>.</li>
+  </ul>
+
+  <h3>What stays exclusive to the automated path</h3>
+  <p>These items stay in the automated workstation or AIManage path, because prompts cannot enforce them strictly.</p>
+  <ul>
+    <li>The hard 3-retry cap, and the pause and cancel state machine with guaranteed numbered event logging (SQLite or an append-only log).</li>
+    <li>@mac fallback when Ubuntu is offline, and leases that stop two sessions from colliding on the same ticket key.</li>
+    <li>Guarded remote shutdown: a 2-minute confirmation phrase plus an audit log.</li>
+  </ul>
+
+  <h3>Chat-first pod flow</h3>
+  <div class="diagram-box">
+<pre class="mermaid">
+flowchart TD
+  S0["You create task in the mobile app"]
+  S1["Chat 1 Senior1 writes tasks KEY analysis md"]
+  S1Q{"Human approves analysis"}
+  S1X["Senior1 asks for the missing info"]
+  S2["Chat 2 Dev1 writes code and dev-notes md"]
+  S2Q{"Unit tests pass"}
+  RTY{"Retry count below 3"}
+  STP(["Stop and tell the human"])
+  S3["Chat 3 Tester1 writes test-notes md"]
+  S3Q{"Plus wdio flag set"}
+  S4["Chat 4 Wdio1 runs browser suite"]
+  FG["Chat 5 Senior1 final review in fresh chat"]
+  FGQ{"Final review result"}
+  HUM(["Human opens PR from compare link"])
+
+  S0 --> S1
+  S1 --> S1Q
+  S1Q -->|"no"| S1X
+  S1X --> S1
+  S1Q -->|"yes"| S2
+  S2 --> S2Q
+  S2Q -->|"no, count retry"| RTY
+  RTY -->|"yes, back to Dev1 with failure notes"| S2
+  RTY -->|"no"| STP
+  S2Q -->|"yes"| S3
+  S3 --> S3Q
+  S3Q -->|"yes"| S4
+  S3Q -->|"no"| FG
+  S4 --> FG
+  FG --> FGQ
+  FGQ -->|"code gap, back to Dev1"| S2
+  FGQ -->|"test gap, back to Tester1"| S3
+  FGQ -->|"pass"| HUM
+</pre>
+  </div>
+  <p class="diagram-caption">Each box with "Chat" is a fresh chat. The human starts each next chat. Loops stop at 3 retries.</p>
+</section>
+
 <section id="phase0">
   <h2 class="section-title">4. Phase 0: Mac only <span class="tag tag-now">Now</span></h2>
-  <p>In phase 0 the Mac runs the dispatcher and the pool. Telegram creates the pod. Data stays in JSON files and append-only event logs on the Mac.</p>
+  <p>In phase 0 the Mac runs the work, and the channel you start from creates the pod. A Telegram message creates the pod through the bot. A Claude Code or Cursor chat opened in the workstation folder creates it there. Both run the <code>chat-pods</code> skill. Analysis, notes, and task records are saved in the tasks repo.</p>
   <div class="card">
     <h4>Scope</h4>
     <ul>
-      <li>Privacy first: repositories and the Telegram bot are private before anything else starts.</li>
-      <li>Mac runs the dispatcher and the pool.</li>
-      <li>Telegram creates a pod. Roles defined: Senior1, Dev1, and Tester1 at least.</li>
-      <li>Records are JSON files. Event logs are append-only on the Mac.</li>
-      <li>Pull the tasks repo before a task. Push it after the task completes.</li>
+      <li>Privacy first: both repos and the Telegram bot are private before anything else starts.</li>
+      <li>Two ways to start a pod, same skill: a Claude Code or Cursor chat opened in <code>~/www/workstation</code>, or a Telegram message (the bot pulls the repos and starts the same CLI).</li>
+      <li>Every new chat finds the rules, the skill, and the task folders without manual adding:
+        <ul>
+          <li>Claude Code: add <code>~/www/tasks</code> and <code>~/www/daysmartvet/jira</code> once to <code>permissions.additionalDirectories</code> in <code>~/.claude/settings.json</code>. Then every session can read and write them, whatever folder it was started in.</li>
+          <li>The workstation repo holds the instructions (CLAUDE.md, AGENTS.md, and the skill), so a new chat in that folder knows the rules at once.</li>
+          <li>Cursor: a saved multi-root workspace that lists the same folders, opened once. This needs checking in your Cursor version before you rely on it.</li>
+        </ul>
+      </li>
+      <li>Roles: Senior1, Dev1, and Tester1. Each runs as a subagent with a fresh context.</li>
+      <li>Outputs: analysis and notes go to <code>tasks/&lt;area&gt;/&lt;KEY&gt;/</code>. Images, CSV, and video made by the analysis go to <code>daysmartvet/jira/&lt;KEY&gt;/</code>, with a <code>large</code> symlink in the tasks repo.</li>
+      <li>Any file over 10 MB is added only after you say yes in the chat.</li>
+      <li>Records are <code>task.json</code> and an append-only <code>events.jsonl</code>. Pull before a task, push after your approval.</li>
       <li>Upload to AIManage is deferred because AIManage is not built yet.</li>
     </ul>
   </div>
   <div class="diagram-box">
 <pre class="mermaid">
 flowchart TD
-  P1["You send task on Telegram"]
-  P2["Mac dispatcher checks allow-list"]
-  P3{"Sender allowed by numeric user ID"}
-  P4["Reject and log sender"]
-  P5["Parse key, mode and flags"]
-  P6["Create pods KEY folder with state"]
-  P7["Pull tasks repo"]
-  P8["Pull workstation repo for rules and config"]
-  P9{"Pull succeeded"}
-  P10["Telegram alert: pull failed, task stopped"]
-  P11["Run roles in order: Senior1, Dev1, Tester1"]
-  P12{"Role result is ok"}
-  P13["Retry count plus 1, below 3"]
-  P14["Status failed and Telegram alert"]
-  P15["Append events to JSON event log"]
-  P16{"All roles done"}
-  P17["Push tasks repo"]
-  P18{"Push succeeded"}
-  P19["Pull with rebase, then push again"]
-  P20["Telegram reply with status and branch name"]
-  P21["JSON and event logs kept on Mac for later upload"]
-  P22(["Status completed"])
+  P1["You start a pod: Telegram message, or a Claude Code or Cursor chat in the workstation folder"]
+  P2{"Telegram sender allowed by numeric user ID"}
+  P3["Reject and log sender"]
+  P4["Pull workstation and tasks repos"]
+  P5{"Pull succeeded"}
+  P6["Alert: pull failed, task stopped"]
+  P7["Start Claude Code or Cursor in workstation folder with chat-pods skill"]
+  P8["Skill reads roles.json and settings.json, picks key and area, creates task folder in tasks"]
+  P9["Run roles in order as subagents: Senior1, Dev1, Tester1"]
+  P10{"Role result ok"}
+  P11{"Retry count below 3"}
+  P12["Retry count plus 1"]
+  P13["Status failed, report what failed"]
+  P14["Analysis and notes saved in tasks. Generated media saved in daysmartvet/jira, linked by large symlink"]
+  P15{"Owner approves commit and push in chat"}
+  P16["Commit and push tasks repo, events appended to events.jsonl"]
+  P17["Reply with status and compare link in Telegram or the chat"]
+  P18(["Status completed, or waiting_human"])
 
-  P1 --> P2
-  P2 --> P3
-  P3 -->|"no"| P4
-  P3 -->|"yes"| P5
-  P5 --> P6
-  P6 --> P7
+  P1 -->|"Telegram"| P2
+  P1 -->|"Claude Code or Cursor chat"| P4
+  P2 -->|"no"| P3
+  P2 -->|"yes"| P4
+  P4 --> P5
+  P5 -->|"no"| P6
+  P5 -->|"yes"| P7
   P7 --> P8
   P8 --> P9
-  P9 -->|"no"| P10
-  P9 -->|"yes"| P11
-  P11 --> P12
-  P12 -->|"no, retry below 3"| P13
-  P13 --> P11
-  P12 -->|"no, retry 3"| P14
-  P12 -->|"yes"| P15
-  P15 --> P16
-  P16 -->|"no"| P11
-  P16 -->|"yes"| P17
+  P9 --> P10
+  P10 -->|"no"| P11
+  P11 -->|"yes"| P12
+  P12 --> P9
+  P11 -->|"no"| P13
+  P10 -->|"yes"| P14
+  P14 --> P15
+  P15 -->|"yes"| P16
+  P16 --> P17
   P17 --> P18
-  P18 -->|"no"| P19
-  P19 --> P17
-  P18 -->|"yes"| P20
-  P20 --> P21
-  P21 --> P22
+  P15 -->|"not yet"| P18
 </pre>
   </div>
   <h3>Exit criteria</h3>
   <ul>
-    <li>A Telegram message creates a pod folder with state, and roles run in order.</li>
-    <li>Each step appends one numbered event to the JSON event log.</li>
-    <li>The tasks repo is pulled before and pushed after every task.</li>
-    <li>Failures retry up to 3 times, then the status becomes failed and Telegram gets an alert.</li>
+    <li>A Claude Code chat and a Telegram message both start a pod with the skill, with no manual folder setup in a new chat.</li>
+    <li>Pull runs before each task, and a pull failure stops the task with an alert.</li>
+    <li>Each step appends one event to <code>events.jsonl</code>.</li>
+    <li>Failures retry up to 3 times, then the status becomes failed and you get the report.</li>
+    <li>A file over 10 MB is added only after your yes.</li>
     <li>Upload to AIManage is not tested yet (deferred until AIManage exists).</li>
   </ul>
 </section>

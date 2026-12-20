@@ -256,7 +256,7 @@
     <span class="badge badge-purple">Phase 2: AIManage over Tailscale</span>
     <span class="badge badge-green">Phase 3: Cloudflare Access</span>
     <h1>AI Workstation Setup: Phases 0 to 3</h1>
-    <p>Step-by-step setup for the private AI workstation. Ubuntu hosts the database, the AIManage web app, the Telegram bot, the workers, and both repos once it goes live. The Mac creates pods in phase 0 and joins as a second host from phase 1. Everything stays private: two private GitHub repos, a Telegram bot that only answers allow-listed user IDs, and no open router ports. Tick each step as you finish it. Related pages: <a href="multi-agent-ai.html">multi-agent-ai.html</a> and <a href="multi-agent-ai.html">multi-agent-ai.html</a>.</p>
+    <p>Step-by-step setup for the private AI workstation. Ubuntu hosts the database, the AIManage web app, the Telegram bot, the workers, and both repos once it goes live. In phase 0 the Mac creates pods, either from Telegram or from Claude Code or Cursor in the workstation folder, and it joins as a second host from phase 1. Everything stays private: two private GitHub repos, a Telegram bot that only answers allow-listed user IDs, and no open router ports. Tick each step as you finish it. Related page: <a href="multi-agent-ai.html">multi-agent-ai.html</a>.</p>
     <div class="header-actions">
       <a class="btn btn-primary" href="multi-agent-ai.html">Open AIManage plan</a>
       <a class="btn btn-ghost" href="multi-agent-ai.html">Open multi-agent docs</a>
@@ -282,11 +282,15 @@
     <pre>~/www/
   workstation/                  git repo (private): code, rules, config
   tasks/                        git repo (private): task records, event logs, attachments
-    records/
-      TEST-001/                 one folder per task
+    personal/
+      PER-0001/                 one folder per personal task (or the repo name)
         task.json               task record (JSON)
         events.jsonl            append-only event log
-        attachments/
+        analysis.md, dev-notes.md, test-notes.md
+    daysmart/
+      jira/VET-1234/            one folder per Jira key
+        large                   symlink to ~/www/daysmartvet/jira/VET-1234 (images, CSV, video)
+      CO-0001/                  company work that is not in Jira
     archive/                    tasks older than 2 months are moved here, never deleted
 
 ~/ai-workstation/               runtime data, never committed to git
@@ -312,9 +316,187 @@
     <h2 class="section-title">Phase 0: Mac only</h2>
     <div class="phase-banner">
       <span class="badge">Mac only</span>
-      <span style="font-size:0.9rem;color:var(--text-muted);">The Mac is the only host. Telegram creates the pod. Data is JSON files and append-only event logs. Ubuntu is not involved yet. The repos are created later, so push comes last.</span>
+      <span style="font-size:0.9rem;color:var(--text-muted);">The Mac is the only host. The channel you start from creates the pod: a Telegram message creates it through the bot, and a Claude Code or Cursor chat in the workstation folder creates it there. Data is JSON files and append-only event logs. Ubuntu is not involved yet. The repos are created later, so push comes last.</span>
     </div>
     <p class="phase-progress">Phase 0 progress: <span id="phase-p0-text">0 / 0</span></p>
+
+    <div class="card" id="choose-path" style="border-left:5px solid var(--accent);">
+      <h3>Choose a path</h3>
+      <ul>
+        <li><strong>Path A: chat-first (Claude Code or Cursor on the Mac).</strong> The quickest way to start. It needs no dispatcher. You open the workstation folder, start a fresh chat for each role, and the chat-pods skill runs the pod. The mobile apps are optional.</li>
+        <li><strong>Path B: Telegram or CLI (dispatcher).</strong> Telegram or the CLI starts the dispatcher, which runs the same skill automatically. Required for the automated rules: the hard 3-retry cap, leases, the @mac fallback, and guarded shutdown. Code has to enforce these. A prompt alone should not be trusted to enforce them.</li>
+        <li>Both paths use the same workstation rules and the same tasks repo layout. Moving from Path A to Path B later needs no rework.</li>
+      </ul>
+    </div>
+
+    <h3 id="path-a">Path A: chat-first (Claude Code or Cursor)</h3>
+    <p>Each role runs in its own fresh chat, and each role reads only its own files. The files in the tasks repo carry the hand-off between roles, not the chat history. The steps below are checklist items. Tick each one as you finish it.</p>
+
+    <div class="step-card" id="pa-1" data-phase="0" data-status="pending">
+      <div class="step-header">
+        <div class="step-title-wrap">
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step A.1 complete" onchange="toggleStep('pa-1', this.checked)">
+          <span class="step-title">Step A.1: Confirm the workstation and tasks repos exist locally</span>
+        </div>
+        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-pa-1">Pending</span></div>
+      </div>
+      <div class="note"><strong>Pending:</strong> the owner creates the two private GitHub repos later. Until then, create the local folders with step 0.5 and skip the git checks.</div>
+      <p>Confirm the two local folders are in <code>~/www</code>. Both must be git repos once the GitHub repos exist.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>ls ~/www/workstation ~/www/tasks
+git -C ~/www/workstation status
+git -C ~/www/tasks status</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>Both folders are listed, and both git status calls report a clean tree.</pre></div>
+    </div>
+
+    <div class="step-card" id="pa-2" data-phase="0" data-status="pending">
+      <div class="step-header">
+        <div class="step-title-wrap">
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step A.2 complete" onchange="toggleStep('pa-2', this.checked)">
+          <span class="step-title">Step A.2: Install and log in to Cursor and Claude Code on the Mac, then check mobile access</span>
+        </div>
+        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-pa-2">Pending</span></div>
+      </div>
+      <p>Install and sign in to the Cursor app and the Claude Code CLI on the Mac. Steps 0.3 and 0.4 cover the same two tools for Path B, so skip any that are already done. Then open the <code>workstation</code> folder in Claude Code or Cursor on the Mac. If you also use a mobile app, check that it can see the <code>workstation</code> repo.</p>
+      <p><strong>Mobile settings: check the official docs.</strong> How a repo is connected, whether remote or cloud sessions are on, and which plan is needed all change often. Check the official Cursor and Claude docs before you change any setting. Do not type a token or password into the repo or into chat.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># check the official docs for the current install and sign-in steps
+claude --version
+agent --version                     # Cursor Agent CLI, check the docs if the name differs</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>The workstation repo appears in the mobile app's repo list.
+Exact menu names and settings: check the official docs.</pre></div>
+    </div>
+
+    <div class="step-card" id="pa-3" data-phase="0" data-status="pending">
+      <div class="step-header">
+        <div class="step-title-wrap">
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step A.3 complete" onchange="toggleStep('pa-3', this.checked)">
+          <span class="step-title">Step A.3: Add the chat-first role rules (owner picks one option)</span>
+        </div>
+        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-pa-3">Pending</span></div>
+      </div>
+      <p>The rule file tells each role what it reads, what it writes, the order, and the stop-for-approval rule. It lives in the workstation repo. There are two options, and the owner picks one:</p>
+      <ul>
+        <li><strong>Option 1, Cursor rule:</strong> <code>.cursor/rules/chat-pods.mdc</code>. Same style as the existing <code>shared-html-pages.mdc</code> (a short front matter block with <code>description</code> and <code>alwaysApply</code>, then plain Markdown).</li>
+        <li><strong>Option 2, Claude Code skill:</strong> <code>.claude/skills/chat-pods/SKILL.md</code>. This file is already in the workstation repo. Use it for Claude Code.</li>
+      </ul>
+      <p>The content of either file is the same role table:</p>
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col style="width:16%">
+            <col style="width:30%">
+            <col style="width:30%">
+            <col style="width:24%">
+          </colgroup>
+          <thead><tr><th>Role</th><th>Reads</th><th>Writes</th><th>Stops for</th></tr></thead>
+          <tbody>
+            <tr><td>Senior1</td><td>The ticket, the repo</td><td><code>tasks/AREA/KEY/analysis.md</code></td><td>Human approval of analysis.md</td></tr>
+            <tr><td>Dev1</td><td><code>tasks/AREA/KEY/analysis.md</code> only</td><td>Code in the workstation repo, <code>tasks/AREA/KEY/dev-notes.md</code></td><td>Its own work done, or the retry limit</td></tr>
+            <tr><td>Tester1</td><td><code>analysis.md</code>, <code>dev-notes.md</code>, git diff</td><td><code>tasks/AREA/KEY/test-notes.md</code>, <code>tasks/AREA/KEY/task.json</code></td><td>Its own work done, or the retry limit</td></tr>
+            <tr><td>Wdio1 (optional)</td><td><code>analysis.md</code>, <code>test-notes.md</code></td><td><code>tasks/AREA/KEY/test-notes.md</code></td><td>Only when the ticket is flagged for browser tests</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># option 1: Cursor rule (matches shared-html-pages.mdc)
+mkdir -p ~/www/workstation/.cursor/rules
+touch ~/www/workstation/.cursor/rules/chat-pods.mdc
+
+# option 2: Claude Code skill (check the official docs for the SKILL.md format)
+mkdir -p ~/www/workstation/.claude/skills/chat-pods
+touch ~/www/workstation/.claude/skills/chat-pods/SKILL.md
+
+# keep only the option the owner picks, so there is one source of truth</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>head -n 5 ~/www/workstation/.cursor/rules/chat-pods.mdc     # or the SKILL.md path for option 2</pre></div>
+    </div>
+
+    <div class="step-card" id="pa-4" data-phase="0" data-status="pending">
+      <div class="step-header">
+        <div class="step-title-wrap">
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step A.4 complete" onchange="toggleStep('pa-4', this.checked)">
+          <span class="step-title">Step A.4: Let every new chat reach the tasks and jira folders</span>
+        </div>
+        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-pa-4">Pending</span></div>
+      </div>
+      <p>A new chat must reach the task folders without you adding them each time. Do this once for Claude Code: list the two folders under <code>permissions.additionalDirectories</code> in <code>~/.claude/settings.json</code>. Every session can then read and write them, whatever folder it starts in. Keep the other settings in that file.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>{
+  "permissions": {
+    "additionalDirectories": [
+      "/Users/&lt;you&gt;/www/tasks",
+      "/Users/&lt;you&gt;/www/daysmartvet/jira"
+    ]
+  }
+}</pre></div>
+      <p>For Cursor, check the official docs for how to make extra folders part of the workspace. One option is a saved multi-root workspace file that lists the workstation, tasks, and jira folders, opened once.</p>
+      <p>Each task folder is <code>tasks/AREA/KEY/</code>, where AREA is <code>personal</code> or <code>daysmart/jira</code>. It holds <code>task.json</code>, <code>events.jsonl</code>, and the role notes. Do not use <code>pods/KEY/</code> for these files, because <code>pods/</code> is runtime only and is never committed.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>mkdir -p ~/www/tasks/personal/TEST-001
+touch ~/www/tasks/personal/TEST-001/analysis.md
+touch ~/www/tasks/personal/TEST-001/dev-notes.md
+touch ~/www/tasks/personal/TEST-001/test-notes.md</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>ls ~/www/tasks/personal/TEST-001      # expect analysis.md, dev-notes.md, test-notes.md
+A new Claude Code chat started in another folder can read ~/www/tasks: yes / no</pre></div>
+    </div>
+
+    <div class="step-card" id="pa-5" data-phase="0" data-status="pending">
+      <div class="step-header">
+        <div class="step-title-wrap">
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step A.5 complete" onchange="toggleStep('pa-5', this.checked)">
+          <span class="step-title">Step A.5: Write the 3-retry limit into the rule file</span>
+        </div>
+        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-pa-5">Pending</span></div>
+      </div>
+      <p>Add this rule to the file you picked in step A.3. In Path A it is a guide that the role follows. It is not a hard cap. The hard cap is enforced only in Path B.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>Retry rule: each loop allows 3 tries.
+After the 3rd failed try, stop. Write the failure to the role's notes file
+(dev-notes.md or test-notes.md). Report to the human and wait.
+Do not try again on your own.</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>grep -n "3 tries" ~/www/workstation/.cursor/rules/chat-pods.mdc    # or the SKILL.md path for option 2</pre></div>
+    </div>
+
+    <div class="step-card" id="pa-6" data-phase="0" data-status="pending">
+      <div class="step-header">
+        <div class="step-title-wrap">
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step A.6 complete" onchange="toggleStep('pa-6', this.checked)">
+          <span class="step-title">Step A.6: Dry run with TEST-001, one fresh chat per role</span>
+        </div>
+        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-pa-6">Pending</span></div>
+      </div>
+      <ol>
+        <li>In Claude Code or Cursor, opened in <code>~/www/workstation</code>, start a new chat for the task <code>TEST-001</code>.</li>
+        <li>Open a new chat and run <strong>Senior1</strong> on TEST-001. When it finishes, confirm that <code>tasks/personal/TEST-001/analysis.md</code> is written. It stops there and waits for your approval. Then close the chat.</li>
+        <li>Open a new chat, not the Senior1 chat, and run <strong>Dev1</strong>. Confirm that its first reply says it read <code>analysis.md</code>.</li>
+      </ol>
+      <p>Confirm that the chat wrote to <code>~/www/tasks/personal/TEST-001</code> on this Mac.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># on the Mac, after Senior1 finishes
+ls -l ~/www/tasks/personal/TEST-001/analysis.md
+head -n 20 ~/www/tasks/personal/TEST-001/analysis.md
+
+# after Dev1 finishes
+tail -n 5 ~/www/tasks/personal/TEST-001/dev-notes.md</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>analysis.md exists after Senior1: yes / no
+Dev1 read analysis.md in its own new chat: yes / no</pre></div>
+    </div>
+
+    <div class="step-card" id="pa-7" data-phase="0" data-status="pending">
+      <div class="step-header">
+        <div class="step-title-wrap">
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step A.7 complete" onchange="toggleStep('pa-7', this.checked)">
+          <span class="step-title">Step A.7: Verify that each role starts in a fresh chat and reads only its own files</span>
+        </div>
+        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-pa-7">Pending</span></div>
+      </div>
+      <p>Check each role against its row in the table in step A.3. Senior1 reads the ticket and the repo. Dev1 reads only <code>analysis.md</code>. Tester1 reads <code>analysis.md</code>, <code>dev-notes.md</code>, and the git diff. Wdio1 reads only <code>test-notes.md</code> and <code>analysis.md</code>. No role gets another role's chat pasted into its first message.</p>
+      <div class="verify"><h4>Verify</h4><pre>Each role opened a new chat: yes / no
+Each role read only its own input files: yes / no</pre></div>
+    </div>
+
+    <div class="card" id="path-a-skill">
+      <h3>The chat-pods skill (built)</h3>
+      <p>The skill is already in the workstation repo. It runs the roles from one chat, and each role runs as a subagent in its own fresh context. Check the official docs to confirm subagents work in the chat app you use.</p>
+      <p><strong>Variant A, one chat with subagents (built).</strong> A skill makes the main chat run each role as a subagent in a fresh context. The main chat passes file paths only. No new chats are needed, so there are fewer manual steps. Each subagent reads only its own files and returns a short summary. Whether the mobile app can run subagents depends on the app: check the official docs.</p>
+      <p><strong>Variant B, automatic next chat (not built).</strong> A chat cannot open a new chat by itself. This variant needs the headless CLI path (Path B), which starts each role as a separate run.</p>
+    </div>
+
+    <h3 id="path-b">Path B: workstation CLI (dispatcher)</h3>
+    <p>Telegram or the CLI starts the dispatcher. It pulls both repos and runs the chat-pods skill for each role. The steps below are the CLI path. They are required for the automated rules: the hard 3-retry cap, leases, the @mac fallback, and guarded shutdown.</p>
 
     <div class="step-card" id="p0-1" data-phase="0" data-status="pending">
       <div class="step-header">
