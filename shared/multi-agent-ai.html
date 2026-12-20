@@ -162,7 +162,7 @@
 <header>
   <span class="badge">Plan</span>
   <h1>AIManage and workstation plan</h1>
-  <p>AIManage is a system where you send a task from the web or Telegram, and a pod of AI roles (Senior1, Dev1, Tester1, and optional Wdio1) does the work. Ubuntu hosts everything: the database, the AIManage web app, the Telegram bot, the workers, and the repos. The Mac can create pods in phase 0 and uploads its records later. Every step is written as a numbered event, so the web page, Telegram, and the database always show the same state.</p>
+  <p>AIManage is the system where you start a task, and a pod of AI roles (Senior1, Dev1, Tester1, and optional Wdio1) does the work. Phase 0 runs on the Mac from Claude Code or Cursor. Telegram comes in phase 1, and Ubuntu hosts everything from phase 2. Every step is written as a numbered event.</p>
   <div class="header-actions">
     <a class="btn btn-primary" href="multi-agent-ai-flow.html">Setup flow</a>
     <a class="btn btn-ghost" href="index.html">Shared index</a>
@@ -181,19 +181,27 @@
         <tr><th class="nowrap">Decision</th><th>Choice</th></tr>
       </thead>
       <tbody>
-        <tr><td class="nowrap">Host for everything</td><td>Ubuntu runs the database, AIManage, the Telegram bot, workers, and repos. If Ubuntu is off, it stays off until you power it on manually.</td></tr>
-        <tr><td class="nowrap">Mac role</td><td>Create pods only (through Telegram in phase 0, AIManage later). The Mac keeps JSON and event logs in phase 0 and uploads them.</td></tr>
-        <tr><td class="nowrap">Database</td><td>JSON in phase 0, SQLite on Ubuntu from phase 1. SQLite is never opened over a network share.</td></tr>
-        <tr><td class="nowrap">Repos</td><td>Two private GitHub repos in the DaySmart organization: <code>workstation</code> (code, rules, config) and <code>tasks</code> (task records, event logs, attachments). Both machines pull before a task starts and push after it completes.</td></tr>
-        <tr><td class="nowrap">Task routing</td><td>Default to Ubuntu. A mention such as @mac sends to the Mac. Fall back to the Mac if Ubuntu is offline.</td></tr>
-        <tr><td class="nowrap">Notifications</td><td>Live page update plus Telegram message, kept in sync both ways.</td></tr>
-        <tr><td class="nowrap">Remote shutdown</td><td>From AIManage or Telegram. You type a confirmation phrase with a random code. It expires in 2 minutes. Every attempt is logged to the audit log.</td></tr>
-        <tr><td class="nowrap">Access</td><td>Tailscale for private access (phase 2). Cloudflare Tunnel with Cloudflare Access login for remote access (phase 3).</td></tr>
+        <tr><td class="nowrap">Phase 0 host</td><td>The Mac only. Claude Code or Cursor runs the pod from a chat in <code>~/www/workstation</code>. Ubuntu is not used until phase 2.</td></tr>
+        <tr><td class="nowrap">Runtime location</td><td>Everything runs from <code>~/www/workstation</code>. Pod state, logs, and <code>.env</code> live in <code>~/www/workstation/runtime</code>, which git ignores.</td></tr>
+        <tr><td class="nowrap">Database</td><td>JSON in phases 0 and 1. SQLite on Ubuntu from phase 2. SQLite is never opened over a network share.</td></tr>
+        <tr><td class="nowrap">Repos</td><td>Two private repos: <code>workstation</code> (code, rules, config) and <code>tasks</code> (task records, notes, event logs). Their names are not listed on this public page.</td></tr>
+        <tr><td class="nowrap">Roles</td><td>Senior1, Dev1, and Tester1 always run. Wdio1 runs only when the prompt says wdio, webdriverio, or webdriver, and only after you say yes.</td></tr>
+        <tr><td class="nowrap">Flow</td><td>Senior1 analysis, Dev1 code, Tester1 tests and UI checks, Senior1 final review, then the compare link.</td></tr>
+        <tr><td class="nowrap">Retry limit</td><td><code>MAX_RETRIES</code> in <code>config/settings.json</code> (currently 3). Senior and Dev have their own counter, and Dev and Test have their own counter. At the limit, the task is blocked.</td></tr>
+        <tr><td class="nowrap">Blockers</td><td>Every blocker is written to <code>blocker.md</code> with the root cause and what you need to do, and you are told in chat. Status is <code>blocked</code>.</td></tr>
+        <tr><td class="nowrap">Compare link</td><td><code>https://github.com/{owner}/{repo}/compare/{target}...{source}</code>. Company repos use the <code>daysmartvet</code> owner with target <code>deployment</code>. Personal repos use the <code>mohdizzudin</code> owner with target <code>master</code>.</td></tr>
+        <tr><td class="nowrap">Telegram</td><td>Phase 1, still on the Mac. Only allow-listed numeric user IDs can send commands.</td></tr>
+        <tr><td class="nowrap">Notifications</td><td>Chat in phase 0. Telegram from phase 1. Live web page from phase 3.</td></tr>
+        <tr><td class="nowrap">Task routing</td><td>Mac in phases 0 and 1. From phase 2: Ubuntu by default, <code>@mac</code> sends to the Mac, and the Mac is the fallback when Ubuntu is offline.</td></tr>
+        <tr><td class="nowrap">Remote shutdown</td><td>From AIManage or Telegram, from phase 2 onward. You type a confirmation phrase with a random code. It expires in 2 minutes. Every attempt is logged.</td></tr>
+        <tr><td class="nowrap">Access</td><td>Tailscale for private access (phase 2 onward). Cloudflare Tunnel with Cloudflare Access login for remote access (phase 4).</td></tr>
         <tr><td class="nowrap">Upload from Mac</td><td>Events are numbered. The Mac sends events after its last uploaded number. AIManage skips duplicates by event ID.</td></tr>
+        <tr><td class="nowrap">UI checks</td><td>Tester1 uses Claude in Chrome against the PT cases, or the branch diff against the deployment target.</td></tr>
         <tr><td class="nowrap">Stack</td><td>Node.js, Fastify, better-sqlite3, Server-Sent Events (SSE), grammY for Telegram.</td></tr>
-        <tr><td class="nowrap">Privacy, phase 0</td><td>Both repositories are private in the DaySmart GitHub organization. The Telegram bot is private: only allow-listed numeric user IDs can send commands, and the bot token lives only in .env on the Mac. Nothing leaves the Mac except pushes to the private tasks repo.</td></tr>
-        <tr><td class="nowrap">Privacy, phase 1 onward</td><td>Mac and Ubuntu connect only over a private Tailscale network. No ports are opened on the router. Only devices you sign in with can reach AIManage.</td></tr>
-        <tr><td class="nowrap">Privacy, phase 3</td><td>Remote access through Cloudflare Access requires your own login before any page or the shutdown route loads.</td></tr>
+        <tr><td class="nowrap">Privacy, phase 0</td><td>Both repos are private. Nothing leaves the Mac except pushes to the private tasks repo, and only after your approval.</td></tr>
+        <tr><td class="nowrap">Privacy, phase 1</td><td>The Telegram bot is private: only allow-listed numeric user IDs. The bot token lives only in the git-ignored <code>.env</code>.</td></tr>
+        <tr><td class="nowrap">Privacy, phase 2 onward</td><td>Mac and Ubuntu connect only over a private Tailscale network. No ports are opened on the router.</td></tr>
+        <tr><td class="nowrap">Privacy, phase 4</td><td>Remote access through Cloudflare Access requires your own login before any page or the shutdown route loads.</td></tr>
       </tbody>
     </table>
   </div>
@@ -201,14 +209,15 @@
 
 <section id="privacy">
   <h2 class="section-title">Privacy and visibility</h2>
-  <p>This page is public documentation of the plan. Nothing secret is on it: no tokens, passwords, IP addresses, or ticket contents.</p>
+  <p>This page is public documentation of the plan. Nothing secret is on it: no tokens, passwords, IP addresses, repo names, or ticket contents.</p>
   <ul>
-    <li>Phase 0: private repos (workstation, tasks), private Telegram bot with allow-list, Mac only.</li>
-    <li>Phase 1: add Ubuntu over Tailscale, still private, no open ports.</li>
-    <li>Phase 2: AIManage reachable only on Tailscale.</li>
-    <li>Phase 3: Cloudflare Tunnel plus Access login, for remote access from anywhere.</li>
+    <li>Phase 0: private repos, Mac only, no bot, no open ports.</li>
+    <li>Phase 1: private Telegram bot with an allow-list, Mac only.</li>
+    <li>Phase 2: Ubuntu added over Tailscale, still private, no open ports.</li>
+    <li>Phase 3: AIManage reachable only on Tailscale.</li>
+    <li>Phase 4: Cloudflare Tunnel plus Access login, for remote access from anywhere.</li>
   </ul>
-  <p>The two repositories, workstation and tasks, will be created as private repositories in the DaySmart GitHub organization. They are not created yet.</p>
+  <p>Both repos exist and are private.</p>
 </section>
 
 <section id="use-cases">
@@ -403,191 +412,129 @@ flowchart TD
   <p class="diagram-caption">Read top to bottom. Loops stop at 3 retries. Cancel, pause, shutdown, and failure branches apply to any running stage.</p>
 </section>
 
-<section id="chat-first">
-  <h2 class="section-title">Alternative: chat-first pods (Cursor Remote or Claude Code)</h2>
-  <p>A chat-first pod is driven from the Cursor or Claude mobile app, using a skill or rule file in the workstation repo. It needs no Fastify web app, no SSE, no SQLite, and no Cloudflare Tunnel to start. It is the quickest way to begin. It migrates into the automated plan later with no rework, because the workstation rules and the tasks repo layout stay the same.</p>
-
-  <h3>Workstation CLI / AIManage vs chat-first</h3>
-  <div class="table-wrap">
-    <table>
-      <colgroup>
-        <col style="width: 22%;">
-        <col style="width: 39%;">
-        <col style="width: 39%;">
-      </colgroup>
-      <thead>
-        <tr><th>Topic</th><th>Workstation CLI and AIManage</th><th>Chat-first (Cursor Remote or Claude Code)</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Who drives each step</td><td>Dispatcher code</td><td>The user, in the app</td></tr>
-        <tr><td>State and data</td><td>SQLite and numbered events</td><td>Files in the tasks repo</td></tr>
-        <tr><td>3-retry cap</td><td>Enforced by code</td><td>Followed by the prompt, so less strict</td></tr>
-        <tr><td>Pause, cancel, and state machine</td><td>In code</td><td>Manual</td></tr>
-        <tr><td>@mac fallback and leases</td><td>Automatic</td><td>Not available</td></tr>
-        <tr><td>Guarded shutdown with confirmation phrase and audit log</td><td>In code</td><td>Not available</td></tr>
-        <tr><td>Token use</td><td>Fresh context per role, low</td><td>Fresh context per role, low, if each role is its own chat or subagent</td></tr>
-        <tr><td>Starting the next role</td><td>Automatic</td><td>User opens the next chat, or the skill starts a subagent</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3>Recommended pattern: file-based handoff, one fresh chat per role</h3>
-  <p>Do not run a whole pod in one chat. If Senior1, Dev1, Tester1, and Wdio1 share one conversation, earlier history (code reads, diffs, logs) is re-sent on every turn, so tokens burn fast. Give each role its own fresh chat, and pass the work between them through files in the tasks repo.</p>
-  <ol>
-    <li>Chat 1, Senior1: reads the ticket and the repo, writes <code>tasks/AREA/KEY/analysis.md</code>, then stops and waits for the human's approval. Close the chat.</li>
-    <li>Chat 2, Dev1 (fresh context): reads <code>analysis.md</code>, writes the code and <code>tasks/AREA/KEY/dev-notes.md</code>. Close the chat.</li>
-    <li>Chat 3, Tester1 (fresh context): reads <code>analysis.md</code> and the git diff, runs unit tests with dummy data and Chrome checks, and writes <code>tasks/AREA/KEY/test-notes.md</code>. Close the chat.</li>
-    <li>Optional chat 4, Wdio1 (fresh context), only if +wdio was set.</li>
-  </ol>
-  <p>AREA is <code>personal</code> or <code>daysmart/jira</code>, as set by the chat-pods skill. Task folders live in the tasks repo, and the same rule applies to every chat. Do not use <code>pods/KEY/</code> for these files.</p>
-
-  <h3>Token efficiency</h3>
-  <p>Both the workstation CLI and the file-based chat handoff keep each role's context small, because each role reads only the files it needs from its task folder. The only difference is who starts the next role: the user (chat-first), or the dispatcher (automated).</p>
-
-  <h3>Option to reduce manual steps: a Phase 0 skill (proposal)</h3>
-  <p>These are two proposed variants. Neither is built yet.</p>
-  <h4>Variant A: one chat with subagents (proposal)</h4>
-  <p>A skill file (for Claude Code, <code>.claude/skills/phase0/SKILL.md</code>) tells the main chat to run each role as a subagent, in fresh context, and to pass only file paths between them. The main chat stays small, and each role's work stays out of it. It is still one chat, so no new chats are needed.</p>
-  <h4>Variant B: automatic next chat (proposal)</h4>
-  <p>This is not possible from inside a chat alone. Creating a new chat in the mobile app is a user action, so a skill cannot open the next chat by itself. A headless script can start each role as a separate Claude Code or Cursor CLI run, one after another. That is the automated path.</p>
-  <h4>What the skill would contain</h4>
-  <ul>
-    <li>Role order: Senior1, then Dev1, then Tester1, then optional Wdio1, then the final review by Senior1.</li>
-    <li>File paths: everything lives under <code>tasks/AREA/KEY/</code> in the tasks repo.</li>
-    <li>Stop-for-approval rule: Senior1 stops after <code>analysis.md</code> and waits for the human.</li>
-    <li>Retry limit as a rule: at most 3 retries, then stop and tell the human.</li>
-    <li>File names: <code>analysis.md</code>, <code>dev-notes.md</code>, <code>test-notes.md</code>.</li>
-  </ul>
-
-  <h3>What stays exclusive to the automated path</h3>
-  <p>These items stay in the automated workstation or AIManage path, because prompts cannot enforce them strictly.</p>
-  <ul>
-    <li>The hard 3-retry cap, and the pause and cancel state machine with guaranteed numbered event logging (SQLite or an append-only log).</li>
-    <li>@mac fallback when Ubuntu is offline, and leases that stop two sessions from colliding on the same ticket key.</li>
-    <li>Guarded remote shutdown: a 2-minute confirmation phrase plus an audit log.</li>
-  </ul>
-
-  <h3>Chat-first pod flow</h3>
-  <div class="diagram-box">
-<pre class="mermaid">
-flowchart TD
-  S0["You create task in the mobile app"]
-  S1["Chat 1 Senior1 writes tasks KEY analysis md"]
-  S1Q{"Human approves analysis"}
-  S1X["Senior1 asks for the missing info"]
-  S2["Chat 2 Dev1 writes code and dev-notes md"]
-  S2Q{"Unit tests pass"}
-  RTY{"Retry count below 3"}
-  STP(["Stop and tell the human"])
-  S3["Chat 3 Tester1 writes test-notes md"]
-  S3Q{"Plus wdio flag set"}
-  S4["Chat 4 Wdio1 runs browser suite"]
-  FG["Chat 5 Senior1 final review in fresh chat"]
-  FGQ{"Final review result"}
-  HUM(["Human opens PR from compare link"])
-
-  S0 --> S1
-  S1 --> S1Q
-  S1Q -->|"no"| S1X
-  S1X --> S1
-  S1Q -->|"yes"| S2
-  S2 --> S2Q
-  S2Q -->|"no, count retry"| RTY
-  RTY -->|"yes, back to Dev1 with failure notes"| S2
-  RTY -->|"no"| STP
-  S2Q -->|"yes"| S3
-  S3 --> S3Q
-  S3Q -->|"yes"| S4
-  S3Q -->|"no"| FG
-  S4 --> FG
-  FG --> FGQ
-  FGQ -->|"code gap, back to Dev1"| S2
-  FGQ -->|"test gap, back to Tester1"| S3
-  FGQ -->|"pass"| HUM
-</pre>
-  </div>
-  <p class="diagram-caption">Each box with "Chat" is a fresh chat. The human starts each next chat. Loops stop at 3 retries.</p>
-</section>
-
 <section id="phase0">
-  <h2 class="section-title">4. Phase 0: Mac only <span class="tag tag-now">Now</span></h2>
-  <p>In phase 0 the Mac runs the work, and the channel you start from creates the pod. A Telegram message creates the pod through the bot. A Claude Code or Cursor chat opened in the workstation folder creates it there. Both run the <code>chat-pods</code> skill. Analysis, notes, and task records are saved in the tasks repo.</p>
+  <h2 class="section-title">4. Phase 0: Mac only, Claude Code or Cursor <span class="tag tag-now">Now</span></h2>
+  <p>The Mac runs the pod. You open <code>~/www/workstation</code> in Claude Code or Cursor, start one chat per ticket, and the chat-pods skill runs the roles as subagents. Notes and task records are saved in <code>~/www/tasks</code>.</p>
   <div class="card">
     <h4>Scope</h4>
     <ul>
-      <li>Privacy first: both repos and the Telegram bot are private before anything else starts.</li>
-      <li>Two ways to start a pod, same skill: a Claude Code or Cursor chat opened in <code>~/www/workstation</code>, or a Telegram message (the bot pulls the repos and starts the same CLI).</li>
-      <li>Every new chat finds the rules, the skill, and the task folders without manual adding:
-        <ul>
-          <li>Claude Code: add <code>~/www/tasks</code> and <code>~/www/daysmartvet/jira</code> once to <code>permissions.additionalDirectories</code> in <code>~/.claude/settings.json</code>. Then every session can read and write them, whatever folder it was started in.</li>
-          <li>The workstation repo holds the instructions (CLAUDE.md, AGENTS.md, and the skill), so a new chat in that folder knows the rules at once.</li>
-          <li>Cursor: a saved multi-root workspace that lists the same folders, opened once. This needs checking in your Cursor version before you rely on it.</li>
-        </ul>
-      </li>
-      <li>Roles: Senior1, Dev1, and Tester1. Each runs as a subagent with a fresh context.</li>
-      <li>Outputs: analysis and notes go to <code>tasks/&lt;area&gt;/&lt;KEY&gt;/</code>. Images, CSV, and video made by the analysis go to <code>daysmartvet/jira/&lt;KEY&gt;/</code>, with a <code>large</code> symlink in the tasks repo.</li>
-      <li>Any file over 10 MB is added only after you say yes in the chat.</li>
-      <li>Records are <code>task.json</code> and an append-only <code>events.jsonl</code>. Pull before a task, push after your approval.</li>
-      <li>Upload to AIManage is deferred because AIManage is not built yet.</li>
+      <li>Mac only. Ubuntu and Telegram are not used in this phase.</li>
+      <li>One chat runs one pod. Each role is a subagent with a fresh context.</li>
+      <li>Roles: Senior1 (analysis and final review), Dev1 (code), and Tester1 (unit tests and Chrome UI checks). Wdio1 runs only when the prompt says wdio, webdriverio, or webdriver, and only after you say yes.</li>
+      <li>Retry limit: <code>MAX_RETRIES</code> in <code>config/settings.json</code>. Each loop has its own counter.</li>
+      <li>Folder access: Claude Code reads the tasks and jira folders through <code>additionalDirectories</code>. Cursor: check the official docs.</li>
+      <li>Outputs: notes in <code>~/www/tasks/personal</code> or <code>~/www/tasks/daysmart/jira</code>. Generated images, CSV, and video go to <code>~/www/daysmartvet/jira</code>, with a <code>large</code> symlink. Files over 10 MB need your yes.</li>
+      <li>The compare link is printed in the chat. You open the PR. Push only after your approval.</li>
     </ul>
   </div>
   <div class="diagram-box">
 <pre class="mermaid">
 flowchart TD
-  P1["You start a pod: Telegram message, or a Claude Code or Cursor chat in the workstation folder"]
-  P2{"Telegram sender allowed by numeric user ID"}
-  P3["Reject and log sender"]
-  P4["Pull workstation and tasks repos"]
-  P5{"Pull succeeded"}
-  P6["Alert: pull failed, task stopped"]
-  P7["Start Claude Code or Cursor in workstation folder with chat-pods skill"]
-  P8["Skill reads roles.json and settings.json, picks key and area, creates task folder in tasks"]
-  P9["Run roles in order as subagents: Senior1, Dev1, Tester1"]
-  P10{"Role result ok"}
-  P11{"Retry count below 3"}
-  P12["Retry count plus 1"]
-  P13["Status failed, report what failed"]
-  P14["Analysis and notes saved in tasks. Generated media saved in daysmartvet/jira, linked by large symlink"]
-  P15{"Owner approves commit and push in chat"}
-  P16["Commit and push tasks repo, events appended to events.jsonl"]
-  P17["Reply with status and compare link in Telegram or the chat"]
-  P18(["Status completed, or waiting_human"])
+  P0["You start a chat in workstation and name the ticket"]
+  P1["Pull workstation and tasks repos"]
+  P2{"Pull succeeded"}
+  P3["Blocked: tell you what failed"]
+  P4["Create task folder and task.json"]
+  P5["Senior1 writes analysis.md: root cause and what to do"]
+  P6{"You approve the analysis"}
+  P7["Dev1 codes on feature branch and writes dev-notes.md"]
+  P8{"Dev1 unclear about something"}
+  P9["Dev1 asks Senior1, one cycle counted"]
+  P10{"Senior and Dev cycles below MAX_RETRIES"}
+  P11["Tester1 writes and runs unit tests, then Chrome UI checks, writes test-notes.md"]
+  P12{"Test issue found"}
+  P13["Dev1 fixes, one cycle counted"]
+  P14{"Dev and Test cycles below MAX_RETRIES"}
+  P15["Senior1 final review"]
+  P16{"Blocking gap found"}
+  P17["Print compare link in chat"]
+  P18(["Status completed"])
+  BLK(["Status blocked: blocker.md written, you are told"])
 
-  P1 -->|"Telegram"| P2
-  P1 -->|"Claude Code or Cursor chat"| P4
+  P0 --> P1
+  P1 --> P2
   P2 -->|"no"| P3
+  P3 --> BLK
   P2 -->|"yes"| P4
   P4 --> P5
-  P5 -->|"no"| P6
-  P5 -->|"yes"| P7
+  P5 --> P6
+  P6 -->|"no, revise"| P5
+  P6 -->|"yes"| P7
   P7 --> P8
-  P8 --> P9
+  P8 -->|"no"| P11
+  P8 -->|"yes"| P9
   P9 --> P10
-  P10 -->|"no"| P11
-  P11 -->|"yes"| P12
-  P12 --> P9
-  P11 -->|"no"| P13
-  P10 -->|"yes"| P14
-  P14 --> P15
-  P15 -->|"yes"| P16
-  P16 --> P17
+  P10 -->|"yes"| P7
+  P10 -->|"no"| BLK
+  P11 --> P12
+  P12 -->|"no"| P15
+  P12 -->|"yes"| P13
+  P13 --> P14
+  P14 -->|"yes"| P7
+  P14 -->|"no"| BLK
+  P15 --> P16
+  P16 -->|"yes"| BLK
+  P16 -->|"no"| P17
   P17 --> P18
-  P15 -->|"not yet"| P18
 </pre>
   </div>
+  <p class="diagram-caption">A loop stops at <code>MAX_RETRIES</code>. Every blocker is reported to you.</p>
   <h3>Exit criteria</h3>
   <ul>
-    <li>A Claude Code chat and a Telegram message both start a pod with the skill, with no manual folder setup in a new chat.</li>
-    <li>Pull runs before each task, and a pull failure stops the task with an alert.</li>
+    <li>A new chat in <code>~/www/workstation</code> runs the full flow with no manual folder setup.</li>
+    <li>Each loop stops at the limit, and a blocker writes <code>blocker.md</code> and tells you.</li>
     <li>Each step appends one event to <code>events.jsonl</code>.</li>
-    <li>Failures retry up to 3 times, then the status becomes failed and you get the report.</li>
-    <li>A file over 10 MB is added only after your yes.</li>
-    <li>Upload to AIManage is not tested yet (deferred until AIManage exists).</li>
+    <li>The flow works in both Claude Code and Cursor.</li>
   </ul>
 </section>
 
 <section id="phase1">
-  <h2 class="section-title">5. Phase 1: Ubuntu goes live <span class="tag tag-plan">Plan</span></h2>
+  <h2 class="section-title">5. Phase 1: Telegram on the Mac <span class="tag tag-plan">Next</span></h2>
+  <p>Telegram starts pods on the Mac through the same skill. The dispatcher runs each role as a worker, and replies come back in Telegram.</p>
+  <div class="card">
+    <h4>Scope</h4>
+    <ul>
+      <li>Mac only. Ubuntu is still not used.</li>
+      <li>The Telegram bot is private: only allow-listed numeric user IDs can send commands.</li>
+      <li>Same skill, same flow, and same blocker rule as phase 0.</li>
+      <li>Each role runs as a worker, not as a chat subagent.</li>
+      <li>Blockers and compare links are sent to Telegram.</li>
+      <li>The bot token lives only in the git-ignored <code>.env</code>, never in chat or a repo.</li>
+    </ul>
+  </div>
+  <div class="diagram-box">
+<pre class="mermaid">
+flowchart TD
+  T1["You send a task to the Telegram bot"]
+  T2{"Sender allowed by numeric user ID"}
+  T3["Reject and log"]
+  T4["Dispatcher pulls both repos"]
+  T5["Senior1 writes analysis, then waits for your approval in Telegram"]
+  T6["Dev1, Tester1, and Senior1 run as workers"]
+  T7{"Any blocker"}
+  T8["Telegram: blocker summary and what you need to do"]
+  T9["Telegram: compare link"]
+
+  T1 --> T2
+  T2 -->|"no"| T3
+  T2 -->|"yes"| T4
+  T4 --> T5
+  T5 --> T6
+  T6 --> T7
+  T7 -->|"yes"| T8
+  T7 -->|"no"| T9
+</pre>
+  </div>
+  <h3>Exit criteria</h3>
+  <ul>
+    <li>A Telegram message runs the same flow as a phase 0 chat, with the same result.</li>
+    <li>A sender not on the allow-list gets no reply and is logged.</li>
+    <li>A blocker reaches Telegram with the details.</li>
+  </ul>
+</section>
+
+<section id="phase2">
+  <h2 class="section-title">6. Phase 2: Ubuntu goes live <span class="tag tag-plan">Plan</span></h2>
   <p>Ubuntu takes over the bot, pool client, workers, and repos. The JSON data is migrated to SQLite. The Mac uploads its events through the API.</p>
   <div class="card">
     <h4>Scope</h4>
@@ -679,8 +626,8 @@ flowchart TD
   </ul>
 </section>
 
-<section id="phase2">
-  <h2 class="section-title">6. Phase 2: AIManage over Tailscale <span class="tag tag-plan">Plan</span></h2>
+<section id="phase3">
+  <h2 class="section-title">7. Phase 3: AIManage over Tailscale <span class="tag tag-plan">Plan</span></h2>
   <p>The AIManage web app runs on Ubuntu and is reachable only through Tailscale. It shows live updates, and every control is also available in Telegram.</p>
   <div class="card">
     <h4>Scope</h4>
@@ -757,8 +704,8 @@ flowchart TD
   </ul>
 </section>
 
-<section id="phase3">
-  <h2 class="section-title">7. Phase 3: remote access with Cloudflare <span class="tag tag-opt">Optional</span></h2>
+<section id="phase4">
+  <h2 class="section-title">8. Phase 4: remote access with Cloudflare <span class="tag tag-opt">Optional</span></h2>
   <p>Cloudflare Tunnel lets you reach AIManage from anywhere without opening a port on your router. Cloudflare Access puts a login in front of every route.</p>
   <div class="card">
     <h4>Scope</h4>
@@ -815,13 +762,14 @@ flowchart TD
 </section>
 
 <section id="open-items">
-  <h2 class="section-title">8. Open items</h2>
+  <h2 class="section-title">9. Open items</h2>
   <div class="callout info">
     <ul>
-      <li>Tailscale, Headscale later: Tailscale is used for the private network between the Mac, Ubuntu, and the owner's phone. Headscale, the self-hosted replacement for Tailscale's coordination server, is deferred. If it is needed later, it can be added without changing the rest of the plan.</li>
-      <li>Repo growth and archiving: No size limit is set on attachments. Tasks with no activity for two months move from the active folder to an archive folder inside the tasks repo. Nothing is deleted. Git keeps every version, so the repo still grows over time. Archiving keeps the active folder small; it does not reduce the repo size.</li>
-      <li>Repo visibility: Both repositories, workstation and tasks, will be created as private repositories in the DaySmart GitHub organization before phase 0 starts. Status: not created yet.</li>
-      <li>Data policy: Decided by the owner: ticket data may be stored on Ubuntu and in the private tasks repo. The GitHub organization is the DaySmart account.</li>
+      <li>Tailscale, Headscale later: Tailscale is used for the private network between the Mac, Ubuntu, and the owner's phone. Headscale, the self-hosted replacement for Tailscale's coordination server, is deferred.</li>
+      <li>Repo growth and archiving: No size limit is set on attachments. Tasks with no activity for two months move to an archive folder inside the tasks repo. Nothing is deleted. Archiving keeps the active folder small, but git still keeps every version.</li>
+      <li>Repo visibility: both repos are private. Their names are not listed on this page.</li>
+      <li>Data policy: company ticket data may be stored on Ubuntu and in the private tasks repo, from phase 2 onward.</li>
+      <li>UI checks: Tester1 uses Claude in Chrome. Wdio1 is off unless the prompt asks for it.</li>
     </ul>
   </div>
 </section>

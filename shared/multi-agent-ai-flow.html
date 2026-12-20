@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Workstation Setup: Phases 0 to 3 (Mac, Ubuntu, AIManage, Remote)</title>
+<title>AI Workstation Setup: Phases 0 to 4 (Mac, Ubuntu, AIManage, Remote)</title>
 <style>
   :root {
     --bg: #0f172a; --surface: #1e293b; --surface-alt: #273549; --border: #334155;
@@ -222,9 +222,9 @@
   <ul>
     <li><a class="nav-item" href="#folders" data-label="Folder layout"><span class="nav-num">F</span><span class="nav-label">Folder layout</span></a></li>
     <li><a class="nav-item" href="#phase-0" data-label="Phase 0 Mac only"><span class="nav-num">0</span><span class="nav-label">Phase 0: Mac only</span></a></li>
-    <li><a class="nav-item" href="#phase-1" data-label="Phase 1 Ubuntu live"><span class="nav-num">1</span><span class="nav-label">Phase 1: Ubuntu live</span></a></li>
-    <li><a class="nav-item" href="#phase-2" data-label="Phase 2 AIManage over Tailscale"><span class="nav-num">2</span><span class="nav-label">Phase 2: AIManage</span></a></li>
-    <li><a class="nav-item" href="#phase-3" data-label="Phase 3 Remote access"><span class="nav-num">3</span><span class="nav-label">Phase 3: Remote</span></a></li>
+    <li><a class="nav-item" href="#phase-2" data-label="Phase 2 Ubuntu live"><span class="nav-num">1</span><span class="nav-label">Phase 2: Ubuntu live</span></a></li>
+    <li><a class="nav-item" href="#phase-3" data-label="Phase 3 AIManage over Tailscale"><span class="nav-num">2</span><span class="nav-label">Phase 3: AIManage</span></a></li>
+    <li><a class="nav-item" href="#phase-4" data-label="Phase 4 Remote access"><span class="nav-num">3</span><span class="nav-label">Phase 4: Remote</span></a></li>
     <li><a class="nav-item" href="#installed" data-label="What is installed where"><span class="nav-num">S</span><span class="nav-label">What is installed</span></a></li>
     <li><a class="nav-item" href="#open-items" data-label="Decisions and open items"><span class="nav-num">D</span><span class="nav-label">Decisions</span></a></li>
   </ul>
@@ -252,17 +252,17 @@
 <main>
   <header>
     <span class="badge">Phase 0: Mac only</span>
-    <span class="badge badge-ubuntu">Phase 1: Ubuntu live</span>
-    <span class="badge badge-purple">Phase 2: AIManage over Tailscale</span>
-    <span class="badge badge-green">Phase 3: Cloudflare Access</span>
-    <h1>AI Workstation Setup: Phases 0 to 3</h1>
-    <p>Step-by-step setup for the private AI workstation. Ubuntu hosts the database, the AIManage web app, the Telegram bot, the workers, and both repos once it goes live. In phase 0 the Mac creates pods, either from Telegram or from Claude Code or Cursor in the workstation folder, and it joins as a second host from phase 1. Everything stays private: two private GitHub repos, a Telegram bot that only answers allow-listed user IDs, and no open router ports. Tick each step as you finish it. Related page: <a href="multi-agent-ai.html">multi-agent-ai.html</a>.</p>
+    <span class="badge badge-ubuntu">Phase 2: Ubuntu live</span>
+    <span class="badge badge-purple">Phase 3: AIManage over Tailscale</span>
+    <span class="badge badge-green">Phase 4: Cloudflare Access</span>
+    <h1>AI Workstation Setup: Phases 0 to 4</h1>
+    <p>Step-by-step setup for the private AI workstation. Ubuntu hosts the database, the AIManage web app, the Telegram bot, the workers, and both repos once it goes live. In phase 0 the Mac creates pods from Claude Code or Cursor in the workstation folder. Telegram comes in phase 1, and Ubuntu joins in phase 2. Everything stays private: two private GitHub repos, a Telegram bot that only answers allow-listed user IDs, and no open router ports. Tick each step as you finish it. Related page: <a href="multi-agent-ai.html">multi-agent-ai.html</a>.</p>
     <div class="header-actions">
       <a class="btn btn-primary" href="multi-agent-ai.html">Open AIManage plan</a>
       <a class="btn btn-ghost" href="multi-agent-ai.html">Open multi-agent docs</a>
       <a class="btn btn-ghost" href="#folders">Folder layout</a>
       <a class="btn btn-ghost" href="#phase-0">Phase 0</a>
-      <a class="btn btn-ghost" href="#phase-1">Phase 1</a>
+      <a class="btn btn-ghost" href="#phase-2">Phase 2</a>
       <button class="btn-ghost" type="button" onclick="toggleCompact()">Toggle compact panel</button>
       <span id="copy-toast" style="color:var(--success);font-size:0.85rem;display:none;align-self:center;">Copied!</span>
     </div>
@@ -271,10 +271,10 @@
   <section id="folders">
     <h2 class="section-title">Folder layout (both machines)</h2>
     <div class="card">
-      <p><strong>Recommendation:</strong> keep the two git repos in <code>~/www</code>, matching your existing habit, and keep all runtime data in <code>~/ai-workstation</code>. Both machines use the same names. On Ubuntu, <code>~</code> means <code>/home/your-user</code>.</p>
+      <p><strong>Recommendation:</strong> keep the two git repos in <code>~/www</code>, matching your existing habit, and keep all runtime data in <code>~/www/workstation/runtime</code>. Both machines use the same names. On Ubuntu, <code>~</code> means <code>/home/your-user</code>.</p>
       <ul>
         <li><code>~/www/workstation</code> and <code>~/www/tasks</code> are git repos. Only code, rules, config, task records, event logs, and attachments go here.</li>
-        <li><code>~/ai-workstation</code> holds data that is never committed: pods, logs, the database, <code>.env</code>, and the job queue. Git ignores it.</li>
+        <li><code>~/www/workstation/runtime</code> holds data that is never committed: pods, logs, the database, <code>.env</code>, and the job queue. Git ignores it.</li>
         <li>Do not use <code>~/Documents</code> or <code>~/Desktop</code> on macOS. iCloud Drive can sync those folders, move files out of place, or lock them. A git repo or a SQLite database that gets locked or half-synced can break or corrupt. <code>~/www</code> sits directly in your home folder, outside those two folders, so iCloud Desktop and Documents sync does not touch it.</li>
       </ul>
     </div>
@@ -293,7 +293,7 @@
       CO-0001/                  company work that is not in Jira
     archive/                    tasks older than 2 months are moved here, never deleted
 
-~/ai-workstation/               runtime data, never committed to git
+~/www/workstation/runtime/               runtime data, never committed to git
   .env                          bot token and allow-list, chmod 600
   bin/                          dispatcher and pool client start scripts
   config/agents/                role files: Senior1.json, Dev1.json, Tester1.json
@@ -306,31 +306,31 @@
   workstation/                  git clone (private)
   tasks/                        git clone (private)
 
-~/ai-workstation/               same layout as the Mac
+~/www/workstation/runtime/               same layout as the Mac
   .env                          copied from the Mac, chmod 600, never committed
   bin/  config/agents/  pods/  logs/  queue/  db/</pre>
-    <div class="note"><strong>Git ignore:</strong> both repos ignore <code>.env</code>, <code>pods/</code>, <code>logs/</code>, <code>queue/</code>, and <code>db/</code>. Those live only in <code>~/ai-workstation</code>.</div>
+    <div class="note"><strong>Git ignore:</strong> both repos ignore <code>.env</code>, <code>pods/</code>, <code>logs/</code>, <code>queue/</code>, and <code>db/</code>. Those live only in <code>~/www/workstation/runtime</code>.</div>
   </section>
 
   <section id="phase-0">
-    <h2 class="section-title">Phase 0: Mac only</h2>
+    <h2 class="section-title">Phase 0: Mac only, Claude Code or Cursor</h2>
     <div class="phase-banner">
       <span class="badge">Mac only</span>
-      <span style="font-size:0.9rem;color:var(--text-muted);">The Mac is the only host. The channel you start from creates the pod: a Telegram message creates it through the bot, and a Claude Code or Cursor chat in the workstation folder creates it there. Data is JSON files and append-only event logs. Ubuntu is not involved yet. The repos are created later, so push comes last.</span>
+      <span style="font-size:0.9rem;color:var(--text-muted);">The Mac is the only host. A Claude Code or Cursor chat in the workstation folder creates the pod. Telegram comes in phase 1. Data is JSON files and append-only event logs. Ubuntu is not involved yet. The repos are created later, so push comes last.</span>
     </div>
     <p class="phase-progress">Phase 0 progress: <span id="phase-p0-text">0 / 0</span></p>
 
     <div class="card" id="choose-path" style="border-left:5px solid var(--accent);">
       <h3>Choose a path</h3>
       <ul>
-        <li><strong>Path A: chat-first (Claude Code or Cursor on the Mac).</strong> The quickest way to start. It needs no dispatcher. You open the workstation folder, start a fresh chat for each role, and the chat-pods skill runs the pod. The mobile apps are optional.</li>
-        <li><strong>Path B: Telegram or CLI (dispatcher).</strong> Telegram or the CLI starts the dispatcher, which runs the same skill automatically. Required for the automated rules: the hard 3-retry cap, leases, the @mac fallback, and guarded shutdown. Code has to enforce these. A prompt alone should not be trusted to enforce them.</li>
+        <li><strong>Path A: chat (Claude Code or Cursor on the Mac, phase 0).</strong> The quickest way to start. It needs no dispatcher. You open the workstation folder, start a fresh chat for each role, and the chat-pods skill runs the pod. The mobile apps are optional.</li>
+        <li><strong>Path B: dispatcher (Telegram, phase 1).</strong> The dispatcher runs the same skill from Telegram. Its setup is in phase 1. The tool install steps are needed for both paths.</li>
         <li>Both paths use the same workstation rules and the same tasks repo layout. Moving from Path A to Path B later needs no rework.</li>
       </ul>
     </div>
 
     <h3 id="path-a">Path A: chat-first (Claude Code or Cursor)</h3>
-    <p>Each role runs in its own fresh chat, and each role reads only its own files. The files in the tasks repo carry the hand-off between roles, not the chat history. The steps below are checklist items. Tick each one as you finish it.</p>
+    <p>One chat runs one pod. Roles run as subagents with a fresh context, and each reads only its own files. The task folder carries the hand-off between roles. The steps below are checklist items. Tick each one as you finish it.</p>
 
     <div class="step-card" id="pa-1" data-phase="0" data-status="pending">
       <div class="step-header">
@@ -435,57 +435,50 @@ touch ~/www/tasks/personal/TEST-001/test-notes.md</pre></div>
 A new Claude Code chat started in another folder can read ~/www/tasks: yes / no</pre></div>
     </div>
 
-    <div class="step-card" id="pa-5" data-phase="0" data-status="pending">
+        <div class="step-card" id="pa-5" data-phase="0" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
           <input type="checkbox" class="step-checkbox" aria-label="Mark step A.5 complete" onchange="toggleStep('pa-5', this.checked)">
-          <span class="step-title">Step A.5: Write the 3-retry limit into the rule file</span>
+          <span class="step-title">Step A.5: Check the retry limit in config/settings.json</span>
         </div>
         <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-pa-5">Pending</span></div>
       </div>
-      <p>Add this rule to the file you picked in step A.3. In Path A it is a guide that the role follows. It is not a hard cap. The hard cap is enforced only in Path B.</p>
-      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>Retry rule: each loop allows 3 tries.
-After the 3rd failed try, stop. Write the failure to the role's notes file
-(dev-notes.md or test-notes.md). Report to the human and wait.
-Do not try again on your own.</pre></div>
-      <div class="verify"><h4>Verify</h4><pre>grep -n "3 tries" ~/www/workstation/.cursor/rules/chat-pods.mdc    # or the SKILL.md path for option 2</pre></div>
+      <p>The skill reads <code>limits.max_retries</code> from <code>~/www/workstation/config/settings.json</code>. It is 3 now. Each loop (Senior and Dev, and Dev and Test) has its own counter. At the limit, the task is blocked and you are told.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>python3 -c "import json;print(json.load(open('/Users/vsdev/www/workstation/config/settings.json'))['limits']['max_retries'])"</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>3</pre></div>
     </div>
 
-    <div class="step-card" id="pa-6" data-phase="0" data-status="pending">
+        <div class="step-card" id="pa-6" data-phase="0" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
           <input type="checkbox" class="step-checkbox" aria-label="Mark step A.6 complete" onchange="toggleStep('pa-6', this.checked)">
-          <span class="step-title">Step A.6: Dry run with TEST-001, one fresh chat per role</span>
+          <span class="step-title">Step A.6: Dry run with TEST-001, one chat</span>
         </div>
         <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-pa-6">Pending</span></div>
       </div>
       <ol>
-        <li>In Claude Code or Cursor, opened in <code>~/www/workstation</code>, start a new chat for the task <code>TEST-001</code>.</li>
-        <li>Open a new chat and run <strong>Senior1</strong> on TEST-001. When it finishes, confirm that <code>tasks/personal/TEST-001/analysis.md</code> is written. It stops there and waits for your approval. Then close the chat.</li>
-        <li>Open a new chat, not the Senior1 chat, and run <strong>Dev1</strong>. Confirm that its first reply says it read <code>analysis.md</code>.</li>
+        <li>In Claude Code or Cursor, opened in <code>~/www/workstation</code>, start a new chat and name the task <code>TEST-001</code>.</li>
+        <li>Senior1 writes <code>tasks/personal/TEST-001/analysis.md</code> and waits for your approval.</li>
+        <li>Approve. Dev1, Tester1, and Senior1 run in the same chat as subagents. Check each notes file.</li>
       </ol>
-      <p>Confirm that the chat wrote to <code>~/www/tasks/personal/TEST-001</code> on this Mac.</p>
-      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># on the Mac, after Senior1 finishes
-ls -l ~/www/tasks/personal/TEST-001/analysis.md
-head -n 20 ~/www/tasks/personal/TEST-001/analysis.md
-
-# after Dev1 finishes
-tail -n 5 ~/www/tasks/personal/TEST-001/dev-notes.md</pre></div>
-      <div class="verify"><h4>Verify</h4><pre>analysis.md exists after Senior1: yes / no
-Dev1 read analysis.md in its own new chat: yes / no</pre></div>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>ls -l ~/www/tasks/personal/TEST-001/
+head -n 20 ~/www/tasks/personal/TEST-001/analysis.md</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>analysis.md exists: yes / no
+Compare link printed at the end: yes / no</pre></div>
     </div>
 
-    <div class="step-card" id="pa-7" data-phase="0" data-status="pending">
+        <div class="step-card" id="pa-7" data-phase="0" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
           <input type="checkbox" class="step-checkbox" aria-label="Mark step A.7 complete" onchange="toggleStep('pa-7', this.checked)">
-          <span class="step-title">Step A.7: Verify that each role starts in a fresh chat and reads only its own files</span>
+          <span class="step-title">Step A.7: Check that the flow and blockers work</span>
         </div>
         <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-pa-7">Pending</span></div>
       </div>
-      <p>Check each role against its row in the table in step A.3. Senior1 reads the ticket and the repo. Dev1 reads only <code>analysis.md</code>. Tester1 reads <code>analysis.md</code>, <code>dev-notes.md</code>, and the git diff. Wdio1 reads only <code>test-notes.md</code> and <code>analysis.md</code>. No role gets another role's chat pasted into its first message.</p>
-      <div class="verify"><h4>Verify</h4><pre>Each role opened a new chat: yes / no
-Each role read only its own input files: yes / no</pre></div>
+      <p>Check the flow: Senior1, then Dev1, then Tester1, then Senior1, then the compare link. A loop stops at <code>max_retries</code>. A blocker writes <code>blocker.md</code>, sets status <code>blocked</code>, and tells you in chat.</p>
+      <div class="verify"><h4>Verify</h4><pre>Senior and Dev loop stops at the limit: yes / no
+Dev and Test loop stops at the limit: yes / no
+blocker.md written when blocked: yes / no</pre></div>
     </div>
 
     <div class="card" id="path-a-skill">
@@ -495,8 +488,8 @@ Each role read only its own input files: yes / no</pre></div>
       <p><strong>Variant B, automatic next chat (not built).</strong> A chat cannot open a new chat by itself. This variant needs the headless CLI path (Path B), which starts each role as a separate run.</p>
     </div>
 
-    <h3 id="path-b">Path B: workstation CLI (dispatcher)</h3>
-    <p>Telegram or the CLI starts the dispatcher. It pulls both repos and runs the chat-pods skill for each role. The steps below are the CLI path. They are required for the automated rules: the hard 3-retry cap, leases, the @mac fallback, and guarded shutdown.</p>
+    <h3 id="path-b">Path B: tools and folders (dispatcher in phase 1)</h3>
+    <p>The dispatcher runs the chat-pods skill from Telegram in phase 1. The steps below install the tools and create the folders. The Telegram steps are in phase 1.</p>
 
     <div class="step-card" id="p0-1" data-phase="0" data-status="pending">
       <div class="step-header">
@@ -561,130 +554,74 @@ claude                              # first run opens the login flow</pre></div>
       <div class="verify"><h4>Verify</h4><pre>claude --version</pre></div>
     </div>
 
-    <div class="step-card" id="p0-5" data-phase="0" data-status="pending">
+        <div class="step-card" id="p0-5" data-phase="0" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
           <input type="checkbox" class="step-checkbox" aria-label="Mark step 0.5 complete" onchange="toggleStep('p0-5', this.checked)">
-          <span class="step-title">Step 0.5: Create the ~/www and ~/ai-workstation folders</span>
+          <span class="step-title">Step 0.5: Create the tasks and runtime folders</span>
         </div>
         <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p0-5">Pending</span></div>
       </div>
-      <p>Create the folder tree from the layout section. The tasks folder is a plain folder for now. Run <code>git init</code> or clone it later, once the GitHub repo exists. Keep the runtime folder private with mode 700.</p>
-      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>mkdir -p ~/www/tasks/records ~/www/tasks/archive
-mkdir -p ~/www/workstation
-mkdir -p ~/ai-workstation/{bin,config/agents,pods,logs,queue,db}
-chmod 700 ~/ai-workstation</pre></div>
-      <div class="verify"><h4>Verify</h4><pre>ls ~/www ~/ai-workstation</pre></div>
+      <p>Runtime data (pod state, logs, and <code>.env</code>) lives inside the workstation repo, in a folder that git ignores. Keep it private.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>mkdir -p ~/www/tasks/personal ~/www/tasks/daysmart/jira ~/www/tasks/archive
+mkdir -p ~/www/workstation/runtime/pods
+chmod 700 ~/www/workstation/runtime</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>ls ~/www/tasks ~/www/workstation/runtime</pre></div>
     </div>
 
-    <div class="step-card" id="p0-6" data-phase="0" data-status="pending">
+    
+    
+        <div class="step-card" id="p0-6" data-phase="0" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
           <input type="checkbox" class="step-checkbox" aria-label="Mark step 0.6 complete" onchange="toggleStep('p0-6', this.checked)">
-          <span class="step-title">Step 0.6: Create the Telegram bot and store its token in .env</span>
+          <span class="step-title">Step 0.6: Define the roles in config/roles.json</span>
         </div>
         <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p0-6">Pending</span></div>
       </div>
-      <p>In Telegram, open <strong>@BotFather</strong>, send <code>/newbot</code>, and follow its prompts. BotFather returns a token. Put it only in <code>~/ai-workstation/.env</code>. Never paste the token into chat, a web page, a repo, or a screenshot. Lock the file to your user.</p>
-      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>touch ~/ai-workstation/.env
-chmod 600 ~/ai-workstation/.env
-nano ~/ai-workstation/.env
-# add one line (name must match your bot code):
-# TELEGRAM_BOT_TOKEN=paste-token-here</pre></div>
-      <div class="verify"><h4>Verify</h4><pre>ls -l ~/ai-workstation/.env         # expect -rw------- (owner only)</pre></div>
+      <p>All roles live in one file: <code>~/www/workstation/config/roles.json</code>. Senior1, Dev1, and Tester1 are on. Wdio1 is on, but it runs only when the prompt contains <code>wdio</code>, <code>webdriverio</code>, or <code>webdriver</code>, and it asks you first.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>python3 -m json.tool ~/www/workstation/config/roles.json &gt; /dev/null &amp;&amp; echo ok</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>ok</pre></div>
     </div>
 
-    <div class="step-card" id="p0-7" data-phase="0" data-status="pending">
+        <div class="step-card" id="p0-7" data-phase="0" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
           <input type="checkbox" class="step-checkbox" aria-label="Mark step 0.7 complete" onchange="toggleStep('p0-7', this.checked)">
-          <span class="step-title">Step 0.7: Set the allow-list to your numeric Telegram user ID</span>
+          <span class="step-title">Step 0.7: Create the pod folders</span>
         </div>
         <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p0-7">Pending</span></div>
       </div>
-      <p>The bot must answer only your numeric user ID. Messages from any other ID are ignored. Message the bot once, then read your ID from the Telegram Bot API <code>getUpdates</code> response (check the Bot API docs). Load the token from <code>.env</code> so it is not typed on the command line.</p>
-      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># add to ~/ai-workstation/.env (name must match your bot code)
-# ALLOWED_TELEGRAM_USER_IDS=123456789
-
-# read your numeric ID after messaging the bot once
-set -a; . ~/ai-workstation/.env; set +a
-curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getUpdates"
-# look for message.from.id in the output</pre></div>
-      <div class="verify"><h4>Verify</h4><pre>Send a message to the bot from an account that is NOT on the list: no reply.
-Send from your own account: the bot replies.</pre></div>
+      <p>Runtime state for a pod goes under <code>~/www/workstation/runtime/pods/KEY</code>. Task notes and <code>task.json</code> go in the tasks repo.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>mkdir -p ~/www/workstation/runtime/pods/TEST-001
+mkdir -p ~/www/tasks/personal/TEST-001</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>ls ~/www/tasks/personal/TEST-001</pre></div>
     </div>
 
+    
     <div class="step-card" id="p0-8" data-phase="0" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
           <input type="checkbox" class="step-checkbox" aria-label="Mark step 0.8 complete" onchange="toggleStep('p0-8', this.checked)">
-          <span class="step-title">Step 0.8: Define the role files Senior1, Dev1, and Tester1</span>
+          <span class="step-title">Step 0.8: Confirm the JSON and event log files were written</span>
         </div>
         <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p0-8">Pending</span></div>
       </div>
-      <p>Each role is a JSON file in <code>~/ai-workstation/config/agents/</code>. The <code>runner</code> field names the AI runner for that role: <code>cursor-agent</code> or <code>claude-code</code>. The values below are examples. Pick what suits each role, and keep the names that your dispatcher reads.</p>
-      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>~/ai-workstation/config/agents/Senior1.json
-{
-  "name": "Senior1",
-  "role": "senior",
-  "runner": "claude-code",
-  "host": "mac",
-  "enabled": true
-}
-
-~/ai-workstation/config/agents/Dev1.json      role "dev",    runner "cursor-agent"
-~/ai-workstation/config/agents/Tester1.json   role "tester", runner "claude-code"</pre></div>
-      <div class="verify"><h4>Verify</h4><pre>for f in ~/ai-workstation/config/agents/*.json; do python3 -m json.tool "$f" &gt; /dev/null &amp;&amp; echo "ok $f"; done</pre></div>
+      <p>After the dry run, the task folder should hold a valid <code>task.json</code> and an <code>events.jsonl</code> with new lines. Each event line is one JSON object, and the event numbers only go up.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>ls ~/www/tasks/personal/TEST-001/
+python3 -m json.tool ~/www/tasks/personal/TEST-001/task.json &gt; /dev/null &amp;&amp; echo "task.json ok"
+tail -n 3 ~/www/tasks/personal/TEST-001/events.jsonl</pre></div>
     </div>
 
     <div class="step-card" id="p0-9" data-phase="0" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
           <input type="checkbox" class="step-checkbox" aria-label="Mark step 0.9 complete" onchange="toggleStep('p0-9', this.checked)">
-          <span class="step-title">Step 0.9: Create the pod folder structure</span>
+          <span class="step-title">Step 0.9: Push to the tasks repo after the task completes</span>
         </div>
         <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p0-9">Pending</span></div>
       </div>
-      <p>Each task gets a pod folder under <code>~/ai-workstation/pods/</code> while it runs. The pod holds a working copy and its runner logs. The task record and event log stay in the tasks folder, so they can be pushed to GitHub.</p>
-      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>mkdir -p ~/ai-workstation/pods/TEST-001/{workspace,logs}
-mkdir -p ~/www/tasks/records/TEST-001/attachments
-# pods/ is runtime only and is not committed</pre></div>
-    </div>
-
-    <div class="step-card" id="p0-10" data-phase="0" data-status="pending">
-      <div class="step-header">
-        <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 0.10 complete" onchange="toggleStep('p0-10', this.checked)">
-          <span class="step-title">Step 0.10: Run a first dry run from Telegram</span>
-        </div>
-        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p0-10">Pending</span></div>
-      </div>
-      <p>Send a dry-run task to the bot from the allow-listed account. Use the command your dispatcher documents. Example: <code>TEST-001 dry-run</code>. The bot should reply in the chat. A dry run does not change real work.</p>
-    </div>
-
-    <div class="step-card" id="p0-11" data-phase="0" data-status="pending">
-      <div class="step-header">
-        <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 0.11 complete" onchange="toggleStep('p0-11', this.checked)">
-          <span class="step-title">Step 0.11: Confirm the JSON and event log files were written</span>
-        </div>
-        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p0-11">Pending</span></div>
-      </div>
-      <p>After the dry run, the task folder should hold a valid <code>task.json</code> and an <code>events.jsonl</code> with new lines. Each event line is one JSON object, and the event numbers only go up.</p>
-      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>ls ~/www/tasks/records/TEST-001/
-python3 -m json.tool ~/www/tasks/records/TEST-001/task.json &gt; /dev/null &amp;&amp; echo "task.json ok"
-tail -n 3 ~/www/tasks/records/TEST-001/events.jsonl</pre></div>
-    </div>
-
-    <div class="step-card" id="p0-12" data-phase="0" data-status="pending">
-      <div class="step-header">
-        <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 0.12 complete" onchange="toggleStep('p0-12', this.checked)">
-          <span class="step-title">Step 0.12: Push to the tasks repo after the task completes (once the repo exists)</span>
-        </div>
-        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p0-12">Pending</span></div>
-      </div>
-      <p>This step waits for the private <code>tasks</code> repo in the DaySmart GitHub organization. The rule for both machines: pull before a task starts, push after it completes. Do not tick this step until the repo exists and the first push works.</p>
+      <p>This step waits for the private <code>tasks</code> repo. The rule for both machines: pull before a task starts, push after it completes. Do not tick this step until the repo exists and the first push works.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># only after the private repo exists on GitHub
 cd ~/www/tasks
 git pull --rebase
@@ -693,24 +630,79 @@ git commit -m "TEST-001 completed"
 git push</pre></div>
     </div>
 
-    <div class="verify"><h4>Phase 0 verify</h4><pre>ls -l ~/ai-workstation/.env &amp;&amp; ls ~/www/tasks/records/TEST-001 &amp;&amp; tail -n 3 ~/www/tasks/records/TEST-001/events.jsonl</pre></div>
+    <div class="verify"><h4>Phase 0 verify</h4><pre>ls -l ~/www/workstation/dispatcher/.env &amp;&amp; ls ~/www/tasks/personal/TEST-001 &amp;&amp; tail -n 3 ~/www/tasks/personal/TEST-001/events.jsonl</pre></div>
   </section>
 
   <section id="phase-1">
-    <h2 class="section-title">Phase 1: Ubuntu goes live</h2>
+    <h2 class="section-title">Phase 1: Telegram on the Mac</h2>
+    <div class="phase-banner">
+      <span class="badge">Mac only</span>
+      <span style="font-size:0.9rem;color:var(--text-muted);">Telegram starts pods through the same skill, run by the dispatcher on the Mac. Ubuntu is not used yet.</span>
+    </div>
+    <p class="phase-progress">Phase 1 progress: <span id="phase-p1-text">0 / 0</span></p>
+
+<div class="step-card" id="p1-1" data-phase="1" data-status="pending">
+      <div class="step-header">
+        <div class="step-title-wrap">
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.1 complete" onchange="toggleStep('p1-1', this.checked)">
+          <span class="step-title">Step 1.1: Create the Telegram bot and store its token in .env</span>
+        </div>
+        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p1-1">Pending</span></div>
+      </div>
+      <p>In Telegram, open <strong>@BotFather</strong>, send <code>/newbot</code>, and follow its prompts. BotFather returns a token. Put it only in <code>~/www/workstation/dispatcher/.env</code>. Never paste the token into chat, a web page, a repo, or a screenshot. Lock the file to your user.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>touch ~/www/workstation/dispatcher/.env
+chmod 600 ~/www/workstation/dispatcher/.env
+nano ~/www/workstation/dispatcher/.env
+# add one line (name must match your bot code):
+# TELEGRAM_BOT_TOKEN=paste-token-here</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>ls -l ~/www/workstation/dispatcher/.env         # expect -rw------- (owner only)</pre></div>
+    </div>
+<div class="step-card" id="p1-2" data-phase="1" data-status="pending">
+      <div class="step-header">
+        <div class="step-title-wrap">
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.2 complete" onchange="toggleStep('p1-2', this.checked)">
+          <span class="step-title">Step 1.2: Set the allow-list to your numeric Telegram user ID</span>
+        </div>
+        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p1-2">Pending</span></div>
+      </div>
+      <p>The bot must answer only your numeric user ID. Messages from any other ID are ignored. Message the bot once, then read your ID from the Telegram Bot API <code>getUpdates</code> response (check the Bot API docs). Load the token from <code>.env</code> so it is not typed on the command line.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># add to ~/www/workstation/dispatcher/.env (name must match your bot code)
+# ALLOWED_TELEGRAM_USER_IDS=123456789
+
+# read your numeric ID after messaging the bot once
+set -a; . ~/www/workstation/dispatcher/.env; set +a
+curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getUpdates"
+# look for message.from.id in the output</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>Send a message to the bot from an account that is NOT on the list: no reply.
+Send from your own account: the bot replies.</pre></div>
+    </div>
+<div class="step-card" id="p1-3" data-phase="1" data-status="pending">
+      <div class="step-header">
+        <div class="step-title-wrap">
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.3 complete" onchange="toggleStep('p1-3', this.checked)">
+          <span class="step-title">Step 1.3: Run a first dry run from Telegram</span>
+        </div>
+        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p1-3">Pending</span></div>
+      </div>
+      <p>Send a dry-run task to the bot from the allow-listed account. Use the command your dispatcher documents. Example: <code>TEST-001 dry-run</code>. The bot should reply in the chat. A dry run does not change real work.</p>
+    </div>
+  </section>
+
+  <section id="phase-2">
+    <h2 class="section-title">Phase 2: Ubuntu goes live</h2>
     <div class="phase-banner ubuntu">
       <span class="badge badge-ubuntu">Ubuntu 24.04 LTS Desktop</span>
       <span style="font-size:0.9rem;color:var(--text-muted);">Ubuntu joins as the main host. It runs the database, the Telegram bot, the workers, and both repos. Data moves from JSON to SQLite. Tailscale links the Mac, Ubuntu, and your phone. When Ubuntu is off, it stays off until you power it on by hand. Architecture: <a href="multi-agent-ai.html">multi-agent-ai.html</a>.</span>
     </div>
-    <p class="phase-progress">Phase 1 progress: <span id="phase-p1-text">0 / 0</span></p>
+    <p class="phase-progress">Phase 2 progress: <span id="phase-p2-text">0 / 0</span></p>
 
-    <div class="step-card" id="p1-1" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-1" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.1 complete" onchange="toggleStep('p1-1', this.checked)">
-          <span class="step-title">Step 1.1: Install Ubuntu 24.04 LTS Desktop and apply updates</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.1 complete" onchange="toggleStep('p2-1', this.checked)">
+          <span class="step-title">Step 2.1: Install Ubuntu 24.04 LTS Desktop and apply updates</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-1">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-1">Pending</span></div>
       </div>
       <p>Install Ubuntu 24.04 LTS Desktop from the official Ubuntu installer. Use the Desktop edition so Cursor and Chrome run with a window. Then apply updates and reboot.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>sudo apt update
@@ -719,13 +711,13 @@ sudo reboot</pre></div>
       <div class="verify"><h4>Verify</h4><pre>lsb_release -a                       # expect Ubuntu 24.04 LTS</pre></div>
     </div>
 
-    <div class="step-card" id="p1-2" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-2" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.2 complete" onchange="toggleStep('p1-2', this.checked)">
-          <span class="step-title">Step 1.2: Install Tailscale on Ubuntu and approve the device</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.2 complete" onchange="toggleStep('p2-2', this.checked)">
+          <span class="step-title">Step 2.2: Install Tailscale on Ubuntu and approve the device</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-2">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-2">Pending</span></div>
       </div>
       <p>Install Tailscale with the official install script, then bring the node up. Sign in with the same Tailscale account as the Mac and phone. Approve the new device in the Tailscale admin console. No router ports are opened.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>curl -fsSL https://tailscale.com/install.sh | sh
@@ -736,26 +728,26 @@ sudo tailscale up
 tailscale ip -4                     # note the 100.x.y.z address for later steps</pre></div>
     </div>
 
-    <div class="step-card" id="p1-3" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-3" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.3 complete" onchange="toggleStep('p1-3', this.checked)">
-          <span class="step-title">Step 1.3: Join the Mac to the same Tailscale network</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.3 complete" onchange="toggleStep('p2-3', this.checked)">
+          <span class="step-title">Step 2.3: Join the Mac to the same Tailscale network</span>
         </div>
-        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p1-3">Pending</span></div>
+        <div class="step-tags"><span class="where where-mac">Mac</span><span class="status-pill pill-pending" id="pill-p3-3">Pending</span></div>
       </div>
       <p>Install the Tailscale app on the Mac from the official site or the App Store. Sign in with the same account as Ubuntu. Approve the device if the admin console asks.</p>
       <div class="verify"><h4>Verify</h4><pre>tailscale ip -4                     # the Mac gets its own 100.x.y.z address
 ping -c 2 &lt;ubuntu-tailscale-ip&gt;     # Mac reaches Ubuntu over Tailscale</pre></div>
     </div>
 
-    <div class="step-card" id="p1-4" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-4" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.4 complete" onchange="toggleStep('p1-4', this.checked)">
-          <span class="step-title">Step 1.4: Install Node.js 20+, git, GitHub CLI, and Chrome</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.4 complete" onchange="toggleStep('p2-4', this.checked)">
+          <span class="step-title">Step 2.4: Install Node.js 20+, git, GitHub CLI, and Chrome</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-4">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-4">Pending</span></div>
       </div>
       <p>Install the same tools as on the Mac. Node.js and Chrome install methods change over time, so use the official Node.js and Google Chrome pages. Chrome is used by Tester1 for browser checks. Git and gh come from Ubuntu packages.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>sudo apt install -y git gh
@@ -765,13 +757,13 @@ ping -c 2 &lt;ubuntu-tailscale-ip&gt;     # Mac reaches Ubuntu over Tailscale</p
 google-chrome --version             # or chromium, if you used that instead</pre></div>
     </div>
 
-    <div class="step-card" id="p1-5" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-5" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.5 complete" onchange="toggleStep('p1-5', this.checked)">
-          <span class="step-title">Step 1.5: Create the SSH key for GitHub on Ubuntu and add it</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.5 complete" onchange="toggleStep('p2-5', this.checked)">
+          <span class="step-title">Step 2.5: Create the SSH key for GitHub on Ubuntu and add it</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-5">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-5">Pending</span></div>
       </div>
       <p>Same method as step 0.2. Use a separate key for this machine, with a different title.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>ssh-keygen -t ed25519 -C "your-github-email"
@@ -782,15 +774,15 @@ gh ssh-key add ~/.ssh/id_ed25519.pub --title "ubuntu-workstation"</pre></div>
       <div class="verify"><h4>Verify</h4><pre>ssh -T git@github.com               # expect a greeting with your username</pre></div>
     </div>
 
-    <div class="step-card" id="p1-6" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-6" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.6 complete" onchange="toggleStep('p1-6', this.checked)">
-          <span class="step-title">Step 1.6: Clone both private repos into ~/www</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.6 complete" onchange="toggleStep('p2-6', this.checked)">
+          <span class="step-title">Step 2.6: Clone both private repos into ~/www</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-6">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-6">Pending</span></div>
       </div>
-      <p>Clone <code>workstation</code> and <code>tasks</code> from the private DaySmart GitHub organization. Replace <code>&lt;org&gt;</code> with the organization name. This step needs both repos to exist (see step 0.12).</p>
+      <p>Clone <code>workstation</code> and <code>tasks</code> from their private GitHub repos. This step needs both repos to exist (see step 0.9).</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>mkdir -p ~/www &amp;&amp; cd ~/www
 git clone git@github.com:&lt;org&gt;/workstation.git
 git clone git@github.com:&lt;org&gt;/tasks.git</pre></div>
@@ -798,13 +790,13 @@ git clone git@github.com:&lt;org&gt;/tasks.git</pre></div>
 git -C ~/www/tasks status</pre></div>
     </div>
 
-    <div class="step-card" id="p1-7" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-7" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.7 complete" onchange="toggleStep('p1-7', this.checked)">
-          <span class="step-title">Step 1.7: Install and log in to the Cursor Agent CLI and Claude Code CLI on Ubuntu</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.7 complete" onchange="toggleStep('p2-7', this.checked)">
+          <span class="step-title">Step 2.7: Install and log in to the Cursor Agent CLI and Claude Code CLI on Ubuntu</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-7">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-7">Pending</span></div>
       </div>
       <p>Same two runners as on the Mac, both headless. Log in once on Ubuntu. Check the official docs for each install method first.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># follow the same steps as 0.3 and 0.4, using the official docs for each
@@ -814,74 +806,74 @@ claude</pre></div>
 claude --version</pre></div>
     </div>
 
-    <div class="step-card" id="p1-8" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-8" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.8 complete" onchange="toggleStep('p1-8', this.checked)">
-          <span class="step-title">Step 1.8: Create ~/ai-workstation on Ubuntu with the same layout</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.8 complete" onchange="toggleStep('p2-8', this.checked)">
+          <span class="step-title">Step 2.8: Create ~/www/workstation/runtime on Ubuntu with the same layout</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-8">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-8">Pending</span></div>
       </div>
       <p>Create the same runtime folders as the Mac. Nothing in this folder goes to git.</p>
-      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>mkdir -p ~/ai-workstation/{bin,config/agents,pods,logs,queue,db}
-chmod 700 ~/ai-workstation
-cp -r ~/www/workstation/config/agents/. ~/ai-workstation/config/agents/   # if the repo has role files</pre></div>
-      <div class="verify"><h4>Verify</h4><pre>ls ~/ai-workstation</pre></div>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>mkdir -p ~/www/workstation/runtime/{bin,config/agents,pods,logs,queue,db}
+chmod 700 ~/www/workstation/runtime
+cp -r ~/www/workstation/config/agents/. ~/www/workstation/runtime/config/agents/   # if the repo has role files</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>ls ~/www/workstation/runtime</pre></div>
     </div>
 
-    <div class="step-card" id="p1-9" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-9" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.9 complete" onchange="toggleStep('p1-9', this.checked)">
-          <span class="step-title">Step 1.9: Copy .env from the Mac over Tailscale, then chmod 600</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.9 complete" onchange="toggleStep('p2-9', this.checked)">
+          <span class="step-title">Step 2.9: Copy .env from the Mac over Tailscale, then chmod 600</span>
         </div>
-        <div class="step-tags"><span class="where where-both">Mac to Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-9">Pending</span></div>
+        <div class="step-tags"><span class="where where-both">Mac to Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-9">Pending</span></div>
       </div>
       <p>Copy the <code>.env</code> file with <code>scp</code> or <code>sftp</code> over the Tailscale address. Never paste the token into chat, never email it, and never commit it. Ubuntu needs the OpenSSH server for scp to connect (install it only if it is missing). Then lock the file on Ubuntu.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># on Ubuntu, only if scp cannot connect yet
 sudo apt install -y openssh-server
 
 # on the Mac
-scp ~/ai-workstation/.env &lt;ubuntu-user&gt;@&lt;ubuntu-tailscale-ip&gt;:~/ai-workstation/.env
+scp ~/www/workstation/dispatcher/.env &lt;ubuntu-user&gt;@&lt;ubuntu-tailscale-ip&gt;:~/www/workstation/dispatcher/.env
 
 # on Ubuntu
-chmod 600 ~/ai-workstation/.env</pre></div>
-      <div class="verify"><h4>Verify</h4><pre>ls -l ~/ai-workstation/.env         # on Ubuntu, expect -rw-------</pre></div>
+chmod 600 ~/www/workstation/dispatcher/.env</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>ls -l ~/www/workstation/dispatcher/.env         # on Ubuntu, expect -rw-------</pre></div>
     </div>
 
-    <div class="step-card" id="p1-10" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-10" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.10 complete" onchange="toggleStep('p1-10', this.checked)">
-          <span class="step-title">Step 1.10: Start the dispatcher and pool client at login (systemd user service)</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.10 complete" onchange="toggleStep('p2-10', this.checked)">
+          <span class="step-title">Step 2.10: Start the dispatcher and pool client at login (systemd user service)</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-10">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-10">Pending</span></div>
       </div>
-      <p>Create a user unit so the dispatcher and pool client start when you log in. Set <code>ExecStart</code> to the start script in <code>~/ai-workstation/bin</code>. For a user unit, check the systemd docs for whether auto-login is needed after a reboot.</p>
+      <p>Create a user unit so the dispatcher and pool client start when you log in. Set <code>ExecStart</code> to the start script in <code>~/www/workstation/bin</code>. For a user unit, check the systemd docs for whether auto-login is needed after a reboot.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>mkdir -p ~/.config/systemd/user
-nano ~/.config/systemd/user/ai-workstation.service
+nano ~/.config/systemd/user/workstation.service
 
 # contents (paths are examples):
 # [Unit]
 # Description=AI workstation dispatcher and pool client
 # [Service]
-# ExecStart=%h/ai-workstation/bin/start-dispatcher.sh
+# ExecStart=%h/www/workstation/bin/start-dispatcher.sh
 # Restart=on-failure
 # [Install]
 # WantedBy=default.target
 
 systemctl --user daemon-reload
-systemctl --user enable --now ai-workstation.service</pre></div>
-      <div class="verify"><h4>Verify</h4><pre>systemctl --user is-active ai-workstation.service   # expect: active</pre></div>
+systemctl --user enable --now workstation.service</pre></div>
+      <div class="verify"><h4>Verify</h4><pre>systemctl --user is-active workstation.service   # expect: active</pre></div>
     </div>
 
-    <div class="step-card" id="p1-11" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-11" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.11 complete" onchange="toggleStep('p1-11', this.checked)">
-          <span class="step-title">Step 1.11: Stop Ubuntu from sleeping on AC power</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.11 complete" onchange="toggleStep('p2-11', this.checked)">
+          <span class="step-title">Step 2.11: Stop Ubuntu from sleeping on AC power</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-11">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-11">Pending</span></div>
       </div>
       <p>Turn off automatic suspend while plugged in. In Settings, go to Power and set automatic suspend to off on AC power. If the laptop lid closes on AC, check the systemd logind docs before you change its lid setting. The command below disables all suspend and hibernate targets, so use it only if you want that.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># option: disable all sleep and hibernate targets (check the docs first)
@@ -889,42 +881,42 @@ sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.ta
       <div class="verify"><h4>Verify</h4><pre>systemctl is-enabled sleep.target  # expect: masked (if you chose the option above)</pre></div>
     </div>
 
-    <div class="step-card" id="p1-12" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-12" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.12 complete" onchange="toggleStep('p1-12', this.checked)">
-          <span class="step-title">Step 1.12: Migrate the JSON task data into SQLite</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.12 complete" onchange="toggleStep('p2-12', this.checked)">
+          <span class="step-title">Step 2.12: Migrate the JSON task data into SQLite</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-12">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-12">Pending</span></div>
       </div>
-      <p>Back up the JSON records first. Then run the migration from the <code>workstation</code> repo. The command name depends on the migration script in that repo, so the placeholder below is not a real command yet. The database file lives in <code>~/ai-workstation/db/</code>, which git ignores.</p>
-      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>cp -r ~/www/tasks/records ~/ai-workstation/backup-json-records
+      <p>Back up the JSON records first. Then run the migration from the <code>workstation</code> repo. The command name depends on the migration script in that repo, so the placeholder below is not a real command yet. The database file lives in <code>~/www/workstation/runtime/db/</code>, which git ignores.</p>
+      <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>cp -r ~/www/tasks ~/www/workstation/runtime/backup-json-tasks
 # run the migration from the workstation repo (replace with the real command):
 # &lt;migration command from ~/www/workstation&gt;</pre></div>
-      <div class="verify"><h4>Verify</h4><pre>sqlite3 ~/ai-workstation/db/workstation.db ".tables"
+      <div class="verify"><h4>Verify</h4><pre>sqlite3 ~/www/workstation/runtime/db/workstation.db ".tables"
 # compare row counts with the number of JSON task folders</pre></div>
     </div>
 
-    <div class="step-card" id="p1-13" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-13" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.13 complete" onchange="toggleStep('p1-13', this.checked)">
-          <span class="step-title">Step 1.13: Import the Mac event log through the API, by event number</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.13 complete" onchange="toggleStep('p2-13', this.checked)">
+          <span class="step-title">Step 2.13: Import the Mac event log through the API, by event number</span>
         </div>
-        <div class="step-tags"><span class="where where-both">Mac to Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-13">Pending</span></div>
+        <div class="step-tags"><span class="where where-both">Mac to Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-13">Pending</span></div>
       </div>
       <p>Send the Mac <code>events.jsonl</code> lines to the Ubuntu API one at a time, in event-number order. Each event carries its number, so the import can skip numbers that already exist. Running it twice must not create duplicates. The endpoint name depends on the AIManage API, so check that API before you run it.</p>
       <div class="verify"><h4>Verify</h4><pre>Last event number on Ubuntu equals the last event number on the Mac.
 Running the import a second time adds 0 new events.</pre></div>
     </div>
 
-    <div class="step-card" id="p1-14" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-14" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.14 complete" onchange="toggleStep('p1-14', this.checked)">
-          <span class="step-title">Step 1.14: Test routing (default Ubuntu, @mac, and fallback)</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.14 complete" onchange="toggleStep('p2-14', this.checked)">
+          <span class="step-title">Step 2.14: Test routing (default Ubuntu, @mac, and fallback)</span>
         </div>
-        <div class="step-tags"><span class="where where-both">Telegram</span><span class="status-pill pill-pending" id="pill-p1-14">Pending</span></div>
+        <div class="step-tags"><span class="where where-both">Telegram</span><span class="status-pill pill-pending" id="pill-p3-14">Pending</span></div>
       </div>
       <p>Routing rules: a task goes to Ubuntu by default. <code>@mac</code> sends it to the Mac. If Ubuntu is offline, the task falls back to the Mac. Test each rule from Telegram with a dry-run task.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># 1. default route (expect: runs on Ubuntu)
@@ -934,57 +926,57 @@ TEST-002 dry-run
 @mac TEST-003 dry-run
 
 # 3. fallback: stop the Ubuntu service, then send a task (expect: runs on the Mac)
-systemctl --user stop ai-workstation.service
+systemctl --user stop workstation.service
 TEST-004 dry-run
-systemctl --user start ai-workstation.service</pre></div>
+systemctl --user start workstation.service</pre></div>
     </div>
 
-    <div class="step-card" id="p1-15" data-phase="1" data-status="pending">
+    <div class="step-card" id="p2-15" data-phase="2" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 1.15 complete" onchange="toggleStep('p1-15', this.checked)">
-          <span class="step-title">Step 1.15: Test that a turned-off Ubuntu does not lose pod state</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.15 complete" onchange="toggleStep('p2-15', this.checked)">
+          <span class="step-title">Step 2.15: Test that a turned-off Ubuntu does not lose pod state</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p1-15">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-15">Pending</span></div>
       </div>
       <p>Record the pod and task state, shut Ubuntu down by hand, then power it on again by hand. Ubuntu stays off until you start it, so nothing restarts on its own. After it comes back, the state must match what you recorded.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># before shutdown: note the state
-sqlite3 ~/ai-workstation/db/workstation.db ".tables"
-ls ~/ai-workstation/pods
+sqlite3 ~/www/workstation/runtime/db/workstation.db ".tables"
+ls ~/www/workstation/runtime/pods
 
 # shut down by hand, power on by hand later, then check the same things again</pre></div>
       <div class="verify"><h4>Verify</h4><pre>The same pods and task rows exist after power-on, and the last event number matches the value noted before shutdown.</pre></div>
     </div>
 
-    <div class="verify"><h4>Phase 1 verify</h4><pre>tailscale ip -4 &amp;&amp; systemctl --user is-active ai-workstation.service &amp;&amp; git -C ~/www/tasks status</pre></div>
+    <div class="verify"><h4>Phase 2 verify</h4><pre>tailscale ip -4 &amp;&amp; systemctl --user is-active workstation.service &amp;&amp; git -C ~/www/tasks status</pre></div>
   </section>
 
-  <section id="phase-2">
-    <h2 class="section-title">Phase 2: AIManage over Tailscale only</h2>
+  <section id="phase-3">
+    <h2 class="section-title">Phase 3: AIManage over Tailscale only</h2>
     <div class="phase-banner purple">
       <span class="badge badge-purple">Tailscale only</span>
       <span style="font-size:0.9rem;color:var(--text-muted);">AIManage runs on Ubuntu and listens only on its Tailscale address. It is not reachable from the local network or the internet. Full design: <a href="multi-agent-ai.html">multi-agent-ai.html</a>.</span>
     </div>
-    <p class="phase-progress">Phase 2 progress: <span id="phase-p2-text">0 / 0</span></p>
+    <p class="phase-progress">Phase 3 progress: <span id="phase-p3-text">0 / 0</span></p>
 
-    <div class="step-card" id="p2-1" data-phase="2" data-status="pending">
+    <div class="step-card" id="p3-1" data-phase="3" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.1 complete" onchange="toggleStep('p2-1', this.checked)">
-          <span class="step-title">Step 2.1: Install AIManage on Ubuntu</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.1 complete" onchange="toggleStep('p3-1', this.checked)">
+          <span class="step-title">Step 3.1: Install AIManage on Ubuntu</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p2-1">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p4-1">Pending</span></div>
       </div>
       <p>Install AIManage from its project folder, following its README. The install steps depend on how AIManage is built, so this page does not guess them.</p>
     </div>
 
-    <div class="step-card" id="p2-2" data-phase="2" data-status="pending">
+    <div class="step-card" id="p3-2" data-phase="3" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.2 complete" onchange="toggleStep('p2-2', this.checked)">
-          <span class="step-title">Step 2.2: Run AIManage as a systemd service</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.2 complete" onchange="toggleStep('p3-2', this.checked)">
+          <span class="step-title">Step 3.2: Run AIManage as a systemd service</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p2-2">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p4-2">Pending</span></div>
       </div>
       <p>Create a system service so AIManage restarts on failure. Replace <code>&lt;ubuntu-user&gt;</code> and the paths with your own. The start command comes from the AIManage README.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>sudo nano /etc/systemd/system/aimanage.service
@@ -1006,52 +998,52 @@ sudo systemctl enable --now aimanage.service</pre></div>
       <div class="verify"><h4>Verify</h4><pre>systemctl is-active aimanage.service    # expect: active</pre></div>
     </div>
 
-    <div class="step-card" id="p2-3" data-phase="2" data-status="pending">
+    <div class="step-card" id="p3-3" data-phase="3" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.3 complete" onchange="toggleStep('p2-3', this.checked)">
-          <span class="step-title">Step 2.3: Bind AIManage to the Tailscale address only, not 0.0.0.0</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.3 complete" onchange="toggleStep('p3-3', this.checked)">
+          <span class="step-title">Step 3.3: Bind AIManage to the Tailscale address only, not 0.0.0.0</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p2-3">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p4-3">Pending</span></div>
       </div>
-      <p>Set the listen address in AIManage to this machine's Tailscale IP (the <code>100.x.y.z</code> from step 1.2). Do not use <code>0.0.0.0</code>, which listens on every interface. The setting name depends on AIManage, so check its README.</p>
+      <p>Set the listen address in AIManage to this machine's Tailscale IP (the <code>100.x.y.z</code> from step 2.2). Do not use <code>0.0.0.0</code>, which listens on every interface. The setting name depends on AIManage, so check its README.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>tailscale ip -4                      # note the 100.x.y.z address
 # set AIManage listen host to that address and choose a port (check the AIManage README)</pre></div>
       <div class="verify"><h4>Verify</h4><pre>ss -ltn | grep &lt;port&gt;
 # expect 100.x.y.z:&lt;port&gt;, and NOT 0.0.0.0:&lt;port&gt; or *:&lt;port&gt;</pre></div>
     </div>
 
-    <div class="step-card" id="p2-4" data-phase="2" data-status="pending">
+    <div class="step-card" id="p3-4" data-phase="3" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.4 complete" onchange="toggleStep('p2-4', this.checked)">
-          <span class="step-title">Step 2.4: Install Tailscale on the owner's phone</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.4 complete" onchange="toggleStep('p3-4', this.checked)">
+          <span class="step-title">Step 3.4: Install Tailscale on the owner's phone</span>
         </div>
-        <div class="step-tags"><span class="where where-web">Phone</span><span class="status-pill pill-pending" id="pill-p2-4">Pending</span></div>
+        <div class="step-tags"><span class="where where-web">Phone</span><span class="status-pill pill-pending" id="pill-p4-4">Pending</span></div>
       </div>
       <p>Install the Tailscale app from the App Store or Google Play. Sign in with the same account. Keep it switched on whenever you open AIManage.</p>
       <div class="verify"><h4>Verify</h4><pre>The phone's Tailscale app lists the Ubuntu device with a 100.x.y.z address.</pre></div>
     </div>
 
-    <div class="step-card" id="p2-5" data-phase="2" data-status="pending">
+    <div class="step-card" id="p3-5" data-phase="3" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.5 complete" onchange="toggleStep('p2-5', this.checked)">
-          <span class="step-title">Step 2.5: Open AIManage from the phone over Tailscale</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.5 complete" onchange="toggleStep('p3-5', this.checked)">
+          <span class="step-title">Step 3.5: Open AIManage from the phone over Tailscale</span>
         </div>
-        <div class="step-tags"><span class="where where-web">Phone</span><span class="status-pill pill-pending" id="pill-p2-5">Pending</span></div>
+        <div class="step-tags"><span class="where where-web">Phone</span><span class="status-pill pill-pending" id="pill-p4-5">Pending</span></div>
       </div>
-      <p>With Tailscale on, open the AIManage address in the phone browser. Use the same IP and port from step 2.3. The page must not load when Tailscale is off.</p>
+      <p>With Tailscale on, open the AIManage address in the phone browser. Use the same IP and port from step 3.3. The page must not load when Tailscale is off.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre>http://100.x.y.z:&lt;port&gt;      # the Ubuntu Tailscale address and the chosen port</pre></div>
     </div>
 
-    <div class="step-card" id="p2-6" data-phase="2" data-status="pending">
+    <div class="step-card" id="p3-6" data-phase="3" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 2.6 complete" onchange="toggleStep('p2-6', this.checked)">
-          <span class="step-title">Step 2.6: Test live updates, Telegram sync, and the shutdown confirmation phrase</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.6 complete" onchange="toggleStep('p3-6', this.checked)">
+          <span class="step-title">Step 3.6: Test live updates, Telegram sync, and the shutdown confirmation phrase</span>
         </div>
-        <div class="step-tags"><span class="where where-both">Phone and Telegram</span><span class="status-pill pill-pending" id="pill-p2-6">Pending</span></div>
+        <div class="step-tags"><span class="where where-both">Phone and Telegram</span><span class="status-pill pill-pending" id="pill-p4-6">Pending</span></div>
       </div>
       <p>Three checks from the phone:</p>
       <ol>
@@ -1064,60 +1056,60 @@ Telegram task appears in AIManage: yes / no
 Wrong shutdown phrase does nothing: yes / no</pre></div>
     </div>
 
-    <div class="verify"><h4>Phase 2 verify</h4><pre># from the Mac (on Tailscale), expect HTTP 200 from the AIManage address
+    <div class="verify"><h4>Phase 3 verify</h4><pre># from the Mac (on Tailscale), expect HTTP 200 from the AIManage address
 curl -I http://100.x.y.z:&lt;port&gt;
 # from a device NOT on Tailscale, the same address must not connect</pre></div>
   </section>
 
-  <section id="phase-3">
-    <h2 class="section-title">Phase 3: Remote access with Cloudflare Access</h2>
+  <section id="phase-4">
+    <h2 class="section-title">Phase 4: Remote access with Cloudflare Access</h2>
     <div class="phase-banner green">
       <span class="badge badge-green">Cloudflare Tunnel + Access</span>
       <span style="font-size:0.9rem;color:var(--text-muted);">Remote access without opening router ports. The tunnel points only at AIManage. Cloudflare Access asks you to log in before any page loads. Full design: <a href="multi-agent-ai.html">multi-agent-ai.html</a>.</span>
     </div>
-    <p class="phase-progress">Phase 3 progress: <span id="phase-p3-text">0 / 0</span></p>
+    <p class="phase-progress">Phase 4 progress: <span id="phase-p4-text">0 / 0</span></p>
 
-    <div class="step-card" id="p3-1" data-phase="3" data-status="pending">
+    <div class="step-card" id="p4-1" data-phase="4" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.1 complete" onchange="toggleStep('p3-1', this.checked)">
-          <span class="step-title">Step 3.1: Create a Cloudflare account</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 4.1 complete" onchange="toggleStep('p4-1', this.checked)">
+          <span class="step-title">Step 4.1: Create a Cloudflare account</span>
         </div>
-        <div class="step-tags"><span class="where where-web">Web</span><span class="status-pill pill-pending" id="pill-p3-1">Pending</span></div>
+        <div class="step-tags"><span class="where where-web">Web</span><span class="status-pill pill-pending" id="pill-p4-1">Pending</span></div>
       </div>
       <p>Sign up at the Cloudflare dashboard with your own login. Use a strong password and two-factor authentication.</p>
     </div>
 
-    <div class="step-card" id="p3-2" data-phase="3" data-status="pending">
+    <div class="step-card" id="p4-2" data-phase="4" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.2 complete" onchange="toggleStep('p3-2', this.checked)">
-          <span class="step-title">Step 3.2: Get a domain managed by Cloudflare</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 4.2 complete" onchange="toggleStep('p4-2', this.checked)">
+          <span class="step-title">Step 4.2: Get a domain managed by Cloudflare</span>
         </div>
-        <div class="step-tags"><span class="where where-web">Web</span><span class="status-pill pill-pending" id="pill-p3-2">Pending</span></div>
+        <div class="step-tags"><span class="where where-web">Web</span><span class="status-pill pill-pending" id="pill-p4-2">Pending</span></div>
       </div>
       <p>You need a domain whose DNS is managed by Cloudflare. This costs money every year. The price depends on the registrar and the domain ending, so check the price before you buy. Add the domain to Cloudflare, then point the registrar's nameservers to the ones Cloudflare gives you.</p>
     </div>
 
-    <div class="step-card" id="p3-3" data-phase="3" data-status="pending">
+    <div class="step-card" id="p4-3" data-phase="4" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.3 complete" onchange="toggleStep('p3-3', this.checked)">
-          <span class="step-title">Step 3.3: Install cloudflared on Ubuntu</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 4.3 complete" onchange="toggleStep('p4-3', this.checked)">
+          <span class="step-title">Step 4.3: Install cloudflared on Ubuntu</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-3">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p4-3">Pending</span></div>
       </div>
       <p>Install <code>cloudflared</code> from Cloudflare's official package instructions. The package source and commands change over time, so check the Cloudflare docs before running anything.</p>
       <div class="verify"><h4>Verify</h4><pre>cloudflared --version</pre></div>
     </div>
 
-    <div class="step-card" id="p3-4" data-phase="3" data-status="pending">
+    <div class="step-card" id="p4-4" data-phase="4" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.4 complete" onchange="toggleStep('p3-4', this.checked)">
-          <span class="step-title">Step 3.4: Create a Tunnel that points only to AIManage</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 4.4 complete" onchange="toggleStep('p4-4', this.checked)">
+          <span class="step-title">Step 4.4: Create a Tunnel that points only to AIManage</span>
         </div>
-        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p3-4">Pending</span></div>
+        <div class="step-tags"><span class="where where-ubuntu">Ubuntu</span><span class="status-pill pill-pending" id="pill-p4-4">Pending</span></div>
       </div>
       <p>The tunnel's ingress rules list one hostname, which points at the AIManage Tailscale address and port. Do not add SSH, the bot, or any other service. The last rule returns 404 for everything else. Check the Cloudflare Tunnel docs for the exact command names.</p>
       <div class="cmd"><button class="copy-btn" type="button" onclick="copyCmd(this)">Copy</button><pre># check the Cloudflare Tunnel docs for current command names
@@ -1133,24 +1125,24 @@ cloudflared tunnel route dns aimanage aimanage.&lt;your-domain&gt;
       <div class="verify"><h4>Verify</h4><pre>cloudflared tunnel list              # expect aimanage listed</pre></div>
     </div>
 
-    <div class="step-card" id="p3-5" data-phase="3" data-status="pending">
+    <div class="step-card" id="p4-5" data-phase="4" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.5 complete" onchange="toggleStep('p3-5', this.checked)">
-          <span class="step-title">Step 3.5: Create a Cloudflare Access policy that requires your login</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 4.5 complete" onchange="toggleStep('p4-5', this.checked)">
+          <span class="step-title">Step 4.5: Create a Cloudflare Access policy that requires your login</span>
         </div>
-        <div class="step-tags"><span class="where where-web">Web</span><span class="status-pill pill-pending" id="pill-p3-5">Pending</span></div>
+        <div class="step-tags"><span class="where where-web">Web</span><span class="status-pill pill-pending" id="pill-p4-5">Pending</span></div>
       </div>
       <p>In the Cloudflare Zero Trust dashboard, create a self-hosted Access application for <code>aimanage.&lt;your-domain&gt;</code>. Protect the whole hostname, so every path, including the shutdown route, sits behind Access. Add an Allow policy that includes only your own email address. Choose your login method in the dashboard.</p>
     </div>
 
-    <div class="step-card" id="p3-6" data-phase="3" data-status="pending">
+    <div class="step-card" id="p4-6" data-phase="4" data-status="pending">
       <div class="step-header">
         <div class="step-title-wrap">
-          <input type="checkbox" class="step-checkbox" aria-label="Mark step 3.6 complete" onchange="toggleStep('p3-6', this.checked)">
-          <span class="step-title">Step 3.6: Test from the phone on mobile data, including the shutdown route</span>
+          <input type="checkbox" class="step-checkbox" aria-label="Mark step 4.6 complete" onchange="toggleStep('p4-6', this.checked)">
+          <span class="step-title">Step 4.6: Test from the phone on mobile data, including the shutdown route</span>
         </div>
-        <div class="step-tags"><span class="where where-web">Phone</span><span class="status-pill pill-pending" id="pill-p3-6">Pending</span></div>
+        <div class="step-tags"><span class="where where-web">Phone</span><span class="status-pill pill-pending" id="pill-p4-6">Pending</span></div>
       </div>
       <p>Turn Wi-Fi off on the phone so the test uses mobile data. Switch Tailscale off too, so the test proves the public route alone. Open the hostname. You must see the Cloudflare Access login first, then AIManage after you log in. Open the shutdown route the same way and check that it also asks for Access login first.</p>
       <div class="verify"><h4>Verify</h4><pre>Access login appears before AIManage: yes / no
@@ -1158,7 +1150,7 @@ Shutdown route also asks for Access login: yes / no
 Other email address is refused by Access: yes / no</pre></div>
     </div>
 
-    <div class="verify"><h4>Phase 3 verify</h4><pre># an unauthenticated request must be redirected to the Access login, not served by AIManage
+    <div class="verify"><h4>Phase 4 verify</h4><pre># an unauthenticated request must be redirected to the Access login, not served by AIManage
 curl -sI https://aimanage.&lt;your-domain&gt;     # expect a redirect to the Access login page</pre></div>
   </section>
 
@@ -1174,18 +1166,18 @@ curl -sI https://aimanage.&lt;your-domain&gt;     # expect a redirect to the Acc
         </colgroup>
         <thead><tr><th>Software</th><th>Mac (phase 0)</th><th>Ubuntu (phase 1+)</th><th>Purpose</th></tr></thead>
         <tbody>
-          <tr><td>Node.js 20+</td><td>Yes (step 0.1)</td><td>Yes (step 1.4)</td><td>Runs the dispatcher, bot, and AIManage code</td></tr>
+          <tr><td>Node.js 20+</td><td>Yes (step 0.1)</td><td>Yes (step 2.4)</td><td>Runs the dispatcher, bot, and AIManage code</td></tr>
           <tr><td>git</td><td>Yes</td><td>Yes</td><td>Pull before a task, push after it completes</td></tr>
-          <tr><td>GitHub CLI (gh)</td><td>Yes (step 0.1)</td><td>Yes (step 1.4)</td><td>GitHub login and adding SSH keys</td></tr>
-          <tr><td>SSH key for GitHub</td><td>Yes (step 0.2)</td><td>Yes, its own key (step 1.5)</td><td>Passwordless git over SSH to the private repos</td></tr>
-          <tr><td>Cursor Agent CLI</td><td>Yes, headless (step 0.3)</td><td>Yes, headless (step 1.7)</td><td>One of the two AI runners, named per role</td></tr>
-          <tr><td>Claude Code CLI</td><td>Yes, headless (step 0.4)</td><td>Yes, headless (step 1.7)</td><td>The other AI runner, named per role</td></tr>
-          <tr><td>Chrome</td><td>Not needed in phase 0</td><td>Yes (step 1.4)</td><td>Browser checks run by Tester1</td></tr>
-          <tr><td>Tailscale</td><td>From phase 1 (step 1.3)</td><td>Yes (step 1.2)</td><td>Private network for the Mac, Ubuntu, and phone</td></tr>
-          <tr><td>Telegram bot token (.env)</td><td>Yes, chmod 600 (step 0.6)</td><td>Copied over Tailscale, chmod 600 (step 1.9)</td><td>Bot login. Never committed, never pasted in chat</td></tr>
-          <tr><td>systemd service</td><td>Not used in phase 0</td><td>User service (step 1.10) and AIManage (step 2.2)</td><td>Starts the workers and AIManage at login or boot</td></tr>
+          <tr><td>GitHub CLI (gh)</td><td>Yes (step 0.1)</td><td>Yes (step 2.4)</td><td>GitHub login and adding SSH keys</td></tr>
+          <tr><td>SSH key for GitHub</td><td>Yes (step 0.2)</td><td>Yes, its own key (step 2.5)</td><td>Passwordless git over SSH to the private repos</td></tr>
+          <tr><td>Cursor Agent CLI</td><td>Yes, headless (step 0.3)</td><td>Yes, headless (step 2.7)</td><td>One of the two AI runners, named per role</td></tr>
+          <tr><td>Claude Code CLI</td><td>Yes, headless (step 0.4)</td><td>Yes, headless (step 2.7)</td><td>The other AI runner, named per role</td></tr>
+          <tr><td>Chrome</td><td>Not needed in phase 0</td><td>Yes (step 2.4)</td><td>Browser checks run by Tester1</td></tr>
+          <tr><td>Tailscale</td><td>From phase 1 (step 2.3)</td><td>Yes (step 2.2)</td><td>Private network for the Mac, Ubuntu, and phone</td></tr>
+          <tr><td>Telegram bot token (.env)</td><td>Yes, chmod 600 (step 1.1)</td><td>Copied over Tailscale, chmod 600 (step 2.9)</td><td>Bot login. Never committed, never pasted in chat</td></tr>
+          <tr><td>systemd service</td><td>Not used in phase 0</td><td>User service (step 2.10) and AIManage (step 3.2)</td><td>Starts the workers and AIManage at login or boot</td></tr>
           <tr><td>AIManage web app</td><td>No</td><td>Yes, bound to Tailscale (phase 2)</td><td>Web view of tasks, pods, and shutdown control</td></tr>
-          <tr><td>cloudflared</td><td>No</td><td>Phase 3 only (step 3.3)</td><td>Outbound tunnel to AIManage, behind Access</td></tr>
+          <tr><td>cloudflared</td><td>No</td><td>Phase 4 only (step 4.3)</td><td>Outbound tunnel to AIManage, behind Access</td></tr>
         </tbody>
       </table>
     </div>
@@ -1201,7 +1193,7 @@ curl -sI https://aimanage.&lt;your-domain&gt;     # expect a redirect to the Acc
         <li><strong>Archiving:</strong> task files older than 2 months are moved to <code>~/www/tasks/archive/</code>. Nothing is deleted.</li>
         <li><strong>Private repos:</strong> confirm that both repos are private before any task data is pushed (step 0.12).</li>
         <li><strong>Ticket data:</strong> stored on Ubuntu and in the private GitHub repos. The owner has accepted this. Re-check company data policy if the rules change.</li>
-        <li><strong>Repos:</strong> not created yet. Both will be created in the DaySmart GitHub organization as private repos when you are ready.</li>
+        <li><strong>Repos:</strong> both exist as private repos. Their names are not listed on this page.</li>
       </ul>
     </div>
   </section>
