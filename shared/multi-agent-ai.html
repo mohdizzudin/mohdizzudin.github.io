@@ -525,6 +525,24 @@ flowchart TD
   T7 -->|"no"| T9
 </pre>
   </div>
+  <div class="card">
+    <h4>Code to update before Telegram works</h4>
+    <ul>
+      <li><strong>Paths:</strong> <code>dispatcher/src/pool.js</code>, <code>dispatcher/src/index.js</code>, and <code>pool-client/src/index.js</code> read <code>~/ai-workstation</code>. Point them to <code>~/www/workstation/runtime</code>, and read settings from <code>~/www/workstation/config/settings.json</code>.</li>
+      <li><strong>Hosts:</strong> replace <code>macbook-air</code> with <code>mac</code>, and <code>ubuntu-mini</code> with <code>ubuntu</code>. Take the default and priority hosts from <code>settings.json</code>.</li>
+      <li><strong>Roles:</strong> replace the old <code>coding</code> role with the four roles in <code>config/roles.json</code>. Skip any role that is disabled.</li>
+      <li><strong>Limits:</strong> read <code>limits.max_retries</code> and the loop rules from <code>settings.json</code>. Remove hard-coded values.</li>
+      <li><strong>Launch scripts:</strong> <code>bin/workstation-up</code> and <code>bin/workstation-down</code> use <code>~/ai-workstation</code> and <code>macbook-air</code>. Point them to this repo, and use <code>mac</code> as the host ID.</li>
+      <li><strong>Logs:</strong> write to <code>~/www/workstation/runtime/logs</code>, not <code>~/ai-workstation/logs</code>.</li>
+      <li><strong>.env:</strong> the bot token and allow-list stay in <code>dispatcher/.env</code> for now. Decide in phase 1 whether to move them to <code>runtime/.env</code>. Either way, the file stays git-ignored.</li>
+      <li><strong>Names and docs:</strong> rename the package names if you want, and update <code>dispatcher/README.md</code>, which still says <code>~/ai-workstation</code>.</li>
+    </ul>
+  </div>
+  <h3>Code tests</h3>
+  <ul>
+    <li>Each script starts with no reference to <code>~/ai-workstation</code>, and a grep for <code>macbook-air</code> and <code>coding</code> finds nothing.</li>
+    <li>A dry-run Telegram task creates a task folder, writes <code>events.jsonl</code>, and gets a reply.</li>
+  </ul>
   <h3>Exit criteria</h3>
   <ul>
     <li>A Telegram message runs the same flow as a phase 0 chat, with the same result.</li>
