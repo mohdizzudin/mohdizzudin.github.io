@@ -113,7 +113,7 @@
           <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
             <div class="text-xs text-slate-300 font-medium">Bajet Maksimum</div>
             <div class="text-lg sm:text-xl font-bold text-white mt-0.5">RM 1,500</div>
-            <div class="text-[11px] text-emerald-300 mt-1">Anggaran siap pasang: ~RM950</div>
+            <div class="text-[11px] text-emerald-300 mt-1">Anggaran siap pasang: RM840 – 1,180</div>
           </div>
           <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
             <div class="text-xs text-slate-300 font-medium">Jenis Sistem</div>
@@ -127,7 +127,7 @@
           </div>
           <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
             <div class="text-xs text-slate-300 font-medium">Anggaran Bil TNB</div>
-            <div class="text-lg sm:text-xl font-bold text-emerald-300 mt-0.5">RM0.65 – RM1.50</div>
+            <div class="text-lg sm:text-xl font-bold text-emerald-300 mt-0.5">RM0.63 – RM1.49</div>
             <div class="text-[11px] text-slate-300 mt-1">Sebulan (8 jam/hari @ 12W)</div>
           </div>
         </div>
@@ -633,7 +633,7 @@
               <select id="calc-watt" onchange="calculateBill()" class="w-full rounded-xl border-slate-300 bg-slate-50 text-sm px-3 py-2 border focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                 <option value="12" selected>KDK 24CUH (12W — Disyorkan)</option>
                 <option value="9.5">KDK 17CUH (9.5W)</option>
-                <option value="6">Panasonic FV-24JR2 DC (6W)</option>
+                <option value="8">Panasonic FV-24JR2 DC (8W)</option>
                 <option value="19">KDK 24CUF (19W)</option>
                 <option value="31">Systemair K 100 M Inline (31W)</option>
               </select>
@@ -663,7 +663,7 @@
               <span id="calc-rm" class="text-lg font-extrabold text-blue-700">RM 0.63 – RM 1.44</span>
             </div>
             <p class="text-[11px] text-slate-500 leading-snug">
-              *Dikira berdasarkan julat tarif domestik TNB (RM0.218 hingga RM0.50/kWh bergantung pada blok penggunaan rumah).
+              *Dikira berdasarkan julat tarif domestik TNB (Tarif A TNB: RM0.218 hingga RM0.516/kWh untuk blok 1 hingga 3, bergantung pada jumlah penggunaan rumah. Tidak termasuk AFA dan caj lain).
             </p>
           </div>
         </div>
@@ -804,7 +804,7 @@
             </div>
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
               <div class="text-xs text-slate-500">Sedutan</div>
-              <div class="font-bold text-blue-700">94 CFM</div>
+              <div class="font-bold text-blue-700">≈82 CFM</div>
             </div>
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
               <div class="text-xs text-slate-500">Harga</div>
@@ -851,6 +851,7 @@
               <span class="font-bold text-blue-300">RM 320 – 660</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-snug">Anggaran kasar. Harga sebenar bergantung pada kedai, lokasi, dan kerja upah.</p>
+            <p class="text-[11px] text-slate-400 leading-snug">Data disahkan: KDK 24CUH (27 dB, ≈82 CFM) dan Panasonic FV-24JR2 (8W, 31 dB, 94 CFM) menurut pengeluar atau pengedar. Model lain dan harga belum disahkan.</p>
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
@@ -861,8 +862,8 @@
                 <div class="text-xs text-slate-600 mt-1">Paling senyap dan paling jimat, tetapi sedutan lebih rendah (53 CFM). Sesuai untuk bilik kecil.</div>
               </div>
               <div class="p-3 rounded-xl border border-slate-200">
-                <div class="font-semibold text-slate-900">Panasonic FV-24JR2 DC (6W, 24 dB)</div>
-                <div class="text-xs text-slate-600 mt-1">Motor DC, sedutan 123 CFM, boleh laras kelajuan. Anggaran harga ~RM780 dan jumlah RM1,220 – 1,480, masih dalam bajet.</div>
+                <div class="font-semibold text-slate-900">Panasonic FV-24JR2 DC (8W, 31 dB pada kelajuan tinggi)</div>
+                <div class="text-xs text-slate-600 mt-1">Motor DC, sedutan 94 CFM pada kelajuan tinggi, boleh laras kelajuan. Anggaran harga ~RM780 dan jumlah RM1,220 – 1,480, masih dalam bajet.</div>
               </div>
             </div>
           </div>
@@ -907,11 +908,11 @@
         motor: 'Sirocco AC Ball Bearing',
         watt: 12,
         db: 27,
-        cfm: 94,
+        cfm: 82,
         ductSizes: ['4'],
         ductLabel: '4" (100mm)',
         price: 420,
-        note: 'Pilihan Utama — Paling seimbang senyap (27dB), kuat (94 CFM) & sangat jimat elektrik.',
+        note: 'Pilihan Utama — Paling seimbang senyap (27dB), kuat (≈82 CFM) & sangat jimat elektrik.',
         pros: 'Struktur penyerap bunyi terbina, shutter penghalang aliran balik, alat ganti KDK paling mudah dicari.',
         installTip: 'Guna hos aluminium 4" dan mata core drill 4.5" (110-115mm).'
       },
@@ -1001,14 +1002,14 @@
         brand: 'Panasonic',
         recommended: false,
         motor: 'DC Brushless Motor + Speed',
-        watt: 6,
-        db: 24,
-        cfm: 123,
+        watt: 8,
+        db: 31,
+        cfm: 94,
         ductSizes: ['4'],
         ductLabel: '4" (100mm)',
         price: 780,
         note: 'Motor DC paling jimat elektrik & boleh kawal kelajuan.',
-        pros: 'Hanya 6W dengan kawalan kelajuan berbilang tahap dan bunyi 24dB.',
+        pros: 'Hanya 8W pada kelajuan tinggi (31 dB, 94 CFM) dan sekitar 20 dB pada kelajuan rendah.',
         installTip: 'Masih dalam bajet RM1,500 keseluruhan jika mahukan teknologi motor DC.'
       },
       {
@@ -1203,7 +1204,7 @@
       // kWh per month (30 days)
       const kwhMonth = (watt * hours * 30) / 1000;
       const costLow = kwhMonth * 0.218;
-      const costHigh = kwhMonth * 0.50;
+      const costHigh = kwhMonth * 0.516;
 
       document.getElementById('calc-kwh').textContent = `${kwhMonth.toFixed(2)} kWh`;
       document.getElementById('calc-rm').textContent = `RM ${costLow.toFixed(2)} – RM ${costHigh.toFixed(2)}`;
@@ -1289,7 +1290,7 @@
       const body = document.getElementById('modal-body');
 
       const estMonthlyLow = ((fan.watt * 8 * 30) / 1000 * 0.218).toFixed(2);
-      const estMonthlyHigh = ((fan.watt * 8 * 30) / 1000 * 0.50).toFixed(2);
+      const estMonthlyHigh = ((fan.watt * 8 * 30) / 1000 * 0.516).toFixed(2);
 
       title.textContent = `${fan.model} (${fan.brand})`;
       body.innerHTML = `
